@@ -1,0 +1,38 @@
+import { Component, computed, input } from '@angular/core';
+import { AbstractControl } from '@angular/forms';
+import { HttpErrorResponse } from '@angular/common/http';
+
+const FIELD_MESSAGES: Record<string, (e: any) => string> = {
+  required: () => 'This field is required.',
+  email: () => 'Please enter a valid email address.',
+  minlength: (e) => `Use at least ${e.requiredLength} characters.`,
+  maxlength: (e) => `Use at most ${e.requiredLength} characters.`,
+  pattern: () => 'The format is not valid.',
+  server: (e) => e, // set by the form when the backend rejects a field
+};
+
+@Component({
+  selector: 'app-error-message',
+  templateUrl: './error-message.html',
+  styleUrl: './error-message.scss',
+})
+export class ErrorMessage {
+  control = input<AbstractControl | null>(null); // one form field
+  httpError = input<HttpErrorResponse | null>(null); // a backend error
+
+  fieldMessage = computed(() => {
+    const c = this.control();
+    if (!c || !c.errors || !(c.touched || c.dirty)) return null;
+    const [key, value] = Object.entries(c.errors)[0];
+    return FIELD_MESSAGES[key]?.(value) ?? 'This value is not valid.';
+  });
+
+  backendMessage = computed(() => {
+    const err = this.httpError();
+    if (!err) return null;
+    if (err.status === 0) return 'Cannot reach the server. Please try again later.';
+    if (err.status === 401) return 'Your session has expired. Please log in again.';
+    if (err.status === 403) return 'You do not have permission to do this.';
+    return err.error?.detail ?? err.error?.message ?? 'Something went wrong. Please try again.';
+  });
+}
