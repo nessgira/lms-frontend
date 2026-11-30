@@ -1,0 +1,91 @@
+@use 'styles/theme';
+
+/* Fonts: Inter for UI text, JetBrains Mono for the "code" details */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+
+html {
+  color-scheme: light;
+  &[data-bs-theme='dark'] { color-scheme: dark; }
+}
+
+body {
+  min-height: 100vh;
+  font-family: var(--lms-font-sans);
+  color: var(--lms-text);
+  -webkit-font-smoothing: antialiased;
+  // soft magenta + cyan "sparkle" glows over a subtle code-editor dot grid
+  background:
+    radial-gradient(900px circle at 100% 0%, var(--lms-glow-1), transparent 60%),
+    radial-gradient(700px circle at 0% 100%, var(--lms-glow-2), transparent 60%),
+    radial-gradient(var(--lms-grid-dot) 1px, transparent 1px) 0 0 / 22px 22px,
+    var(--lms-bg);
+  background-attachment: fixed;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+::selection {
+  background: rgba(var(--lms-pink-rgb), 0.25);
+}
+
+:focus-visible {
+  outline: 2px solid var(--lms-pink);
+  outline-offset: 2px;
+}
+
+.font-monospace,
+code,
+kbd {
+  font-family: var(--lms-font-mono);
+  letter-spacing: -0.01em;
+}
+
+// Bootstrap buttons compile their colours in Sass, so re-point them here
+.btn-primary {
+  --bs-btn-color: var(--lms-on-accent);
+  --bs-btn-bg: var(--lms-pink);
+  --bs-btn-border-color: var(--lms-pink);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--lms-purple);
+  --bs-btn-hover-border-color: var(--lms-purple);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--lms-purple);
+  --bs-btn-active-border-color: var(--lms-purple);
+  --bs-btn-focus-shadow-rgb: var(--lms-pink-rgb);
+}
+
+.form-control:focus {
+  border-color: var(--lms-pink);
+  box-shadow: 0 0 0 0.2rem rgba(var(--lms-pink-rgb), 0.2);
+}
+
+// Shared helpers
+.text-gradient {
+  background: var(--lms-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.status-dot {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+}
+
+.card-lms {
+  background: var(--lms-surface);
+  border: 1px solid var(--lms-border);
+  border-radius: var(--lms-radius);
+  box-shadow: var(--lms-shadow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

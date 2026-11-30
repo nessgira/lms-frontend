@@ -1,0 +1,14 @@
+@if (fieldMessage(); as msg) {
+  <div class="invalid-feedback d-block" role="alert">
+    <span class="bi bi-exclamation-circle me-1"></span>{{ msg }}
+  </div>
+}
+@if (backendMessage(); as msg) {
+  <div class="alert alert-danger d-flex gap-2 error-backend" role="alert">
+    <span class="bi bi-bug"></span>
+    <div>
+      <span class="error-code">// error {{ httpError()?.status }}</span>
+      <div>{{ msg }}</div>
+    </div>
+  </div>
+}

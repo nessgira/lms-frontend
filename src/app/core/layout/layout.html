@@ -1,0 +1,52 @@
+<a class="visually-hidden-focusable skip-link" href="#main-content">Skip to main content</a>
+
+<div class="app-shell" [class.nav-open]="navOpen()">
+  <aside class="app-sidebar" id="app-sidebar" aria-label="Main navigation">
+    <a routerLink="/" class="brand" (click)="closeNav()">
+      <span class="brand__mark font-monospace" aria-hidden="true">&lt;/&gt;</span>
+      <span class="brand__name">
+        Switchfully <span class="text-gradient">LMS</span>
+        <span class="brand__tag font-monospace">learn.build.grow()</span>
+      </span>
+    </a>
+
+    <nav class="side-nav">
+      @for (group of navGroups; track group.label) {
+        <p class="side-nav__label font-monospace">// {{ group.label }}</p>
+        <ul class="side-nav__list">
+          @for (item of group.items; track item.path) {
+            <li>
+              <a
+                class="side-link"
+                [routerLink]="item.path"
+                routerLinkActive="active"
+                ariaCurrentWhenActive="page"
+                (click)="closeNav()"
+              >
+                <i class="bi {{ item.icon }}" aria-hidden="true"></i>
+                <span>{{ item.label }}</span>
+              </a>
+            </li>
+          }
+        </ul>
+      }
+    </nav>
+
+    <div class="sidebar-foot font-monospace">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span>env: development</span>
+    </div>
+  </aside>
+
+  <div class="app-backdrop d-lg-none" (click)="closeNav()" aria-hidden="true"></div>
+
+  <div class="app-main">
+    <app-header [navOpen]="navOpen()" (menuToggle)="toggleNav()" />
+
+    <main id="main-content" class="app-content" tabindex="-1">
+      <router-outlet />
+    </main>
+
+    <app-footer />
+  </div>
+</div>

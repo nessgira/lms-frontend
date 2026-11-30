@@ -1,0 +1,50 @@
+<header class="app-header">
+  <button
+    type="button"
+    class="btn-icon d-lg-none"
+    (click)="menuToggle.emit()"
+    aria-controls="app-sidebar"
+    [attr.aria-expanded]="navOpen()"
+    aria-label="Toggle navigation"
+  >
+    <i class="bi bi-list" aria-hidden="true"></i>
+  </button>
+
+  <div class="term-path font-monospace d-none d-md-flex" aria-label="Current location">
+    <span class="term-path__root">~/lms</span>
+    <span class="term-path__current">{{ path() }}</span>
+    <span class="term-path__caret" aria-hidden="true"></span>
+  </div>
+
+  <form class="search" role="search" (submit)="$event.preventDefault()">
+    <i class="bi bi-search search__icon" aria-hidden="true"></i>
+    <input
+      #searchInput
+      type="search"
+      class="form-control search__input"
+      placeholder="Search courses, lessons…"
+      aria-label="Search courses and lessons"
+    />
+    <kbd class="search__kbd d-none d-md-inline">Ctrl K</kbd>
+  </form>
+
+  <div class="actions">
+    <button
+      type="button"
+      class="btn-icon"
+      (click)="themeService.toggle()"
+      [attr.aria-label]="isDark() ? 'Switch to light mode' : 'Switch to dark mode'"
+      [attr.title]="isDark() ? 'Light mode' : 'Dark mode'"
+    >
+      <i class="bi" [class.bi-sun]="isDark()" [class.bi-moon-stars]="!isDark()" aria-hidden="true"></i>
+    </button>
+
+    <button type="button" class="btn-icon position-relative" aria-label="Notifications">
+      <i class="bi bi-bell" aria-hidden="true"></i>
+      <span class="notif-dot" aria-hidden="true"></span>
+    </button>
+
+    <!-- Placeholder: replace with the Keycloak user later -->
+    <button type="button" class="avatar" aria-label="Account menu">ST</button>
+  </div>
+</header>
