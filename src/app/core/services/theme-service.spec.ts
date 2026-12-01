@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { ThemeService } from './theme.service';
+import { STORAGE_KEY, ThemeService } from './theme.service';
 
 describe('ThemeService', () => {
   beforeEach(() => {
@@ -12,7 +12,7 @@ describe('ThemeService', () => {
   const create = () => TestBed.inject(ThemeService);
 
   it('uses the saved theme from localStorage', () => {
-    localStorage.setItem('theme', 'dark');
+    localStorage.setItem(STORAGE_KEY, 'dark');
     expect(create().theme()).toBe('dark');
   });
 
@@ -31,7 +31,7 @@ describe('ThemeService', () => {
     service.toggle();
     TestBed.tick();
     expect(service.theme()).toBe('dark');
-    expect(localStorage.getItem('theme')).toBe('dark');
+    expect(localStorage.getItem(STORAGE_KEY)).toBe('dark');
     expect(document.documentElement.getAttribute('data-bs-theme')).toBe('dark');
   });
 });

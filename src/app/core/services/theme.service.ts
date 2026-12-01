@@ -2,7 +2,7 @@ import { DOCUMENT } from '@angular/common';
 import { Injectable, effect, inject, signal } from '@angular/core';
 
 export type Theme = 'light' | 'dark';
-const STORAGE_KEY = 'lms-theme';
+export const STORAGE_KEY = 'lms-theme';
 
 @Injectable({ providedIn: 'root' })
 export class ThemeService {
@@ -28,7 +28,7 @@ export class ThemeService {
     if (stored === 'light' || stored === 'dark') {
       return stored;
     }
-    
+
     const prefersDark = window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false;
     return prefersDark ? 'dark' : 'light';
   }
