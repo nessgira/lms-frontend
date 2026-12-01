@@ -6,5 +6,5 @@ import {AuthDebugProtected} from './core/auth/auth-debug-protected';
 
 export const routes: Routes = [
   { path: '', component: AuthDebug},
-  { path: '/studentonly', component: AuthDebugProtected, canActivate: [canActivateAuthRole]}
+  { path: 'authenticated-only', component: AuthDebugProtected, canActivate: [canActivateAuthRole]}
 ];
