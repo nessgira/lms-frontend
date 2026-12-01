@@ -40,7 +40,7 @@ export class AuthDebug {
   logout() { this.keycloak.logout({ redirectUri: window.location.origin }); }
 
   callMe() {
-    this.http.get(environment.backendUrl + '/api/me').subscribe({
+    this.http.get(environment.backendUrl + '/me').subscribe({
       next: (r) => this.result.set(JSON.stringify(r, null, 2)),
       error: (e) => this.result.set('Erreur ' + e.status),
     });
