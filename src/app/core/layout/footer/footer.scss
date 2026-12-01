@@ -53,6 +53,26 @@
   background: var(--lms-surface);
 }
 
+.backend-status {
+  color: var(--lms-text-muted);
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--lms-text-muted);
+  flex-shrink: 0;
+
+  &.status-up {
+    background: #22c55e;
+  }
+
+  &.status-down {
+    background: #ef4444;
+  }
+}
+
 @media (max-width: 991.98px) {
   .app-footer {
     padding: 1rem 1.25rem;

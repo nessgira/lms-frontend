@@ -12,7 +12,13 @@
   </nav>
 
   <div class="app-footer__meta font-monospace">
-    <span class="status-dot" aria-hidden="true"></span>
+    <span class="backend-status">API: {{ apiStatus() }}</span>
+    <span
+      class="status-dot"
+      [class.status-up]="apiStatus() === 'UP'"
+      [class.status-down]="apiStatus() === 'DOWN'"
+      aria-hidden="true">
+  </span>
     <span class="version">v{{ version }}</span>
   </div>
 </footer>

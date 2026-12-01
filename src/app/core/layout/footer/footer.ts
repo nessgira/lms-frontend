@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { HealthService } from '../../services/health.service';
+import { catchError, map, of } from 'rxjs';
 
 @Component({
   imports: [],
@@ -9,4 +12,14 @@ import { Component } from '@angular/core';
 export class Footer {
   protected readonly year = new Date().getFullYear();
   protected readonly version = '0.1.0';
+
+  private readonly apiStatus = toSignal(
+    inject(HealthService)
+      .ping()
+      .pipe(
+        map((r) => r.status),
+        catchError(() => of('DOWN')),
+      ),
+    { initialValue: '...' },
+  );
 }
