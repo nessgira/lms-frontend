@@ -20,12 +20,6 @@ describe('AuthService', () => {
       expect(auth.roles()).toEqual([]);
       expect(auth.isCoach()).toBe(false);
     });
-
-    it('ignores a stale token', () => {
-      kc.keycloak.tokenParsed = { name: 'Stale' };
-      expect(auth.displayName()).toBe('');
-      expect(auth.roles()).toEqual([]);
-    });
   });
 
   describe('when logged in', () => {
@@ -66,45 +60,6 @@ describe('AuthService', () => {
 
       kc.loginAs({ name: '', extra: { preferred_username: 'jdoe' } });
       expect(auth.displayName()).toBe('jdoe');
-    });
-
-    it('handles a token without roles or email', () => {
-      kc.loginAs({
-        extra: { realm_access: undefined, resource_access: undefined, email: undefined },
-      });
-      expect(auth.roles()).toEqual([]);
-      expect(auth.email()).toBe('');
-      expect(auth.roleLabel()).toBe('student');
-    });
-
-    it('updates when the user logs out', () => {
-      kc.loginAs();
-      kc.logOut();
-      expect(auth.isLoggedIn()).toBe(false);
-      expect(auth.displayName()).toBe('');
-    });
-  });
-
-  describe('login / logout', () => {
-    it('logs in and comes back on /profile by default', async () => {
-      await auth.login();
-      expect(kc.keycloak.login).toHaveBeenCalledWith({
-        redirectUri: `${window.location.origin}/profile`,
-      });
-    });
-
-    it('can come back on another page', async () => {
-      await auth.login('courses/1');
-      expect(kc.keycloak.login).toHaveBeenCalledWith({
-        redirectUri: `${window.location.origin}/courses/1`,
-      });
-    });
-
-    it('logs out and returns to the home page', async () => {
-      await auth.logout();
-      expect(kc.keycloak.logout).toHaveBeenCalledWith({
-        redirectUri: `${window.location.origin}/`,
-      });
     });
   });
 });

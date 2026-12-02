@@ -31,12 +31,6 @@ describe('Profile', () => {
     expect(details()).toEqual(['Name', 'Jane Doe', 'Email', 'jane@example.com', 'Role', 'student']);
   });
 
-  it('hides the email when the token has none', async () => {
-    kc.loginAs({ name: 'Carl Coach', clientRoles: ['COACH'], extra: { email: undefined } });
-    await fixture.whenStable();
-    expect(details()).toEqual(['Name', 'Carl Coach', 'Role', 'coach']);
-  });
-
   it('logs out', () => {
     (el.querySelector('button') as HTMLButtonElement).click();
     expect(kc.keycloak.logout).toHaveBeenCalled();

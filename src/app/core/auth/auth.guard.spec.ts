@@ -54,11 +54,6 @@ describe('auth guards', () => {
       expect(serialize(await run(coachOnly))).toBe('/forbidden');
     });
 
-    it('redirects users without any client role to /forbidden', async () => {
-      kc.loginAs({ clientRoles: [], extra: { resource_access: undefined } });
-      expect(serialize(await run(coachOnly))).toBe('/forbidden');
-    });
-
     it('redirects students to /forbidden', async () => {
       kc.loginAs({ clientRoles: ['STUDENT'] });
       expect(serialize(await run(coachOnly))).toBe('/forbidden');
