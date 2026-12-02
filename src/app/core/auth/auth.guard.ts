@@ -32,6 +32,20 @@ export const roleGuard = (role: AppRole): CanActivateFn =>
   });
 
 /**
+ * Route `/register` has no page of its own: it opens the Keycloak registration page,
+ * or goes straight to the profile if already logged in.
+ */
+export const registerRedirectGuard: CanActivateFn = createAuthGuard<CanActivateFn>(
+  async (_route, _state, { authenticated }) => {
+    if (authenticated) {
+      return inject(Router).parseUrl('/profile');
+    }
+    await inject(AuthService).register();
+    return false;
+  },
+);
+
+/**
  * Route `/login` has no page of its own: it starts the Keycloak login,
  * or goes straight to the profile if already logged in.
  */

@@ -166,6 +166,26 @@
   }
 }
 
+.btn-register {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 2.5rem;
+  margin-left: 0.35rem;
+  padding: 0 1rem;
+  border: 1px solid var(--lms-border);
+  border-radius: 0.6rem;
+  background: transparent;
+  color: var(--lms-text);
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: background-color 0.15s ease;
+
+  &:hover {
+    background: var(--lms-accent-soft);
+  }
+}
+
 .btn-login {
   display: inline-flex;
   align-items: center;
@@ -207,5 +227,22 @@
   .app-header {
     padding: 0 1rem;
     gap: 0.5rem;
+  }
+}
+
+// Small screens: icon-only Register / Log in buttons, the label stays for screen readers
+@media (max-width: 575.98px) {
+  .btn-register,
+  .btn-login {
+    padding: 0 0.75rem;
+
+    span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
   }
 }

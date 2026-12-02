@@ -6,7 +6,7 @@ import { environment } from '../../../environments/environment';
 
 export type AppRole = 'STUDENT' | 'COACH';
 
-/** Page the user lands on after logging in. */
+/** Page the user lands on after logging in or registering. */
 export const LOGIN_REDIRECT_PATH = '/profile';
 
 /**
@@ -30,6 +30,11 @@ export class AuthService {
   });
 
   readonly isLoggedIn = computed(() => this.state().authenticated);
+
+  /** Keycloak id (`sub`) of the logged-in user, or '' when logged out. Stays equal across token refreshes. */
+  readonly userId = computed(() =>
+    this.isLoggedIn() ? ((this.state().token?.sub as string | undefined) ?? '') : '',
+  );
 
   readonly displayName = computed(() => {
     const token = this.state().token;
@@ -69,6 +74,14 @@ export class AuthService {
   /** Sends the user to the Keycloak login page; afterwards Keycloak redirects back to `redirectPath`. */
   login(redirectPath: string = LOGIN_REDIRECT_PATH): Promise<void> {
     return this.keycloak.login({ redirectUri: this.absoluteUrl(redirectPath) });
+  }
+
+  /**
+   * Sends the visitor to the Keycloak registration page; once registered they are logged in
+   * and Keycloak redirects back to `redirectPath`.
+   */
+  register(redirectPath: string = LOGIN_REDIRECT_PATH): Promise<void> {
+    return this.keycloak.register({ redirectUri: this.absoluteUrl(redirectPath) });
   }
 
   /** Ends the Keycloak session and returns to the home page. */

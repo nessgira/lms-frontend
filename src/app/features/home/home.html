@@ -7,6 +7,7 @@
   <div class="hero__actions">
     <a routerLink="/courses" class="btn btn--primary">Browse courses</a>
     @if (!auth.isLoggedIn()) {
+      <a routerLink="/register" class="btn btn--ghost">Register</a>
       <a routerLink="/login" class="btn btn--ghost">Log in</a>
     }
   </div>

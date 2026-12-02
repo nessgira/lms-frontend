@@ -1,5 +1,7 @@
 import {
   ApplicationConfig,
+  inject,
+  provideAppInitializer,
   provideBrowserGlobalErrorListeners,
   provideZonelessChangeDetection,
 } from '@angular/core';
@@ -16,6 +18,7 @@ import { routes } from './app.routes';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { environment } from '../environments/environment';
 import { backendBearerCondition } from './core/auth/auth.interceptor';
+import { CurrentUserService } from './core/user/current-user.service';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -43,5 +46,9 @@ export const appConfig: ApplicationConfig = {
     },
     provideHttpClient(withInterceptors([includeBearerTokenInterceptor])),
     provideRouter(routes),
+    // Saves the logged-in user in our database (also right after registering)
+    provideAppInitializer(() => {
+      inject(CurrentUserService);
+    }),
   ],
 };

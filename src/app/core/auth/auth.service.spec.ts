@@ -19,13 +19,22 @@ describe('AuthService', () => {
       expect(auth.email()).toBe('');
       expect(auth.roles()).toEqual([]);
       expect(auth.isCoach()).toBe(false);
+      expect(auth.userId()).toBe('');
+    });
+
+    it('opens the Keycloak registration page, returning to /profile', async () => {
+      await auth.register();
+      expect(kc.keycloak.register).toHaveBeenCalledWith({
+        redirectUri: `${window.location.origin}/profile`,
+      });
     });
   });
 
   describe('when logged in', () => {
     it('exposes the user name, email and roles', () => {
-      kc.loginAs({ name: 'Jane Doe', clientRoles: ['student'] });
+      kc.loginAs({ id: 'jane-id', name: 'Jane Doe', clientRoles: ['student'] });
       expect(auth.isLoggedIn()).toBe(true);
+      expect(auth.userId()).toBe('jane-id');
       expect(auth.displayName()).toBe('Jane Doe');
       expect(auth.email()).toBe('jane@example.com');
       expect(auth.roles()).toEqual(['STUDENT']);

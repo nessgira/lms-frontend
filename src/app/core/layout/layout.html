@@ -44,6 +44,9 @@
     <app-header [navOpen]="navOpen()" (menuToggle)="toggleNav()" />
 
     <main id="main-content" class="app-content" tabindex="-1">
+      @if (currentUser.error(); as error) {
+        <app-error-message class="user-sync-error" [httpError]="error" />
+      }
       <router-outlet />
     </main>
 

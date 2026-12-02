@@ -1,8 +1,11 @@
 import { Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { provideRouter, Router } from '@angular/router';
 import { Layout } from './layout';
-import { provideKeycloakMock } from '../../../testing/keycloak-mock';
+import { KeycloakTestController, provideKeycloakMock } from '../../../testing/keycloak-mock';
+import { CURRENT_USER_URL } from '../user/current-user.service';
 
 @Component({ template: '<p class="routed-page">routed page</p>' })
 class DummyPage {}
@@ -33,6 +36,8 @@ describe('LayoutComponent', () => {
           { path: '**', component: DummyPage },
         ]),
         provideKeycloakMock(),
+        provideHttpClient(),
+        provideHttpClientTesting(),
       ],
     }).compileComponents();
 
@@ -147,5 +152,33 @@ describe('LayoutComponent', () => {
       await fixture.whenStable();
       expect(el.querySelector('main .routed-page')).toBeTruthy();
     });
+  });
+});
+
+describe('LayoutComponent – saving the logged-in user', () => {
+  it('shows an error when the backend could not save the user, and hides it otherwise', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    const kc = new KeycloakTestController();
+    TestBed.configureTestingModule({
+      imports: [Layout],
+      providers: [provideRouter([]), kc.providers, provideHttpClient(), provideHttpClientTesting()],
+    });
+    const http = TestBed.inject(HttpTestingController);
+    const fixture = TestBed.createComponent(Layout);
+    const el: HTMLElement = fixture.nativeElement;
+    await fixture.whenStable();
+    expect(el.querySelector('.user-sync-error .alert')).toBeNull();
+
+    kc.loginAs();
+    await fixture.whenStable();
+    http
+      .expectOne(CURRENT_USER_URL)
+      .flush({ message: 'missing valid role' }, { status: 403, statusText: 'Forbidden' });
+    await fixture.whenStable();
+    expect(el.querySelector('.user-sync-error .alert')?.textContent).toContain('error 403');
+
+    kc.logOut();
+    await fixture.whenStable();
+    expect(el.querySelector('.user-sync-error .alert')).toBeNull();
   });
 });

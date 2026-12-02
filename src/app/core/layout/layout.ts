@@ -1,7 +1,9 @@
-import { Component, HostListener, signal } from '@angular/core';
+import { Component, HostListener, inject, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { Header } from './header/header';
 import { Footer } from './footer/footer';
+import { ErrorMessage } from '../../shared/components/error-message/error-message';
+import { CurrentUserService } from '../user/current-user.service';
 
 interface NavItem {
   label: string;
@@ -17,12 +19,13 @@ interface NavGroup {
 @Component({
   selector: 'app-layout',
   standalone: true,
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, Header, Footer],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, Header, Footer, ErrorMessage],
   templateUrl: './layout.html',
   styleUrl: './layout.scss',
 })
 export class Layout {
   protected readonly navOpen = signal(false);
+  protected readonly currentUser = inject(CurrentUserService);
 
   // Paths are placeholders until the feature routes exist
   protected readonly navGroups: NavGroup[] = [
