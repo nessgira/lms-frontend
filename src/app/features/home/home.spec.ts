@@ -1,18 +1,21 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Home } from './home';
 import { provideRouter } from '@angular/router';
+import { KeycloakTestController } from '../../../testing/keycloak-mock';
 
 describe('Home', () => {
   let fixture: ComponentFixture<Home>;
   let el: HTMLElement;
+  let kc: KeycloakTestController;
 
   beforeEach(async () => {
+    kc = new KeycloakTestController();
     await TestBed.configureTestingModule({
       imports: [Home],
-      providers: [provideRouter([])],
+      providers: [provideRouter([]), kc.providers],
     }).compileComponents();
     fixture = TestBed.createComponent(Home);
-    fixture.detectChanges();
+    await fixture.whenStable();
     el = fixture.nativeElement;
   });
 
@@ -36,5 +39,12 @@ describe('Home', () => {
   it('links to courses and login', () => {
     const links = Array.from(el.querySelectorAll('a')).map((a) => a.getAttribute('href'));
     expect(links).toEqual(['/courses', '/login']);
+  });
+
+  it('hides the login link when already logged in', async () => {
+    kc.loginAs();
+    await fixture.whenStable();
+    const links = Array.from(el.querySelectorAll('a')).map((a) => a.getAttribute('href'));
+    expect(links).toEqual(['/courses']);
   });
 });

@@ -1,6 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { AuthDebug } from '../../core/auth/auth-debug';
+import { AuthService } from '../../core/auth/auth.service';
 
 @Component({
   imports: [RouterLink],
@@ -8,4 +8,6 @@ import { AuthDebug } from '../../core/auth/auth-debug';
   styleUrl: './home.scss',
   templateUrl: './home.html',
 })
-export class Home {}
+export class Home {
+  protected readonly auth = inject(AuthService);
+}

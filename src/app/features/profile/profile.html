@@ -1,0 +1,19 @@
+<section class="profile">
+  <h1>My profile</h1>
+  <p class="profile__status">Logged in as {{ auth.roleLabel() }} {{ auth.displayName() }}</p>
+
+  <dl class="profile__details">
+    <dt>Name</dt>
+    <dd>{{ auth.displayName() }}</dd>
+    @if (auth.email()) {
+      <dt>Email</dt>
+      <dd>{{ auth.email() }}</dd>
+    }
+    <dt>Role</dt>
+    <dd class="text-capitalize">{{ auth.roleLabel() }}</dd>
+  </dl>
+
+  <button type="button" class="btn btn--ghost" (click)="auth.logout()">
+    <i class="bi bi-box-arrow-right" aria-hidden="true"></i> Log out
+  </button>
+</section>

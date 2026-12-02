@@ -8,13 +8,14 @@ import {
   output,
   viewChild,
 } from '@angular/core';
-import { NavigationEnd, Router } from '@angular/router';
+import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { filter, map } from 'rxjs';
 import { ThemeService } from '../../services/theme.service';
+import { AuthService } from '../../auth/auth.service';
 
 @Component({
-  imports: [],
+  imports: [RouterLink],
   selector: 'app-header',
   styleUrl: './header.scss',
   templateUrl: './header.html',
@@ -26,6 +27,18 @@ export class Header {
   private readonly router = inject(Router);
   protected readonly themeService = inject(ThemeService);
   protected readonly isDark = computed(() => this.themeService.theme() === 'dark');
+
+  protected readonly auth = inject(AuthService);
+  // "Jane Doe" -> "JD"
+  protected readonly initials = computed(() =>
+    this.auth
+      .displayName()
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((part) => part[0].toUpperCase())
+      .join(''),
+  );
 
   private readonly searchInput = viewChild<ElementRef<HTMLInputElement>>('searchInput');
 

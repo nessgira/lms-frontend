@@ -1,0 +1,54 @@
+:host {
+  display: block;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+.profile {
+  background: var(--lms-surface);
+  border: 1px solid var(--lms-border);
+  border-radius: var(--lms-radius);
+  box-shadow: var(--lms-shadow);
+  padding: 2rem;
+}
+
+h1 {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--lms-text);
+}
+
+.profile {
+  &__status {
+    color: var(--lms-text-muted);
+  }
+
+  &__details {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.5rem 1.5rem;
+    margin: 1.5rem 0;
+    dt {
+      color: var(--lms-text-muted);
+      font-weight: 500;
+    }
+    dd {
+      margin: 0;
+      color: var(--lms-text);
+    }
+  }
+}
+
+.btn {
+  padding: 0.55rem 1.2rem;
+  border-radius: var(--lms-radius);
+  font-weight: 600;
+  &--ghost {
+    border: 1px solid var(--lms-border);
+    color: var(--lms-text);
+  }
+  &--ghost:hover {
+    background: var(--lms-accent-soft);
+  }
+}

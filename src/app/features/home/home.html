@@ -1,12 +1,14 @@
 <section class="hero">
   <h1>Learning that works for everyone</h1>
   <p class="hero__lead">
-    Follow your courses, track your progress and get clear feedback fast.
-    Teaching a course should feel just as good as taking one.
+    Follow your courses, track your progress and get clear feedback fast. Teaching a course should
+    feel just as good as taking one.
   </p>
   <div class="hero__actions">
     <a routerLink="/courses" class="btn btn--primary">Browse courses</a>
-    <a routerLink="/login" class="btn btn--ghost">Log in</a>
+    @if (!auth.isLoggedIn()) {
+      <a routerLink="/login" class="btn btn--ghost">Log in</a>
+    }
   </div>
 </section>
 

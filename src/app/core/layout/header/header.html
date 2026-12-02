@@ -36,7 +36,12 @@
       [attr.aria-label]="isDark() ? 'Switch to light mode' : 'Switch to dark mode'"
       [attr.title]="isDark() ? 'Light mode' : 'Dark mode'"
     >
-      <i class="bi" [class.bi-sun]="isDark()" [class.bi-moon-stars]="!isDark()" aria-hidden="true"></i>
+      <i
+        class="bi"
+        [class.bi-sun]="isDark()"
+        [class.bi-moon-stars]="!isDark()"
+        aria-hidden="true"
+      ></i>
     </button>
 
     <button type="button" class="btn-icon position-relative" aria-label="Notifications">
@@ -44,7 +49,31 @@
       <span class="notif-dot" aria-hidden="true"></span>
     </button>
 
-    <!-- Placeholder: replace with the Keycloak user later -->
-    <button type="button" class="avatar" aria-label="Account menu">ST</button>
+    @if (auth.isLoggedIn()) {
+      <a
+        routerLink="/profile"
+        class="user"
+        [attr.title]="'Logged in as ' + auth.roleLabel() + ' ' + auth.displayName()"
+      >
+        <span class="user__label d-none d-md-inline">
+          Logged in as {{ auth.roleLabel() }} <strong>{{ auth.displayName() }}</strong>
+        </span>
+        <span class="avatar" aria-hidden="true">{{ initials() }}</span>
+      </a>
+      <button
+        type="button"
+        class="btn-icon logout"
+        (click)="auth.logout()"
+        aria-label="Log out"
+        title="Log out"
+      >
+        <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+      </button>
+    } @else {
+      <button type="button" class="btn-login" (click)="auth.login()">
+        <i class="bi bi-box-arrow-in-right" aria-hidden="true"></i>
+        <span>Log in</span>
+      </button>
+    }
   </div>
 </header>
