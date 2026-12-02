@@ -9,19 +9,13 @@ import {
   withAutoRefreshToken,
   AutoRefreshTokenService,
   UserActivityService,
-  createInterceptorCondition,
-  IncludeBearerTokenCondition,
   includeBearerTokenInterceptor,
   INCLUDE_BEARER_TOKEN_INTERCEPTOR_CONFIG,
 } from 'keycloak-angular';
 import { routes } from './app.routes';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { environment } from '../environments/environment';
-
-const apiCondition = createInterceptorCondition<IncludeBearerTokenCondition>({
-  urlPattern: /^(http:\/\/localhost:8080)(\/.*)?$/i,
-  bearerPrefix: 'Bearer',
-});
+import { backendBearerCondition } from './core/auth/auth.interceptor';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -32,12 +26,21 @@ export const appConfig: ApplicationConfig = {
       initOptions: {
         onLoad: 'check-sso',
         pkceMethod: 'S256',
+        silentCheckSsoRedirectUri: `${window.location.origin}/silent-check-sso.html`,
         checkLoginIframe: false,
       },
-      features: [withAutoRefreshToken({ onInactivityTimeout: 'logout', sessionTimeout: 900000 })],
+      // Refreshes the access token when it expires, as long as the user was active
+      // in the last 15 minutes; otherwise the user is logged out.
+      // The bearer interceptor also refreshes the token (if needed) before each backend call.
+      features: [
+        withAutoRefreshToken({ onInactivityTimeout: 'logout', sessionTimeout: 15 * 60 * 1000 }),
+      ],
       providers: [AutoRefreshTokenService, UserActivityService],
     }),
-    { provide: INCLUDE_BEARER_TOKEN_INTERCEPTOR_CONFIG, useValue: [apiCondition] },
+    {
+      provide: INCLUDE_BEARER_TOKEN_INTERCEPTOR_CONFIG,
+      useValue: [backendBearerCondition(environment.apiUrl)],
+    },
     provideHttpClient(withInterceptors([includeBearerTokenInterceptor])),
     provideRouter(routes),
   ],

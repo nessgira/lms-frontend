@@ -1,11 +1,13 @@
 import { Routes } from '@angular/router';
 import { Home } from './features/home/home';
-import {canActivateAuthRole} from './core/auth/auth.guard';
-import {AuthDebug} from './core/auth/auth-debug';
-import {AuthDebugProtected} from './core/auth/auth-debug-protected';
+import { Profile } from './features/profile/profile';
+import { Forbidden } from './features/forbidden/forbidden';
+import { authGuard, loginRedirectGuard } from './core/auth/auth.guard';
 
 export const routes: Routes = [
   { path: '', component: Home },
-  { path: 'login', component: AuthDebug},
-  { path: 'authenticated-only', component: AuthDebugProtected, canActivate: [canActivateAuthRole]}
+  // No login page of our own: /login starts the Keycloak login (links from other pages keep working)
+  { path: 'login', canActivate: [loginRedirectGuard], children: [] },
+  { path: 'profile', component: Profile, canActivate: [authGuard] },
+  { path: 'forbidden', component: Forbidden },
 ];

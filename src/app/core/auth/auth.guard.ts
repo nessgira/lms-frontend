@@ -1,31 +1,46 @@
 import { inject } from '@angular/core';
-import { ActivatedRouteSnapshot, CanActivateFn, Router, RouterStateSnapshot, UrlTree } from '@angular/router';
-import Keycloak from 'keycloak-js';
+import { CanActivateFn, Router } from '@angular/router';
 import { AuthGuardData, createAuthGuard } from 'keycloak-angular';
 import { environment } from '../../../environments/environment';
+import { AppRole, AuthService } from './auth.service';
 
-const isAccessAllowed = async (
-  route: ActivatedRouteSnapshot,
-  state: RouterStateSnapshot,
-  authData: AuthGuardData
-): Promise<boolean | UrlTree> => {
+const grantedRoles = ({ grantedRoles }: AuthGuardData): string[] =>
+  [
+    ...grantedRoles.realmRoles,
+    ...(grantedRoles.resourceRoles[environment.keycloak.clientId] ?? []),
+  ].map((role) => role.toUpperCase());
 
-  const keycloak = inject(Keycloak);
-  const router = inject(Router);
-  const { authenticated, grantedRoles } = authData;
-
-  if (!authenticated) {
-    await keycloak.login({ redirectUri: window.location.origin + state.url });
+/** Only for logged-in users; anyone else is sent to the Keycloak login page and back to this url. */
+export const authGuard: CanActivateFn = createAuthGuard<CanActivateFn>(
+  async (_route, state, { authenticated }) => {
+    if (authenticated) {
+      return true;
+    }
+    await inject(AuthService).login(state.url);
     return false;
-  }
+  },
+);
 
-  const requiredRole = route.data['role'] as string | undefined;
-  const clientRoles = grantedRoles.resourceRoles[environment.keycloak.clientId] ?? [];
+/** Only for logged-in users with `role`; logged-in users without it go to /forbidden. */
+export const roleGuard = (role: AppRole): CanActivateFn =>
+  createAuthGuard<CanActivateFn>(async (_route, state, authData) => {
+    if (!authData.authenticated) {
+      await inject(AuthService).login(state.url);
+      return false;
+    }
+    return grantedRoles(authData).includes(role) || inject(Router).parseUrl('/forbidden');
+  });
 
-  if (!requiredRole || clientRoles.includes(requiredRole)) {
-    return true;
-  }
-  return router.parseUrl('/forbidden');
-};
-
-export const canActivateAuthRole = createAuthGuard<CanActivateFn>(isAccessAllowed);
+/**
+ * Route `/login` has no page of its own any more: it starts the Keycloak login
+ * (so existing links keep working), or goes straight to the profile if already logged in.
+ */
+export const loginRedirectGuard: CanActivateFn = createAuthGuard<CanActivateFn>(
+  async (_route, _state, { authenticated }) => {
+    if (authenticated) {
+      return inject(Router).parseUrl('/profile');
+    }
+    await inject(AuthService).login();
+    return false;
+  },
+);

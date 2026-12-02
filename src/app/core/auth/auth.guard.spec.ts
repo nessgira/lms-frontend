@@ -1,0 +1,84 @@
+import { TestBed } from '@angular/core/testing';
+import {
+  ActivatedRouteSnapshot,
+  CanActivateFn,
+  Router,
+  RouterStateSnapshot,
+  UrlTree,
+} from '@angular/router';
+import { provideRouter } from '@angular/router';
+import { authGuard, loginRedirectGuard, roleGuard } from './auth.guard';
+import { KeycloakTestController } from '../../../testing/keycloak-mock';
+
+describe('auth guards', () => {
+  let kc: KeycloakTestController;
+
+  const run = (guard: CanActivateFn, url = '/courses/1') =>
+    TestBed.runInInjectionContext(() =>
+      guard({} as ActivatedRouteSnapshot, { url } as RouterStateSnapshot),
+    ) as Promise<boolean | UrlTree>;
+
+  const serialize = (result: boolean | UrlTree) =>
+    result instanceof UrlTree ? TestBed.inject(Router).serializeUrl(result) : result;
+
+  beforeEach(() => {
+    kc = new KeycloakTestController();
+    TestBed.configureTestingModule({ providers: [provideRouter([]), kc.providers] });
+  });
+
+  describe('authGuard', () => {
+    it('lets logged-in users through', async () => {
+      kc.loginAs();
+      expect(await run(authGuard)).toBe(true);
+      expect(kc.keycloak.login).not.toHaveBeenCalled();
+    });
+
+    it('sends other users to the Keycloak login and back to the requested page', async () => {
+      expect(await run(authGuard, '/courses/1')).toBe(false);
+      expect(kc.keycloak.login).toHaveBeenCalledWith({
+        redirectUri: `${window.location.origin}/courses/1`,
+      });
+    });
+  });
+
+  describe("roleGuard('COACH')", () => {
+    const coachOnly = roleGuard('COACH');
+
+    it('lets coaches through (client role)', async () => {
+      kc.loginAs({ clientRoles: ['COACH'] });
+      expect(await run(coachOnly)).toBe(true);
+    });
+
+    it('lets coaches through (realm role, any case)', async () => {
+      kc.loginAs({ clientRoles: [], realmRoles: ['coach'] });
+      expect(await run(coachOnly)).toBe(true);
+    });
+
+    it('redirects students to /forbidden', async () => {
+      kc.loginAs({ clientRoles: ['STUDENT'] });
+      expect(serialize(await run(coachOnly))).toBe('/forbidden');
+    });
+
+    it('sends logged-out users to the Keycloak login', async () => {
+      expect(await run(coachOnly, '/coach')).toBe(false);
+      expect(kc.keycloak.login).toHaveBeenCalledWith({
+        redirectUri: `${window.location.origin}/coach`,
+      });
+    });
+  });
+
+  describe('loginRedirectGuard (/login)', () => {
+    it('starts the Keycloak login, returning to /profile', async () => {
+      expect(await run(loginRedirectGuard, '/login')).toBe(false);
+      expect(kc.keycloak.login).toHaveBeenCalledWith({
+        redirectUri: `${window.location.origin}/profile`,
+      });
+    });
+
+    it('goes straight to /profile when already logged in', async () => {
+      kc.loginAs();
+      expect(serialize(await run(loginRedirectGuard, '/login'))).toBe('/profile');
+      expect(kc.keycloak.login).not.toHaveBeenCalled();
+    });
+  });
+});

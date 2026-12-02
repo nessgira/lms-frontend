@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { Layout } from './layout';
+import { provideKeycloakMock } from '../../../testing/keycloak-mock';
 
 @Component({ template: '<p class="routed-page">routed page</p>' })
 class DummyPage {}
@@ -31,6 +32,7 @@ describe('LayoutComponent', () => {
           { path: 'courses', component: DummyPage },
           { path: '**', component: DummyPage },
         ]),
+        provideKeycloakMock(),
       ],
     }).compileComponents();
 

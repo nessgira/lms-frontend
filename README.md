@@ -12,6 +12,23 @@ ng serve
 
 Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
 
+## Authentication (Keycloak)
+
+Login is handled by Keycloak (realm and client in `src/environments/environment.ts`); there is no login form in this app.
+
+- `AuthService` (`src/app/core/auth/auth.service.ts`) exposes the login state as signals (`isLoggedIn`, `displayName`, `email`, `roles`, `isCoach`) and has `login(redirectPath = '/profile')` and `logout()`. Use it instead of talking to `keycloak-js` directly.
+- Route guards (`src/app/core/auth/auth.guard.ts`):
+  - `authGuard`: logged-out users are sent to the Keycloak login and come back to the page they asked for.
+  - `roleGuard('COACH')`: like `authGuard`, but logged-in users without the role are sent to `/forbidden`.
+  - `/login` has no page of its own: it starts the Keycloak login (or goes to `/profile` when already logged in).
+- Only requests to `environment.apiUrl` (or relative `/api/...` urls, through the dev proxy) get the `Authorization: Bearer <token>` header. The token is refreshed before such a request and when it expires, as long as the user was active in the last 15 minutes.
+- In unit tests, use `KeycloakTestController` / `provideKeycloakMock()` from `src/testing/keycloak-mock.ts`.
+
+### Keycloak realm settings (done by hand in the admin console)
+
+- Client `lms-winxclub-frontend`: valid redirect URIs and web origins must include the app url (e.g. `http://localhost:4200/*`), so `silent-check-sso.html` and the redirect to `/profile` are allowed.
+- Wrong password / unknown account message: **Realm settings → Localization → Realm overrides**, language English, key `invalidUserMessage`, value `Invalid credentials`.
+
 ## Code scaffolding
 
 Angular CLI includes powerful code scaffolding tools. To generate a new component, run:

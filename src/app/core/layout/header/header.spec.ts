@@ -3,6 +3,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { Header } from './header';
 import { ThemeService } from '../../services/theme.service';
+import { KeycloakTestController } from '../../../../testing/keycloak-mock';
 
 @Component({ template: '' })
 class DummyPage {}
@@ -13,6 +14,7 @@ describe('HeaderComponent', () => {
   let el: HTMLElement;
   let router: Router;
   let theme: ThemeService;
+  let kc: KeycloakTestController;
 
   const query = <T extends Element = HTMLElement>(selector: string) =>
     el.querySelector(selector) as T;
@@ -25,6 +27,7 @@ describe('HeaderComponent', () => {
   beforeEach(async () => {
     localStorage.clear();
     localStorage.setItem('lms-theme', 'light');
+    kc = new KeycloakTestController();
 
     await TestBed.configureTestingModule({
       imports: [Header],
@@ -33,6 +36,7 @@ describe('HeaderComponent', () => {
           { path: 'courses', component: DummyPage },
           { path: 'old', redirectTo: 'courses' },
         ]),
+        kc.providers,
       ],
     }).compileComponents();
 
@@ -154,5 +158,57 @@ describe('HeaderComponent', () => {
     const event = new Event('submit', { cancelable: true });
     query('form.search').dispatchEvent(event);
     expect(event.defaultPrevented).toBe(true);
+  });
+
+  describe('login state', () => {
+    const loginButton = () => query<HTMLButtonElement>('.btn-login');
+    const userLink = () => query<HTMLAnchorElement>('.user');
+    const logoutButton = () => query<HTMLButtonElement>('button[aria-label="Log out"]');
+
+    it('shows a Log in button when logged out', () => {
+      expect(loginButton().textContent?.trim()).toBe('Log in');
+      expect(userLink()).toBeNull();
+      expect(logoutButton()).toBeNull();
+    });
+
+    it('starts the Keycloak login and comes back on /profile', () => {
+      loginButton().click();
+      expect(kc.keycloak.login).toHaveBeenCalledWith({
+        redirectUri: `${window.location.origin}/profile`,
+      });
+    });
+
+    it('shows "Logged in as student <name>" and hides Log in when logged in as a student', async () => {
+      kc.loginAs({ name: 'Jane Doe', clientRoles: ['STUDENT'] });
+      await fixture.whenStable();
+      expect(loginButton()).toBeNull();
+      expect(query('.user__label').textContent?.replace(/\s+/g, ' ').trim()).toBe(
+        'Logged in as student Jane Doe',
+      );
+      expect(userLink().getAttribute('href')).toBe('/profile');
+      expect(query('.avatar').textContent?.trim()).toBe('JD');
+    });
+
+    it('shows "Logged in as coach <name>" for a coach', async () => {
+      kc.loginAs({ name: 'Carl Coach', clientRoles: ['COACH'] });
+      await fixture.whenStable();
+      expect(query('.user__label').textContent?.replace(/\s+/g, ' ').trim()).toBe(
+        'Logged in as coach Carl Coach',
+      );
+    });
+
+    it('logs out via Keycloak and shows Log in again', async () => {
+      kc.loginAs();
+      await fixture.whenStable();
+      logoutButton().click();
+      expect(kc.keycloak.logout).toHaveBeenCalledWith({
+        redirectUri: `${window.location.origin}/`,
+      });
+
+      kc.logOut();
+      await fixture.whenStable();
+      expect(loginButton()).toBeTruthy();
+      expect(userLink()).toBeNull();
+    });
   });
 });
