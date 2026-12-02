@@ -81,6 +81,28 @@ describe('CurrentUserService', () => {
     expect(service.user()?.id).toBe('carl-db-id');
   });
 
+  it('cancels the pending request when another user logs in', () => {
+    login('jane-id');
+    const first = http.expectOne(CURRENT_USER_URL);
+
+    login('carl-id');
+    expect(first.cancelled).toBe(true);
+    http.expectOne(CURRENT_USER_URL).flush({ ...jane, id: 'carl-db-id' });
+
+    expect(service.user()?.id).toBe('carl-db-id');
+  });
+
+  it('cancels the pending request on logout, so a late answer cannot log the user back in', () => {
+    login();
+    const pending = http.expectOne(CURRENT_USER_URL);
+
+    kc.logOut();
+    TestBed.tick();
+
+    expect(pending.cancelled).toBe(true);
+    expect(service.user()).toBeNull();
+  });
+
   it('exposes the error when the backend refuses the user', () => {
     login();
     http
