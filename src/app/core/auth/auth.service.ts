@@ -46,7 +46,7 @@ export class AuthService {
 
   /**
    * Roles of our own client (`environment.keycloak.clientId`), upper-cased (e.g. `STUDENT`, `COACH`).
-   * Realm roles are ignored: the realm is shared with other teams.
+   * Realm roles are ignored: the realm is shared with other teams for now.
    */
   readonly roles = computed<string[]>(() => {
     const token = this.state().token;

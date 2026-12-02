@@ -4,7 +4,7 @@ import { AuthGuardData, createAuthGuard } from 'keycloak-angular';
 import { environment } from '../../../environments/environment';
 import { AppRole, AuthService } from './auth.service';
 
-// Only roles of our own client count: realm roles are shared with other teams in the realm.
+// Only roles of our own client count for now: realm roles are shared with other teams in the realm.
 const clientRoles = ({ grantedRoles }: AuthGuardData): string[] =>
   (grantedRoles.resourceRoles[environment.keycloak.clientId] ?? []).map((role) =>
     role.toUpperCase(),
@@ -32,8 +32,8 @@ export const roleGuard = (role: AppRole): CanActivateFn =>
   });
 
 /**
- * Route `/login` has no page of its own any more: it starts the Keycloak login
- * (so existing links keep working), or goes straight to the profile if already logged in.
+ * Route `/login` has no page of its own: it starts the Keycloak login,
+ * or goes straight to the profile if already logged in.
  */
 export const loginRedirectGuard: CanActivateFn = createAuthGuard<CanActivateFn>(
   async (_route, _state, { authenticated }) => {
