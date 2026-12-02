@@ -16,6 +16,7 @@ Once the server is running, open your browser and navigate to `http://localhost:
 
 Login is handled by Keycloak (realm and client in `src/environments/environment.ts`); there is no login form in this app.
 
+- Roles (`STUDENT`, `COACH`) are **client roles** of `lms-winxclub-frontend`, not realm roles: the realm is shared with other teams. Realm roles are ignored by the app.
 - `AuthService` (`src/app/core/auth/auth.service.ts`) exposes the login state as signals (`isLoggedIn`, `displayName`, `email`, `roles`, `isCoach`) and has `login(redirectPath = '/profile')` and `logout()`. Use it instead of talking to `keycloak-js` directly.
 - Route guards (`src/app/core/auth/auth.guard.ts`):
   - `authGuard`: logged-out users are sent to the Keycloak login and come back to the page they asked for.
@@ -27,7 +28,7 @@ Login is handled by Keycloak (realm and client in `src/environments/environment.
 ### Keycloak realm settings (done by hand in the admin console)
 
 - Client `lms-winxclub-frontend`: valid redirect URIs and web origins must include the app url (e.g. `http://localhost:4200/*`), so `silent-check-sso.html` and the redirect to `/profile` are allowed.
-- Wrong password / unknown account message: **Realm settings → Localization → Realm overrides**, language English, key `invalidUserMessage`, value `Invalid credentials`.
+- Wrong password / unknown account message: **Realm settings → Localization → Realm overrides**, language English, key `invalidUserMessage`, value `Invalid credentials`. Note: this override applies to the whole realm, so other teams' login pages get the same message.
 
 ## Code scaffolding
 

@@ -4,11 +4,11 @@ import { AuthGuardData, createAuthGuard } from 'keycloak-angular';
 import { environment } from '../../../environments/environment';
 import { AppRole, AuthService } from './auth.service';
 
-const grantedRoles = ({ grantedRoles }: AuthGuardData): string[] =>
-  [
-    ...grantedRoles.realmRoles,
-    ...(grantedRoles.resourceRoles[environment.keycloak.clientId] ?? []),
-  ].map((role) => role.toUpperCase());
+// Only roles of our own client count: realm roles are shared with other teams in the realm.
+const clientRoles = ({ grantedRoles }: AuthGuardData): string[] =>
+  (grantedRoles.resourceRoles[environment.keycloak.clientId] ?? []).map((role) =>
+    role.toUpperCase(),
+  );
 
 /** Only for logged-in users; anyone else is sent to the Keycloak login page and back to this url. */
 export const authGuard: CanActivateFn = createAuthGuard<CanActivateFn>(
@@ -28,7 +28,7 @@ export const roleGuard = (role: AppRole): CanActivateFn =>
       await inject(AuthService).login(state.url);
       return false;
     }
-    return grantedRoles(authData).includes(role) || inject(Router).parseUrl('/forbidden');
+    return clientRoles(authData).includes(role) || inject(Router).parseUrl('/forbidden');
   });
 
 /**

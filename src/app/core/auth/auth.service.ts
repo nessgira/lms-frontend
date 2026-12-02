@@ -44,15 +44,17 @@ export class AuthService {
     this.isLoggedIn() ? ((this.state().token?.['email'] as string | undefined) ?? '') : '',
   );
 
-  /** Realm roles + roles of our client, upper-cased (e.g. `STUDENT`, `COACH`). */
+  /**
+   * Roles of our own client (`environment.keycloak.clientId`), upper-cased (e.g. `STUDENT`, `COACH`).
+   * Realm roles are ignored: the realm is shared with other teams.
+   */
   readonly roles = computed<string[]>(() => {
     const token = this.state().token;
     if (!this.isLoggedIn() || !token) {
       return [];
     }
-    const realmRoles = token.realm_access?.roles ?? [];
     const clientRoles = token.resource_access?.[environment.keycloak.clientId]?.roles ?? [];
-    return [...new Set([...realmRoles, ...clientRoles].map((role) => role.toUpperCase()))];
+    return [...new Set(clientRoles.map((role) => role.toUpperCase()))];
   });
 
   readonly isCoach = computed(() => this.hasRole('COACH'));

@@ -30,22 +30,34 @@ describe('AuthService', () => {
 
   describe('when logged in', () => {
     it('exposes the user name, email and roles', () => {
-      kc.loginAs({ name: 'Jane Doe', clientRoles: ['student'], realmRoles: ['offline_access'] });
+      kc.loginAs({ name: 'Jane Doe', clientRoles: ['student'] });
       expect(auth.isLoggedIn()).toBe(true);
       expect(auth.displayName()).toBe('Jane Doe');
       expect(auth.email()).toBe('jane@example.com');
-      expect(auth.roles()).toEqual(['OFFLINE_ACCESS', 'STUDENT']);
+      expect(auth.roles()).toEqual(['STUDENT']);
       expect(auth.hasRole('STUDENT')).toBe(true);
       expect(auth.roleLabel()).toBe('student');
     });
 
-    it('recognises coaches by client or realm role', () => {
-      kc.loginAs({ clientRoles: ['COACH'] });
+    it('recognises coaches by client role, in any case', () => {
+      kc.loginAs({ clientRoles: ['coach'] });
       expect(auth.isCoach()).toBe(true);
       expect(auth.roleLabel()).toBe('coach');
+    });
 
-      kc.loginAs({ clientRoles: [], realmRoles: ['coach'] });
-      expect(auth.isCoach()).toBe(true);
+    it('ignores realm roles and roles of other clients', () => {
+      kc.loginAs({
+        clientRoles: ['STUDENT'],
+        realmRoles: ['COACH', 'offline_access'],
+        extra: {
+          resource_access: {
+            'lms-winxclub-frontend': { roles: ['STUDENT'] },
+            'other-team-client': { roles: ['COACH'] },
+          },
+        },
+      });
+      expect(auth.roles()).toEqual(['STUDENT']);
+      expect(auth.isCoach()).toBe(false);
     });
 
     it('falls back to first + last name, then to the username', () => {
