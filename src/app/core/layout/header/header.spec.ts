@@ -162,13 +162,23 @@ describe('HeaderComponent', () => {
 
   describe('login state', () => {
     const loginButton = () => query<HTMLButtonElement>('.btn-login');
+    const registerButton = () => query<HTMLButtonElement>('.btn-register');
     const userLink = () => query<HTMLAnchorElement>('.user');
     const logoutButton = () => query<HTMLButtonElement>('button[aria-label="Log out"]');
 
-    it('shows a Log in button when logged out', () => {
+    it('shows Register and Log in buttons when logged out', () => {
+      expect(registerButton().textContent?.trim()).toBe('Register');
       expect(loginButton().textContent?.trim()).toBe('Log in');
       expect(userLink()).toBeNull();
       expect(logoutButton()).toBeNull();
+    });
+
+    it('opens the Keycloak registration page and comes back on /profile', () => {
+      registerButton().click();
+      expect(kc.keycloak.register).toHaveBeenCalledWith({
+        redirectUri: `${window.location.origin}/profile`,
+      });
+      expect(kc.keycloak.login).not.toHaveBeenCalled();
     });
 
     it('starts the Keycloak login and comes back on /profile', () => {
@@ -182,6 +192,7 @@ describe('HeaderComponent', () => {
       kc.loginAs({ name: 'Jane Doe', clientRoles: ['STUDENT'] });
       await fixture.whenStable();
       expect(loginButton()).toBeNull();
+      expect(registerButton()).toBeNull();
       expect(query('.user__label').textContent?.replace(/\s+/g, ' ').trim()).toBe(
         'Logged in as student Jane Doe',
       );

@@ -9,11 +9,14 @@ export interface KeycloakMock {
   realmAccess?: KeycloakTokenParsed['realm_access'];
   resourceAccess?: KeycloakTokenParsed['resource_access'];
   login: ReturnType<typeof vi.fn>;
+  register: ReturnType<typeof vi.fn>;
   logout: ReturnType<typeof vi.fn>;
   updateToken: ReturnType<typeof vi.fn>;
 }
 
 export interface KeycloakTestUser {
+  /** Keycloak id (`sub`) of the user. */
+  id?: string;
   name?: string;
   clientRoles?: string[];
   realmRoles?: string[];
@@ -29,6 +32,7 @@ export class KeycloakTestController {
     authenticated: false,
     tokenParsed: undefined,
     login: vi.fn().mockResolvedValue(undefined),
+    register: vi.fn().mockResolvedValue(undefined),
     logout: vi.fn().mockResolvedValue(undefined),
     updateToken: vi.fn().mockResolvedValue(true),
   };
@@ -38,6 +42,7 @@ export class KeycloakTestController {
   });
 
   loginAs({
+    id = 'jane-id',
     name = 'Jane Doe',
     clientRoles = ['STUDENT'],
     realmRoles = [],
@@ -45,6 +50,7 @@ export class KeycloakTestController {
   }: KeycloakTestUser = {}): void {
     this.keycloak.authenticated = true;
     this.keycloak.tokenParsed = {
+      sub: id,
       name,
       preferred_username: 'jane',
       email: 'jane@example.com',
@@ -55,6 +61,12 @@ export class KeycloakTestController {
     this.keycloak.realmAccess = this.keycloak.tokenParsed.realm_access;
     this.keycloak.resourceAccess = this.keycloak.tokenParsed.resource_access;
     this.events.set({ type: KeycloakEventType.AuthSuccess });
+  }
+
+  /** Simulates a token refresh: same user, new token object, new Keycloak event. */
+  refreshToken(): void {
+    this.keycloak.tokenParsed = { ...this.keycloak.tokenParsed };
+    this.events.set({ type: KeycloakEventType.AuthRefreshSuccess });
   }
 
   logOut(): void {

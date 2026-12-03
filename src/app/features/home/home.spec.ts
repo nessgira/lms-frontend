@@ -36,12 +36,12 @@ describe('Home', () => {
     expect(titles).toEqual(['For students', 'For coaches']);
   });
 
-  it('links to courses and login', () => {
+  it('links to courses, register and login', () => {
     const links = Array.from(el.querySelectorAll('a')).map((a) => a.getAttribute('href'));
-    expect(links).toEqual(['/courses', '/login']);
+    expect(links).toEqual(['/courses', '/register', '/login']);
   });
 
-  it('hides the login link when already logged in', async () => {
+  it('hides the register and login links when already logged in', async () => {
     kc.loginAs();
     await fixture.whenStable();
     const links = Array.from(el.querySelectorAll('a')).map((a) => a.getAttribute('href'));

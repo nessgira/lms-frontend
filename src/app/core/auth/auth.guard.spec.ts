@@ -7,7 +7,7 @@ import {
   UrlTree,
 } from '@angular/router';
 import { provideRouter } from '@angular/router';
-import { authGuard, loginRedirectGuard, roleGuard } from './auth.guard';
+import { authGuard, loginRedirectGuard, registerRedirectGuard, roleGuard } from './auth.guard';
 import { KeycloakTestController } from '../../../testing/keycloak-mock';
 
 describe('auth guards', () => {
@@ -79,6 +79,21 @@ describe('auth guards', () => {
       kc.loginAs();
       expect(serialize(await run(loginRedirectGuard, '/login'))).toBe('/profile');
       expect(kc.keycloak.login).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('registerRedirectGuard (/register)', () => {
+    it('opens the Keycloak registration page, returning to /profile', async () => {
+      expect(await run(registerRedirectGuard, '/register')).toBe(false);
+      expect(kc.keycloak.register).toHaveBeenCalledWith({
+        redirectUri: `${window.location.origin}/profile`,
+      });
+    });
+
+    it('goes straight to /profile when already logged in', async () => {
+      kc.loginAs();
+      expect(serialize(await run(registerRedirectGuard, '/register'))).toBe('/profile');
+      expect(kc.keycloak.register).not.toHaveBeenCalled();
     });
   });
 });
