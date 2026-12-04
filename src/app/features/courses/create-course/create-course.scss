@@ -1,0 +1,23 @@
+:host {
+  display: block;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+.create-course {
+  padding: 2rem;
+
+  &__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+  }
+}
+
+h1 {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--lms-text);
+  margin-bottom: 1.5rem;
+}
