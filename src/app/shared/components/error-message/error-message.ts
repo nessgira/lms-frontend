@@ -1,4 +1,4 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, computed, effect, input, signal } from '@angular/core';
 import { AbstractControl } from '@angular/forms';
 import { HttpErrorResponse } from '@angular/common/http';
 
@@ -20,10 +20,26 @@ export class ErrorMessage {
   control = input<AbstractControl | null>(null); // one form field
   httpError = input<HttpErrorResponse | null>(null); // a backend error
 
+  // Form controls are not signals: count their events (value, status, touched) so the message updates.
+  private readonly controlChanges = signal(0);
+
+  constructor() {
+    effect((onCleanup) => {
+      const subscription = this.control()?.events.subscribe(() =>
+        this.controlChanges.update((n) => n + 1),
+      );
+      onCleanup(() => subscription?.unsubscribe());
+    });
+  }
+
   fieldMessage = computed(() => {
+    this.controlChanges();
     const c = this.control();
-    if (!c || !c.errors || !(c.touched || c.dirty)) return null;
-    const [key, value] = Object.entries(c.errors)[0];
+    const errors = c?.errors;
+
+    if (!c || !errors || !(c.touched || c.dirty)) return null;
+    const [key, value] = Object.entries(errors)[0];
+
     return FIELD_MESSAGES[key]?.(value) ?? 'This value is not valid.';
   });
 
