@@ -4,7 +4,6 @@ import { RouterLink } from '@angular/router';
 import { CourseService } from '../courses/course.service';
 import { Course } from '../courses/course.model';
 import { ErrorMessage } from '../../shared/components/error-message/error-message';
-import { logBuildStats } from '@angular/build/src/tools/esbuild/utils';
 
 /** Main dashboard of a coach: the list of courses, and the way to create a new one. */
 @Component({
@@ -32,7 +31,4 @@ export class Dashboard implements OnInit {
       },
     });
   }
-
-  protected readonly logBuildStats = logBuildStats;
-  protected readonly console = console;
 }
