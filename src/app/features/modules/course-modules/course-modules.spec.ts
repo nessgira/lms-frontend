@@ -34,8 +34,8 @@ describe('CourseModules', () => {
     expect(el.textContent).toContain('Loading modules…');
 
     const modules: Module[] = [
-      { id: 'm1', name: 'Java Fundamentals', courseId },
-      { id: 'm2', name: 'Spring Boot', courseId },
+      { id: 'm1', name: 'Java Fundamentals' },
+      { id: 'm2', name: 'Spring Boot' },
     ];
     http.expectOne(courseUrl).flush({ id: courseId, name: 'Java Backend' });
     const req = http.expectOne(modulesUrl(courseId));
