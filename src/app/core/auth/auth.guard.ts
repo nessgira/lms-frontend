@@ -1,13 +1,11 @@
-import { inject } from '@angular/core';
-import { CanActivateFn, Router } from '@angular/router';
-import { AuthGuardData, createAuthGuard } from 'keycloak-angular';
-import { environment } from '../../../environments/environment';
-import { AppRole, AuthService } from './auth.service';
+import {inject} from '@angular/core';
+import {CanActivateFn, Router} from '@angular/router';
+import {AuthGuardData, createAuthGuard} from 'keycloak-angular';
+import {AppRole, AuthService} from './auth.service';
 
-// Only roles of our own client count for now: realm roles are shared with other teams in the realm.
-const clientRoles = ({ grantedRoles }: AuthGuardData): string[] =>
-  (grantedRoles.resourceRoles[environment.keycloak.clientId] ?? []).map((role) =>
-    role.toUpperCase(),
+const realmRoles = ({ grantedRoles }: AuthGuardData): string[] =>
+  (grantedRoles.realmRoles ?? [])
+    .map((role) => role.toUpperCase(),
   );
 
 
@@ -29,7 +27,7 @@ export const roleGuard = (role: AppRole): CanActivateFn =>
       await inject(AuthService).login(state.url);
       return false;
     }
-    return clientRoles(authData).includes(role) || inject(Router).parseUrl('/forbidden');
+    return realmRoles(authData).includes(role) || inject(Router).parseUrl('/forbidden');
   });
 
 /**
