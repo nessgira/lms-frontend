@@ -1,7 +1,6 @@
 import { Provider, signal, WritableSignal } from '@angular/core';
 import Keycloak, { KeycloakTokenParsed } from 'keycloak-js';
 import { KEYCLOAK_EVENT_SIGNAL, KeycloakEvent, KeycloakEventType } from 'keycloak-angular';
-import { environment } from '../environments/environment';
 
 export interface KeycloakMock {
   authenticated: boolean;
@@ -17,9 +16,11 @@ export interface KeycloakMock {
 export interface KeycloakTestUser {
   /** Keycloak id (`sub`) of the user. */
   id?: string;
-  name?: string;
-  clientRoles?: string[];
-  realmRoles?: string[];
+  /** The `display_name` claim. */
+  displayName?: string;
+  /** Realm roles, as Keycloak sends them in `realm_access.roles`. */
+  roles?: string[];
+  /** Extra claims, added to (or overriding) the token. */
   extra?: Record<string, unknown>;
 }
 
@@ -43,19 +44,16 @@ export class KeycloakTestController {
 
   loginAs({
     id = 'jane-id',
-    name = 'Jane Doe',
-    clientRoles = ['STUDENT'],
-    realmRoles = [],
+    displayName = 'Jane Doe',
+    roles = ['student'],
     extra = {},
   }: KeycloakTestUser = {}): void {
     this.keycloak.authenticated = true;
     this.keycloak.tokenParsed = {
       sub: id,
-      name,
-      preferred_username: 'jane',
+      display_name: displayName,
       email: 'jane@example.com',
-      realm_access: { roles: realmRoles },
-      resource_access: { [environment.keycloak.clientId]: { roles: clientRoles } },
+      realm_access: { roles },
       ...extra,
     };
     this.keycloak.realmAccess = this.keycloak.tokenParsed.realm_access;
