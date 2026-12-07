@@ -189,7 +189,7 @@ describe('HeaderComponent', () => {
     });
 
     it('shows "Logged in as student <name>" and hides Log in when logged in as a student', async () => {
-      kc.loginAs({ name: 'Jane Doe', clientRoles: ['STUDENT'] });
+      kc.loginAs({ displayName: 'Jane Doe', roles: ['student'] });
       await fixture.whenStable();
       expect(loginButton()).toBeNull();
       expect(registerButton()).toBeNull();
@@ -201,7 +201,7 @@ describe('HeaderComponent', () => {
     });
 
     it('shows "Logged in as coach <name>" for a coach', async () => {
-      kc.loginAs({ name: 'Carl Coach', clientRoles: ['COACH'] });
+      kc.loginAs({ displayName: 'Carl Coach', roles: ['coach'] });
       await fixture.whenStable();
       expect(query('.user__label').textContent?.replace(/\s+/g, ' ').trim()).toBe(
         'Logged in as coach Carl Coach',
