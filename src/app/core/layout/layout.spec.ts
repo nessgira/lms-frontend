@@ -66,10 +66,10 @@ describe('LayoutComponent', () => {
     expect(labels).toEqual(['// learn', '// feedback']);
 
     const links = el.querySelectorAll<HTMLAnchorElement>('.side-link');
-    expect(links.length).toBe(6);
-    expect(links[0].getAttribute('href')).toBe('/dashboard');
-    expect(links[0].textContent?.trim()).toBe('Dashboard');
-    expect(links[0].querySelector('i')!.classList).toContain('bi-grid-1x2');
+    expect(links.length).toBe(5);
+    expect(links[0].getAttribute('href')).toBe('/courses');
+    expect(links[0].textContent?.trim()).toBe('Courses');
+    expect(links[0].querySelector('i')!.classList).toContain('bi-journal-code');
   });
 
   it('has a skip link to the main content', () => {
@@ -180,5 +180,30 @@ describe('LayoutComponent – saving the logged-in user', () => {
     kc.logOut();
     await fixture.whenStable();
     expect(el.querySelector('.user-sync-error .alert')).toBeNull();
+  });
+});
+
+describe('LayoutComponent � nav items per role', () => {
+  const navLabels = async (roles: string[]) => {
+    const kc = new KeycloakTestController();
+    kc.loginAs({ clientRoles: roles });
+    TestBed.configureTestingModule({
+      imports: [Layout],
+      providers: [provideRouter([]), kc.providers, provideHttpClient(), provideHttpClientTesting()],
+    });
+    const fixture = TestBed.createComponent(Layout);
+    await fixture.whenStable();
+    const el: HTMLElement = fixture.nativeElement;
+    return Array.from(el.querySelectorAll('.side-link')).map((l) => l.textContent?.trim());
+  };
+
+  it('shows the dashboard to coaches', async () => {
+    const labels = await navLabels(['COACH']);
+    expect(labels[0]).toBe('Dashboard');
+    expect(labels.length).toBe(6);
+  });
+
+  it('hides the dashboard from students', async () => {
+    expect(await navLabels(['STUDENT'])).not.toContain('Dashboard');
   });
 });
