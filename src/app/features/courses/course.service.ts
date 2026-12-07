@@ -14,6 +14,10 @@ export class CourseService {
     return this.http.get<Course[]>(COURSES_URL);
   }
 
+  getCourse(id: string): Observable<Course> {
+    return this.http.get<Course>(`${COURSES_URL}/${encodeURIComponent(id)}`);
+  }
+
   createCourse(request: CreateCourseRequest): Observable<Course> {
     return this.http.post<Course>(COURSES_URL, request);
   }

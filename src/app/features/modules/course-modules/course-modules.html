@@ -1,6 +1,6 @@
 <section class="course-modules">
-  <h1>Modules</h1>
-  <h2 class="course-modules__title font-monospace">// modules in this course</h2>
+  <h1>{{ course()?.name ?? 'Course' }}</h1>
+  <h2 class="course-modules__title font-monospace">// modules</h2>
 
   @if (loading()) {
     <p class="course-modules__status" role="status">Loading modules…</p>

@@ -16,9 +16,11 @@
     @if (courses().length) {
       <ul class="course-list">
         @for (course of courses(); track course.id) {
-          <li class="course-list__item card-lms">
-            <i class="bi bi-journal-code" aria-hidden="true"></i>
-            <span>{{ course.name }}</span>
+          <li>
+            <a class="course-list__item card-lms" [routerLink]="['/courses', course.id]">
+              <i class="bi bi-journal-code" aria-hidden="true"></i>
+              <span>{{ course.name }}</span>
+            </a>
           </li>
         }
       </ul>

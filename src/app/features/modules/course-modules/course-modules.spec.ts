@@ -4,9 +4,11 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { CourseModules } from './course-modules';
 import { modulesUrl } from '../module.service';
 import { Module } from '../module.model';
+import { COURSES_URL } from '../../courses/course.service';
 
 describe('CourseModules', () => {
   const courseId = 'course-1';
+  const courseUrl = `${COURSES_URL}/${courseId}`;
   let fixture: ComponentFixture<CourseModules>;
   let el: HTMLElement;
   let http: HttpTestingController;
@@ -28,22 +30,25 @@ describe('CourseModules', () => {
 
   afterEach(() => http.verify());
 
-  it('shows all modules of the course', async () => {
+  it('shows the course name and all its modules', async () => {
     expect(el.textContent).toContain('Loading modules…');
 
     const modules: Module[] = [
       { id: 'm1', name: 'Java Fundamentals', courseId },
       { id: 'm2', name: 'Spring Boot', courseId },
     ];
+    http.expectOne(courseUrl).flush({ id: courseId, name: 'Java Backend' });
     const req = http.expectOne(modulesUrl(courseId));
     expect(req.request.method).toBe('GET');
     req.flush(modules);
     await fixture.whenStable();
 
+    expect(el.querySelector('h1')?.textContent).toBe('Java Backend');
     expect(items()).toEqual(['Java Fundamentals', 'Spring Boot']);
   });
 
   it('says so when the course has no modules', async () => {
+    http.expectOne(courseUrl).flush({ id: courseId, name: 'Java Backend' });
     http.expectOne(modulesUrl(courseId)).flush([]);
     await fixture.whenStable();
 
@@ -51,9 +56,10 @@ describe('CourseModules', () => {
   });
 
   it('shows the backend error when the course does not exist', async () => {
-    http
-      .expectOne(modulesUrl(courseId))
-      .flush({ detail: 'Course not found' }, { status: 404, statusText: 'Not Found' });
+    const notFound = { status: 404, statusText: 'Not Found' };
+    http.expectOne(courseUrl).flush({ detail: 'Course not found' }, notFound);
+    // forkJoin cancels the modules request as soon as the course request fails
+    expect(http.expectOne(modulesUrl(courseId)).cancelled).toBe(true);
     await fixture.whenStable();
 
     expect(el.querySelector('.error-backend')?.textContent).toContain('Course not found');
