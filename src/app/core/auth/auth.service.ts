@@ -89,4 +89,8 @@ export class AuthService {
   private absoluteUrl(path: string): string {
     return this.document.location.origin + (path.startsWith('/') ? path : '/' + path);
   }
+
+  changePassword(): Promise<void> {
+    return this.keycloak.login({ action: 'UPDATE_PASSWORD', redirectUri: this.absoluteUrl('/profile') });
+  }
 }
