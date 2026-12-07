@@ -16,7 +16,7 @@ describe('Profile', () => {
 
   beforeEach(async () => {
     kc = new KeycloakTestController();
-    kc.loginAs({ name: 'Jane Doe', clientRoles: ['STUDENT'] });
+    kc.loginAs({ displayName: 'Jane Doe', roles: ['student'] });
     await TestBed.configureTestingModule({
       imports: [Profile],
       providers: [kc.providers],

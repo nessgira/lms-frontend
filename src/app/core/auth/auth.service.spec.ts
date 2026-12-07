@@ -32,7 +32,7 @@ describe('AuthService', () => {
 
   describe('when logged in', () => {
     it('exposes the user name, email and roles', () => {
-      kc.loginAs({ id: 'jane-id', name: 'Jane Doe', clientRoles: ['student'] });
+      kc.loginAs({ id: 'jane-id', displayName: 'Jane Doe', roles: ['student'] });
       expect(auth.isLoggedIn()).toBe(true);
       expect(auth.userId()).toBe('jane-id');
       expect(auth.displayName()).toBe('Jane Doe');
@@ -42,33 +42,27 @@ describe('AuthService', () => {
       expect(auth.roleLabel()).toBe('student');
     });
 
-    it('recognises coaches by client role, in any case', () => {
-      kc.loginAs({ clientRoles: ['coach'] });
+    it('recognises coaches by realm role, in any case', () => {
+      kc.loginAs({ roles: ['coach'] });
       expect(auth.isCoach()).toBe(true);
       expect(auth.roleLabel()).toBe('coach');
     });
 
-    it('ignores realm roles and roles of other clients', () => {
+    it('ignores client roles', () => {
       kc.loginAs({
-        clientRoles: ['STUDENT'],
-        realmRoles: ['COACH', 'offline_access'],
-        extra: {
-          resource_access: {
-            'lms-winxclub-frontend': { roles: ['STUDENT'] },
-            'other-team-client': { roles: ['COACH'] },
-          },
-        },
+        roles: ['student'],
+        extra: { resource_access: { 'lms-frontend': { roles: ['coach'] } } },
       });
       expect(auth.roles()).toEqual(['STUDENT']);
       expect(auth.isCoach()).toBe(false);
     });
 
-    it('falls back to first + last name, then to the username', () => {
-      kc.loginAs({ name: '', extra: { given_name: 'Jane', family_name: 'Doe' } });
-      expect(auth.displayName()).toBe('Jane Doe');
-
-      kc.loginAs({ name: '', extra: { preferred_username: 'jdoe' } });
-      expect(auth.displayName()).toBe('jdoe');
+    it('only uses the display_name claim as display name', () => {
+      kc.loginAs({
+        displayName: '',
+        extra: { name: 'Jane Doe', given_name: 'Jane', preferred_username: 'jdoe' },
+      });
+      expect(auth.displayName()).toBe('');
     });
   });
 });
