@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 import { Home } from './features/home/home';
-import { Profile } from './features/profile/profile';
+import { Profile } from './features/account/profile/profile';
 import { Forbidden } from './features/forbidden/forbidden';
 import {
   authGuard,

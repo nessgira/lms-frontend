@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Profile } from './profile';
-import { KeycloakTestController } from '../../../testing/keycloak-mock';
+import { KeycloakTestController } from '../../../../testing/keycloak-mock';
 
 describe('Profile', () => {
   let fixture: ComponentFixture<Profile>;
