@@ -40,26 +40,12 @@ export class AuthService {
     if (!this.isLoggedIn() || !token) {
       return '';
     }
-    const fullName = [token['given_name'], token['family_name']].filter(Boolean).join(' ');
-    return (token['name'] || fullName || token['preferred_username'] || '') as string;
+    return (token['display_name'] || '') as string;
   });
 
   readonly email = computed(() =>
     this.isLoggedIn() ? ((this.state().token?.['email'] as string | undefined) ?? '') : '',
   );
-
-  /**
-   * Roles of our own client (`environment.keycloak.clientId`), upper-cased (e.g. `STUDENT`, `COACH`).
-   * Realm roles are ignored: the realm is shared with other teams for now.
-   */
-  // readonly roles = computed<string[]>(() => {
-  //   const token = this.state().token;
-  //   if (!this.isLoggedIn() || !token) {
-  //     return [];
-  //   }
-  //   const clientRoles = token.resource_access?.[environment.keycloak.clientId]?.roles ?? [];
-  //   return [...new Set(clientRoles.map((role) => role.toUpperCase()))];
-  // });
 
   readonly roles = computed(() => {
     const token = this.state().token;
