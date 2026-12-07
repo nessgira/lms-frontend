@@ -44,18 +44,21 @@ describe('auth guards', () => {
   describe("roleGuard('COACH')", () => {
     const coachOnly = roleGuard('COACH');
 
-    it('lets coaches through (client role, any case)', async () => {
-      kc.loginAs({ clientRoles: ['coach'] });
+    it('lets coaches through (realm role, any case)', async () => {
+      kc.loginAs({ roles: ['coach'] });
       expect(await run(coachOnly)).toBe(true);
     });
 
-    it('ignores a COACH realm role', async () => {
-      kc.loginAs({ clientRoles: ['STUDENT'], realmRoles: ['COACH'] });
+    it('ignores a COACH client role', async () => {
+      kc.loginAs({
+        roles: ['student'],
+        extra: { resource_access: { 'lms-frontend': { roles: ['coach'] } } },
+      });
       expect(serialize(await run(coachOnly))).toBe('/forbidden');
     });
 
     it('redirects students to /forbidden', async () => {
-      kc.loginAs({ clientRoles: ['STUDENT'] });
+      kc.loginAs({ roles: ['student'] });
       expect(serialize(await run(coachOnly))).toBe('/forbidden');
     });
 

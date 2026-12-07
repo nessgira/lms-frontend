@@ -1,8 +1,7 @@
-import { computed, inject, Injectable } from '@angular/core';
-import { DOCUMENT } from '@angular/common';
+import {computed, inject, Injectable} from '@angular/core';
+import {DOCUMENT} from '@angular/common';
 import Keycloak from 'keycloak-js';
-import { KEYCLOAK_EVENT_SIGNAL } from 'keycloak-angular';
-import { environment } from '../../../environments/environment';
+import {KEYCLOAK_EVENT_SIGNAL} from 'keycloak-angular';
 
 export type AppRole = 'STUDENT' | 'COACH';
 
@@ -41,26 +40,24 @@ export class AuthService {
     if (!this.isLoggedIn() || !token) {
       return '';
     }
-    const fullName = [token['given_name'], token['family_name']].filter(Boolean).join(' ');
-    return (token['name'] || fullName || token['preferred_username'] || '') as string;
+    return (token['display_name'] || '') as string;
   });
 
   readonly email = computed(() =>
     this.isLoggedIn() ? ((this.state().token?.['email'] as string | undefined) ?? '') : '',
   );
 
-  /**
-   * Roles of our own client (`environment.keycloak.clientId`), upper-cased (e.g. `STUDENT`, `COACH`).
-   * Realm roles are ignored: the realm is shared with other teams for now.
-   */
-  readonly roles = computed<string[]>(() => {
+  readonly roles = computed(() => {
     const token = this.state().token;
+
     if (!this.isLoggedIn() || !token) {
       return [];
     }
-    const clientRoles = token.resource_access?.[environment.keycloak.clientId]?.roles ?? [];
-    return [...new Set(clientRoles.map((role) => role.toUpperCase()))];
-  });
+
+    const realmRoles = token.realm_access?.roles ?? [];
+    return [...new Set((realmRoles.map(
+      (role) => role.toUpperCase())))];
+  })
 
   readonly isCoach = computed(() => this.hasRole('COACH'));
 
@@ -91,5 +88,9 @@ export class AuthService {
 
   private absoluteUrl(path: string): string {
     return this.document.location.origin + (path.startsWith('/') ? path : '/' + path);
+  }
+
+  changePassword(): Promise<void> {
+    return this.keycloak.login({ action: 'UPDATE_PASSWORD', redirectUri: this.absoluteUrl('/profile') });
   }
 }
