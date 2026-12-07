@@ -9,5 +9,13 @@ export const routes: Routes = [
   { path: 'login', canActivate: [loginRedirectGuard], children: [] }, // No login page of our own for now: /login starts the Keycloak login
   { path: 'register', canActivate: [registerRedirectGuard], children: [] }, // Same for registering: /register opens the Keycloak registration page
   { path: 'profile', component: Profile, canActivate: [authGuard] },
+  {
+    // COU-3: overview of all modules of a course. Keep this after static routes such as
+    // 'courses/new': the router takes the first match, and ':courseId' also matches 'new'.
+    path: 'courses/:courseId',
+    loadComponent: () =>
+      import('./features/modules/course-modules/course-modules').then((m) => m.CourseModules),
+    canActivate: [authGuard],
+  },
   { path: 'forbidden', component: Forbidden },
 ];
