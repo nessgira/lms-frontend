@@ -8,12 +8,14 @@ import {
   registerRedirectGuard,
   roleGuard,
 } from './core/auth/auth.guard';
+import { EditProfile } from './features/account/edit-profile/edit-profile';
 
 export const routes: Routes = [
   { path: '', component: Home },
   { path: 'login', canActivate: [loginRedirectGuard], children: [] }, // No login page of our own for now: /login starts the Keycloak login
   { path: 'register', canActivate: [registerRedirectGuard], children: [] }, // Same for registering: /register opens the Keycloak registration page
   { path: 'profile', component: Profile, canActivate: [authGuard] },
+  { path: 'profile/edit', component: EditProfile, canActivate: [authGuard] },
   {
     path: 'dashboard',
     loadComponent: () => import('./features/dashboard/dashboard').then((m) => m.Dashboard),
