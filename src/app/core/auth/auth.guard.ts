@@ -10,6 +10,7 @@ const clientRoles = ({ grantedRoles }: AuthGuardData): string[] =>
     role.toUpperCase(),
   );
 
+
 /** Only for logged-in users; anyone else is sent to the Keycloak login page and back to this url. */
 export const authGuard: CanActivateFn = createAuthGuard<CanActivateFn>(
   async (_route, state, { authenticated }) => {
