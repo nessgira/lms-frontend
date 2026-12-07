@@ -1,0 +1,29 @@
+<section class="dashboard">
+  <header class="dashboard__header">
+    <h1>Dashboard</h1>
+    <a class="btn btn-primary" routerLink="/courses/new">
+      <i class="bi bi-plus-lg" aria-hidden="true"></i> Create course
+    </a>
+  </header>
+
+  <h2 class="dashboard__title font-monospace">// courses</h2>
+
+  @if (loading()) {
+    <p class="dashboard__status" role="status">Loading courses…</p>
+  } @else if (error(); as error) {
+    <app-error-message [httpError]="error" />
+  } @else {
+    @if (courses().length) {
+      <ul class="course-list">
+        @for (course of courses(); track course.id) {
+          <li class="course-list__item card-lms">
+            <i class="bi bi-journal-code" aria-hidden="true"></i>
+            <span>{{ course.name }}</span>
+          </li>
+        }
+      </ul>
+    } @else {
+      <p class="dashboard__status">There are no courses yet. Create the first one.</p>
+    }
+  }
+</section>

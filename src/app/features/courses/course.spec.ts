@@ -1,0 +1,44 @@
+import { TestBed } from '@angular/core/testing';
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { COURSES_URL, CourseService } from './course.service';
+import { Course } from './course.model';
+
+describe('CourseService', () => {
+  let service: CourseService;
+  let http: HttpTestingController;
+
+  beforeEach(() => {
+    TestBed.configureTestingModule({
+      providers: [provideHttpClient(), provideHttpClientTesting()],
+    });
+    service = TestBed.inject(CourseService);
+    http = TestBed.inject(HttpTestingController);
+  });
+
+  afterEach(() => http.verify());
+
+  it('gets all courses with GET /api/courses', () => {
+    const courses: Course[] = [{ id: '1', name: 'Java Fundamentals' }];
+    let result: Course[] | undefined;
+
+    service.getCourses().subscribe((r) => (result = r));
+    const req = http.expectOne(COURSES_URL);
+    req.flush(courses);
+
+    expect(req.request.method).toBe('GET');
+    expect(result).toEqual(courses);
+  });
+
+  it('creates a course with POST /api/courses', () => {
+    let result: Course | undefined;
+
+    service.createCourse({ name: 'Java Fundamentals' }).subscribe((r) => (result = r));
+    const req = http.expectOne(COURSES_URL);
+    req.flush({ id: '1', name: 'Java Fundamentals' });
+
+    expect(req.request.method).toBe('POST');
+    expect(req.request.body).toEqual({ name: 'Java Fundamentals' });
+    expect(result).toEqual({ id: '1', name: 'Java Fundamentals' });
+  });
+});
