@@ -89,4 +89,23 @@ describe('CourseModules', () => {
 
     expect(el.querySelector('a[href="/courses/course-1/edit"]')).toBeNull();
   });
+
+  it('shows coaches a link to edit the name of each module', async () => {
+    http.expectOne(courseUrl).flush({ id: courseId, name: 'Java Backend' });
+    http.expectOne(modulesUrl(courseId)).flush([{ id: 'm1', name: 'Java Fundamentals' }]);
+    await fixture.whenStable();
+
+    const link = el.querySelector('a[href="/courses/course-1/modules/m1/edit"]');
+    expect(link?.getAttribute('aria-label')).toBe('Edit name of Java Fundamentals');
+  });
+
+  it('does not show students the module edit links', async () => {
+    TestBed.resetTestingModule();
+    await render(['STUDENT']);
+    http.expectOne(courseUrl).flush({ id: courseId, name: 'Java Backend' });
+    http.expectOne(modulesUrl(courseId)).flush([{ id: 'm1', name: 'Java Fundamentals' }]);
+    await fixture.whenStable();
+
+    expect(el.querySelector('.module-list__edit')).toBeNull();
+  });
 });
