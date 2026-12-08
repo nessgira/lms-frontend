@@ -1,5 +1,7 @@
+import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, Validators } from '@angular/forms';
+import { form, required } from '@angular/forms/signals';
 import { HttpErrorResponse } from '@angular/common/http';
 import { describe, it, expect, beforeEach } from 'vitest';
 import { ErrorMessage } from './error-message';
@@ -77,6 +79,30 @@ describe('ErrorMessage', () => {
     });
   });
 
+  describe('signal form fields', () => {
+    const nameField = (name: string) =>
+      TestBed.runInInjectionContext(() =>
+        form(signal({ name }), (p) => required(p.name, { message: 'Name is required.' })),
+      ).name;
+
+    it('hides the error while the field is untouched', async () => {
+      fixture.componentRef.setInput('field', nameField(''));
+      await render();
+      expect(component.fieldMessage()).toBeNull();
+    });
+
+    it('shows the message of the first error once touched', async () => {
+      const field = nameField('');
+      fixture.componentRef.setInput('field', field);
+      await render();
+
+      field().markAsTouched();
+      await render();
+
+      expect(el.querySelector('.invalid-feedback')?.textContent).toContain('Name is required.');
+    });
+  });
+
   describe('backend errors', () => {
     it.each([
       [0, 'Cannot reach the server. Please try again later.'],
@@ -95,6 +121,15 @@ describe('ErrorMessage', () => {
       );
       await render();
       expect(component.backendMessage()).toBe('Course title is required.');
+    });
+
+    it('uses the first message of our own error list', async () => {
+      fixture.componentRef.setInput(
+        'httpError',
+        httpError(400, [{ field: null, message: 'profile could not be updated' }]),
+      );
+      await render();
+      expect(component.backendMessage()).toBe('profile could not be updated');
     });
 
     it('falls back to error.message', async () => {
