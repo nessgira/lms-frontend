@@ -8,3 +8,8 @@ export interface Course {
 export interface CreateCourseRequest {
   name: string;
 }
+
+/** Body of `PUT /api/courses/{id}` (`UpdateCourseRequest`). */
+export interface UpdateCourseRequest {
+  name: string;
+}

@@ -38,6 +38,13 @@ export const routes: Routes = [
     canActivate: [roleGuard('COACH')],
   },
   {
+    // COU-2: rename a course (coaches only).
+    path: 'courses/:courseId/edit',
+    loadComponent: () =>
+      import('./features/courses/edit-course/edit-course').then((m) => m.EditCourse),
+    canActivate: [roleGuard('COACH')],
+  },
+  {
     // COU-3: overview of all modules of a course. Keep this after static routes such as
     // 'courses/new': the router takes the first match, and ':courseId' also matches 'new'.
     path: 'courses/:courseId',

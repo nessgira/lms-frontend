@@ -1,0 +1,34 @@
+<section class="create-course card-lms">
+  <h1>Edit course</h1>
+
+  @if (loading()) {
+    <p role="status">Loading course…</p>
+  } @else if (loadError(); as loadError) {
+    <app-error-message [httpError]="loadError" />
+  } @else {
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <div class="mb-3">
+        <label for="course-name" class="form-label">Course name</label>
+        <input
+          id="course-name"
+          type="text"
+          class="form-control"
+          formControlName="name"
+          [attr.maxlength]="maxLength"
+          [class.is-invalid]="form.controls.name.invalid && form.controls.name.touched"
+          autocomplete="off"
+        />
+        <app-error-message [control]="form.controls.name" />
+      </div>
+
+      <app-error-message [httpError]="error()" />
+
+      <div class="create-course__actions">
+        <a class="btn btn-outline-secondary" [routerLink]="['/courses', courseId()]">Cancel</a>
+        <button type="submit" class="btn btn-primary" [disabled]="saving()">
+          <i class="bi bi-check-lg" aria-hidden="true"></i> Save
+        </button>
+      </div>
+    </form>
+  }
+</section>

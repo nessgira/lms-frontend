@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { Course, CreateCourseRequest } from './course.model';
+import { Course, CreateCourseRequest, UpdateCourseRequest } from './course.model';
 
 export const COURSES_URL = '/api/courses';
 
@@ -20,5 +20,9 @@ export class CourseService {
 
   createCourse(request: CreateCourseRequest): Observable<Course> {
     return this.http.post<Course>(COURSES_URL, request);
+  }
+
+  updateCourse(id: string, request: UpdateCourseRequest): Observable<Course> {
+    return this.http.put<Course>(`${COURSES_URL}/${encodeURIComponent(id)}`, request);
   }
 }
