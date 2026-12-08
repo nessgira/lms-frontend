@@ -26,7 +26,7 @@ describe('CourseList', () => {
 
   const render = async (courses$: Observable<Course[]>, roles = ['COACH']) => {
     const kc = new KeycloakTestController();
-    kc.loginAs({ clientRoles: roles });
+    kc.loginAs({ roles: roles });
     await TestBed.configureTestingModule({
       imports: [CourseList],
       providers: [

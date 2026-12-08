@@ -186,7 +186,8 @@ describe('LayoutComponent – saving the logged-in user', () => {
 describe('LayoutComponent � nav items per role', () => {
   const navLabels = async (roles: string[]) => {
     const kc = new KeycloakTestController();
-    kc.loginAs({ clientRoles: roles });
+    kc.loginAs({ roles: roles });
+
     TestBed.configureTestingModule({
       imports: [Layout],
       providers: [provideRouter([]), kc.providers, provideHttpClient(), provideHttpClientTesting()],
