@@ -1,10 +1,13 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { CreateModuleRequest, Module } from './module.model';
+import { CreateModuleRequest, Module, UpdateModuleRequest } from './module.model';
 
 /** The module library: all modules, linked to a course or not. */
 export const MODULES_URL = '/api/modules';
+
+/** One module of the library. */
+export const moduleUrl = (moduleId: string) => `${MODULES_URL}/${encodeURIComponent(moduleId)}`;
 
 /** The modules linked to one course, in the order of that course. */
 export const modulesUrl = (courseId: string) =>
@@ -24,6 +27,11 @@ export class ModuleService {
     return this.http.get<Module[]>(MODULES_URL);
   }
 
+  /** One module. Coaches only. */
+  getModule(moduleId: string): Observable<Module> {
+    return this.http.get<Module>(moduleUrl(moduleId));
+  }
+
   getModulesForCourse(courseId: string): Observable<Module[]> {
     return this.http.get<Module[]>(modulesUrl(courseId));
   }
@@ -31,6 +39,11 @@ export class ModuleService {
   /** Creates a module; with a `courseId` it is linked to that course right away. Coaches only. */
   createModule(request: CreateModuleRequest): Observable<Module> {
     return this.http.post<Module>(MODULES_URL, request);
+  }
+
+  /** Renames a module; the new name shows in every course it is linked to. Coaches only. */
+  updateModule(moduleId: string, request: UpdateModuleRequest): Observable<Module> {
+    return this.http.put<Module>(moduleUrl(moduleId), request);
   }
 
   /** Links an existing module to a course. Idempotent. Coaches only. */
