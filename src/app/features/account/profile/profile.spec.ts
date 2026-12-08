@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { Profile } from './profile';
 import { KeycloakTestController } from '../../../../testing/keycloak-mock';
 
@@ -19,7 +20,7 @@ describe('Profile', () => {
     kc.loginAs({ displayName: 'Jane Doe', roles: ['student'] });
     await TestBed.configureTestingModule({
       imports: [Profile],
-      providers: [kc.providers],
+      providers: [kc.providers, provideRouter([])],
     }).compileComponents();
     fixture = TestBed.createComponent(Profile);
     el = fixture.nativeElement;
@@ -34,5 +35,9 @@ describe('Profile', () => {
   it('logs out', () => {
     (el.querySelector('button') as HTMLButtonElement).click();
     expect(kc.keycloak.logout).toHaveBeenCalled();
+  });
+
+  it('has an edit link to the edit profile page', () => {
+    expect(el.querySelector('a.btn')?.getAttribute('href')).toBe('/profile/edit');
   });
 });
