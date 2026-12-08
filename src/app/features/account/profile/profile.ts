@@ -1,8 +1,10 @@
 import { Component, inject } from '@angular/core';
-import { AuthService } from '../../core/auth/auth.service';
+import { RouterLink } from '@angular/router';
+import { AuthService } from '../../../core/auth/auth.service';
 
 @Component({
   selector: 'app-profile',
+  imports: [RouterLink],
   styleUrl: './profile.scss',
   templateUrl: './profile.html',
 })

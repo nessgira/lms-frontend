@@ -1,6 +1,7 @@
 import { Component, computed, effect, input, signal } from '@angular/core';
 import { AbstractControl } from '@angular/forms';
 import { HttpErrorResponse } from '@angular/common/http';
+import { FieldTree } from '@angular/forms/signals';
 
 const FIELD_MESSAGES: Record<string, (e: any) => string> = {
   required: () => 'This field is required.',
@@ -17,7 +18,8 @@ const FIELD_MESSAGES: Record<string, (e: any) => string> = {
   styleUrl: './error-message.scss',
 })
 export class ErrorMessage {
-  control = input<AbstractControl | null>(null); // one form field
+  control = input<AbstractControl | null>(null); // one form field (reactive forms)
+  field = input<FieldTree<unknown> | null>(null); // one form field (signal forms)
   httpError = input<HttpErrorResponse | null>(null); // a backend error
 
   // Form controls are not signals: count their events (value, status, touched) so the message updates.
@@ -33,6 +35,14 @@ export class ErrorMessage {
   }
 
   fieldMessage = computed(() => {
+    const field = this.field()?.();
+    if (field) {
+      // Signal forms: the validators in the form's schema carry their own message.
+      const [error] = field.errors();
+      if (!error || !field.touched()) return null;
+      return error.message ?? 'This value is not valid.';
+    }
+
     this.controlChanges();
     const c = this.control();
     const errors = c?.errors;
@@ -49,6 +59,13 @@ export class ErrorMessage {
     if (err.status === 0) return 'Cannot reach the server. Please try again later.';
     if (err.status === 401) return 'Your session has expired. Please log in again.';
     if (err.status === 403) return 'You do not have permission to do this.';
-    return err.error?.detail ?? err.error?.message ?? 'Something went wrong. Please try again.';
+    // Our backend answers with a list of field errors: [{ "field": ..., "message": ... }]
+    const firstMessage = Array.isArray(err.error) ? err.error[0]?.message : undefined;
+    return (
+      firstMessage ??
+      err.error?.detail ??
+      err.error?.message ??
+      'Something went wrong. Please try again.'
+    );
   });
 }

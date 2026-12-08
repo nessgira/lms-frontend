@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 import { Home } from './features/home/home';
-import { Profile } from './features/profile/profile';
+import { Profile } from './features/account/profile/profile';
 import { Forbidden } from './features/forbidden/forbidden';
 import {
   authGuard,
@@ -14,6 +14,12 @@ export const routes: Routes = [
   { path: 'login', canActivate: [loginRedirectGuard], children: [] }, // No login page of our own for now: /login starts the Keycloak login
   { path: 'register', canActivate: [registerRedirectGuard], children: [] }, // Same for registering: /register opens the Keycloak registration page
   { path: 'profile', component: Profile, canActivate: [authGuard] },
+  {
+    path: 'profile/edit',
+    loadComponent: () =>
+      import('./features/account/edit-profile/edit-profile').then((m) => m.EditProfile),
+    canActivate: [authGuard],
+  },
   {
     path: 'dashboard',
     loadComponent: () => import('./features/dashboard/dashboard').then((m) => m.Dashboard),

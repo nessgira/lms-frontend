@@ -64,5 +64,14 @@ describe('AuthService', () => {
       });
       expect(auth.displayName()).toBe('');
     });
+
+    it('refreshes the token right away, and reports a failed refresh as false', async () => {
+      kc.loginAs();
+      expect(await auth.refreshToken()).toBe(true);
+      expect(kc.keycloak.updateToken).toHaveBeenCalledWith(-1);
+
+      kc.keycloak.updateToken.mockRejectedValueOnce(new Error('session expired'));
+      expect(await auth.refreshToken()).toBe(false);
+    });
   });
 });
