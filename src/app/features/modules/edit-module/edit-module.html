@@ -24,7 +24,7 @@
       <app-error-message [httpError]="error()" />
 
       <div class="create-course__actions">
-        <a class="btn btn-outline-secondary" [routerLink]="['/courses', courseId()]">Cancel</a>
+        <a class="btn btn-outline-secondary" [routerLink]="backLink()">Cancel</a>
         <button type="submit" class="btn btn-primary" [disabled]="saving()">
           <i class="bi bi-check-lg" aria-hidden="true"></i> Save
         </button>

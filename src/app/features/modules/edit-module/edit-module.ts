@@ -1,4 +1,4 @@
-import { Component, inject, input, OnInit, signal } from '@angular/core';
+import { Component, inject, input, OnInit, signal, computed } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
@@ -26,6 +26,11 @@ export class EditModule implements OnInit {
   readonly courseId = input.required<string>();
   readonly moduleId = input.required<string>();
 
+  /** Back to the course the coach came from, or to the module library. */
+  protected readonly backLink = computed(() => {
+    const courseId = this.courseId();
+    return courseId ? ['/courses', courseId] : ['/modules'];
+  });
   protected readonly maxLength = MODULE_NAME_MAX_LENGTH;
   protected readonly form = inject(NonNullableFormBuilder).group({
     name: ['', [notBlank, Validators.maxLength(MODULE_NAME_MAX_LENGTH)]],
@@ -38,7 +43,6 @@ export class EditModule implements OnInit {
   protected readonly error = signal<HttpErrorResponse | null>(null);
 
   ngOnInit(): void {
-
     // Start from the current name, so the coach only has to change what is different.
     this.moduleService.getModule(this.moduleId()).subscribe({
       next: (module) => {
@@ -62,7 +66,7 @@ export class EditModule implements OnInit {
     this.error.set(null);
     const name = this.form.controls.name.value.trim();
     this.moduleService.updateModule(this.moduleId(), { name }).subscribe({
-      next: () => this.router.navigate(['/courses', this.courseId()]),
+      next: () => this.router.navigate(this.backLink()),
       error: (error: HttpErrorResponse) => {
         this.saving.set(false);
         if (!showFieldErrors(error, this.form.controls)) {
