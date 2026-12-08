@@ -64,5 +64,12 @@ export const routes: Routes = [
       import('./features/modules/create-module/create-module').then((m) => m.CreateModule),
     canActivate: [roleGuard('COACH')],
   },
+  {
+    // MOD-2: rename a module, opened from the course overview (coaches only).
+    path: 'courses/:courseId/modules/:moduleId/edit',
+    loadComponent: () =>
+      import('./features/modules/edit-module/edit-module').then((m) => m.EditModule),
+    canActivate: [roleGuard('COACH')],
+  },
   { path: 'forbidden', component: Forbidden },
 ];
