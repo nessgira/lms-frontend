@@ -55,9 +55,8 @@ export class AuthService {
     }
 
     const realmRoles = token.realm_access?.roles ?? [];
-    return [...new Set((realmRoles.map(
-      (role) => role.toUpperCase())))];
-  })
+    return [...new Set(realmRoles.map((role) => role.toUpperCase()))];
+  });
 
   readonly isCoach = computed(() => this.hasRole('COACH'));
 
@@ -81,6 +80,14 @@ export class AuthService {
     return this.keycloak.register({ redirectUri: this.absoluteUrl(redirectPath) });
   }
 
+  /**
+   * Gets a new token from Keycloak right away, so a changed name or email shows up
+   * without logging in again. Resolves to false when the refresh failed.
+   */
+  refreshToken(): Promise<boolean> {
+    return this.keycloak.updateToken(-1).catch(() => false);
+  }
+
   /** Ends the Keycloak session and returns to the home page. */
   logout(): Promise<void> {
     return this.keycloak.logout({ redirectUri: this.absoluteUrl('/') });
@@ -91,6 +98,9 @@ export class AuthService {
   }
 
   changePassword(): Promise<void> {
-    return this.keycloak.login({ action: 'UPDATE_PASSWORD', redirectUri: this.absoluteUrl('/profile') });
+    return this.keycloak.login({
+      action: 'UPDATE_PASSWORD',
+      redirectUri: this.absoluteUrl('/profile'),
+    });
   }
 }
