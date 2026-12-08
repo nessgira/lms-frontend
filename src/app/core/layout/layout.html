@@ -11,7 +11,7 @@
     </a>
 
     <nav class="side-nav">
-      @for (group of navGroups; track group.label) {
+      @for (group of navGroups(); track group.label) {
         <p class="side-nav__label font-monospace">// {{ group.label }}</p>
         <ul class="side-nav__list">
           @for (item of group.items; track item.path) {

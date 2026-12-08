@@ -26,6 +26,12 @@ export const routes: Routes = [
     canActivate: [roleGuard('COACH')],
   },
   {
+    path: 'courses',
+    loadComponent: () =>
+      import('./features/courses/course-list/course-list').then((m) => m.CourseList),
+    canActivate: [authGuard],
+  },
+  {
     path: 'courses/new',
     loadComponent: () =>
       import('./features/courses/create-course/create-course').then((m) => m.CreateCourse),
@@ -38,6 +44,18 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./features/modules/course-modules/course-modules').then((m) => m.CourseModules),
     canActivate: [authGuard],
+  },
+  {
+    path: 'modules',
+    loadComponent: () =>
+      import('./features/modules/module-list/module-list').then((m) => m.ModuleList),
+    canActivate: [roleGuard('COACH')],
+  },
+  {
+    path: 'modules/new',
+    loadComponent: () =>
+      import('./features/modules/create-module/create-module').then((m) => m.CreateModule),
+    canActivate: [roleGuard('COACH')],
   },
   { path: 'forbidden', component: Forbidden },
 ];

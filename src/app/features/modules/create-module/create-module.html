@@ -1,0 +1,45 @@
+<section class="create-course card-lms">
+  <h1>Create module</h1>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <div class="mb-3">
+      <label for="module-name" class="form-label">Module name</label>
+      <input
+        id="module-name"
+        type="text"
+        class="form-control"
+        formControlName="name"
+        [attr.maxlength]="maxLength"
+        [class.is-invalid]="form.controls.name.invalid && form.controls.name.touched"
+        autocomplete="off"
+      />
+      <app-error-message [control]="form.controls.name" />
+    </div>
+
+    <div class="mb-3">
+      <label for="module-course" class="form-label"
+        >Course <span class="text-muted">(optional)</span></label
+      >
+      <select id="module-course" class="form-select" formControlName="courseId">
+        <option value="">No course yet – link it later</option>
+        @for (course of courses().data ?? []; track course.id) {
+          <option [value]="course.id">{{ course.name }}</option>
+        }
+      </select>
+      <div class="form-text">
+        A module can be used in several courses; you can always link it later.
+      </div>
+      <app-error-message [control]="form.controls.courseId" />
+      <app-error-message [httpError]="courses().error" />
+    </div>
+
+    <app-error-message [httpError]="error()" />
+
+    <div class="create-course__actions">
+      <a class="btn btn-outline-secondary" routerLink="/dashboard">Cancel</a>
+      <button type="submit" class="btn btn-primary" [disabled]="saving()">
+        <i class="bi bi-plus-lg" aria-hidden="true"></i> Create module
+      </button>
+    </div>
+  </form>
+</section>

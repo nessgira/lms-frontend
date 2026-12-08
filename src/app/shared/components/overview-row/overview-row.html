@@ -1,0 +1,51 @@
+<section class="overview-row" [attr.aria-labelledby]="'overview-row-' + title()">
+  <h2 class="overview-row__title font-monospace" [id]="'overview-row-' + title()">
+    // {{ title() }}
+  </h2>
+
+  @if (state(); as state) {
+    @if (state.loading) {
+      <p class="overview-row__status" role="status">Loading {{ title() }}…</p>
+    } @else if (state.error; as error) {
+      <app-error-message [httpError]="error" />
+    } @else {
+      <ul class="overview-row__list">
+        @for (item of items(); track item.id) {
+          <li>
+            @if (item.link) {
+              <a class="overview-row__item card-lms" [routerLink]="item.link">
+                <i class="bi {{ icon() }}" aria-hidden="true"></i>
+                <span>{{ item.name }}</span>
+              </a>
+            } @else {
+              <div class="overview-row__item card-lms">
+                <i class="bi {{ icon() }}" aria-hidden="true"></i>
+                <span>{{ item.name }}</span>
+              </div>
+            }
+          </li>
+        } @empty {
+          <li class="overview-row__status">
+            {{ emptyText() ?? 'There are no ' + title() + ' yet.' }}
+          </li>
+        }
+        @if (seeAllLink(); as link) {
+          <li>
+            <a
+              class="overview-row__item overview-row__see-all card-lms"
+              [routerLink]="link"
+              [attr.aria-label]="'See all ' + title()"
+            >
+              <i class="bi bi-three-dots" aria-hidden="true"></i>
+              <span>See all ({{ total() }})</span>
+            </a>
+          </li>
+        }
+      </ul>
+    }
+  } @else {
+    <p class="overview-row__status overview-row__unavailable">
+      <i class="bi bi-cone-striped" aria-hidden="true"></i> {{ unavailableText() }}
+    </p>
+  }
+</section>

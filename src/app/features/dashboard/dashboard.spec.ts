@@ -5,22 +5,34 @@ import { Observable, of, Subject, throwError } from 'rxjs';
 import { Dashboard } from './dashboard';
 import { CourseService } from '../courses/course.service';
 import { Course } from '../courses/course.model';
+import { ModuleService } from '../modules/module.service';
+import { Module } from '../modules/module.model';
 
 describe('Dashboard', () => {
   let fixture: ComponentFixture<Dashboard>;
   let el: HTMLElement;
 
-  const text = (selector: string) =>
-    el.querySelector(selector)?.textContent?.replace(/\s+/g, ' ').trim();
-  const courseNames = () =>
-    Array.from(el.querySelectorAll('.course-list__item')).map((e) => e.textContent?.trim());
+  const clean = (e: Element | null | undefined) => e?.textContent?.replace(/\s+/g, ' ').trim();
+  const row = (title: string) =>
+    Array.from(el.querySelectorAll('app-overview-row')).find((r) =>
+      r.querySelector('h2')?.textContent?.includes(`// ${title}`),
+    )!;
+  const cards = (title: string) =>
+    Array.from(row(title).querySelectorAll('.overview-row__item')).map(clean);
 
-  const render = async (courses$: Observable<Course[]>) => {
+  const render = async ({
+    courses = of([]),
+    modules = of([]),
+  }: {
+    courses?: Observable<Course[]>;
+    modules?: Observable<Module[]>;
+  } = {}) => {
     await TestBed.configureTestingModule({
       imports: [Dashboard],
       providers: [
         provideRouter([]),
-        { provide: CourseService, useValue: { getCourses: () => courses$ } },
+        { provide: CourseService, useValue: { getCourses: () => courses } },
+        { provide: ModuleService, useValue: { getModules: () => modules } },
       ],
     }).compileComponents();
     fixture = TestBed.createComponent(Dashboard);
@@ -28,53 +40,88 @@ describe('Dashboard', () => {
     await fixture.whenStable();
   };
 
-  it('given courses, when opened, then lists them', async () => {
-    await render(
-      of([
-        { id: '1', name: 'Java Fundamentals' },
-        { id: '2', name: 'Angular Basics' },
-      ]),
+  it('has the five create buttons; only the ones the backend supports are enabled', async () => {
+    await render();
+
+    const actions = Array.from(el.querySelectorAll('.dashboard__actions > *'));
+    expect(actions.map(clean)).toEqual([
+      'Create class',
+      'Create course',
+      'Create module',
+      'Create submodule',
+      'Create codelab',
+    ]);
+    const links = el.querySelectorAll<HTMLAnchorElement>('.dashboard__actions a');
+    expect(Array.from(links).map((a) => a.getAttribute('href'))).toEqual([
+      '/courses/new',
+      '/modules/new',
+    ]);
+    const disabled = el.querySelectorAll<HTMLButtonElement>('.dashboard__actions button:disabled');
+    expect(disabled.length).toBe(3);
+  });
+
+  it('has a row for classes, courses, modules, submodules and codelabs', async () => {
+    await render();
+
+    const titles = Array.from(el.querySelectorAll('app-overview-row h2')).map(clean);
+    expect(titles).toEqual([
+      '// classes',
+      '// courses',
+      '// modules',
+      '// submodules',
+      '// codelabs',
+    ]);
+    expect(clean(row('classes').querySelector('.overview-row__unavailable'))).toContain(
+      'Classes are not available yet.',
     );
-
-    expect(courseNames()).toEqual(['Java Fundamentals', 'Angular Basics']);
   });
 
-  it('links every course to its modules', async () => {
-    await render(of([{ id: '1', name: 'Java Fundamentals' }]));
+  it('shows 4 courses, each linked to its modules, and a link to all courses', async () => {
+    const courses = ['A', 'B', 'C', 'D', 'E'].map((name, i) => ({ id: `${i}`, name }));
+    await render({ courses: of(courses) });
 
-    const link = el.querySelector('.course-list__item') as HTMLAnchorElement;
-    expect(link.getAttribute('href')).toBe('/courses/1');
+    expect(cards('courses')).toEqual(['A', 'B', 'C', 'D', 'See all (5)']);
+    const first = row('courses').querySelector('a.overview-row__item') as HTMLAnchorElement;
+    expect(first.getAttribute('href')).toBe('/courses/0');
+    expect(row('courses').querySelector('.overview-row__see-all')?.getAttribute('href')).toBe(
+      '/courses',
+    );
   });
 
-  it('links the create course button to the create course page', async () => {
-    await render(of([]));
+  it('shows the modules and a link to all modules', async () => {
+    await render({ modules: of([{ id: 'm1', name: 'Java Fundamentals' }]) });
 
-    const button = el.querySelector('a.btn-primary') as HTMLAnchorElement;
-    expect(button.textContent?.trim()).toBe('Create course');
-    expect(button.getAttribute('href')).toBe('/courses/new');
+    expect(cards('modules')).toEqual(['Java Fundamentals', 'See all (1)']);
+    expect(row('modules').querySelector('.overview-row__see-all')?.getAttribute('href')).toBe(
+      '/modules',
+    );
   });
 
-  it('given no courses, when opened, then says so', async () => {
-    await render(of([]));
+  it('given no courses, says so', async () => {
+    await render();
 
-    expect(courseNames()).toEqual([]);
-    expect(text('.dashboard__status')).toBe('There are no courses yet. Create the first one.');
+    expect(clean(row('courses').querySelector('.overview-row__status'))).toBe(
+      'There are no courses yet. Create the first one.',
+    );
   });
 
   it('shows a loading message until the courses arrive', async () => {
     const courses$ = new Subject<Course[]>();
-    await render(courses$);
-    expect(text('.dashboard__status')).toBe('Loading courses…');
+    await render({ courses: courses$ });
+    expect(clean(row('courses').querySelector('.overview-row__status'))).toBe('Loading courses…');
 
     courses$.next([{ id: '1', name: 'Java Fundamentals' }]);
     await fixture.whenStable();
 
-    expect(courseNames()).toEqual(['Java Fundamentals']);
+    expect(cards('courses')).toEqual(['Java Fundamentals', 'See all (1)']);
   });
 
-  it('given the backend fails, when opened, then shows the error', async () => {
-    await render(throwError(() => new HttpErrorResponse({ status: 0 })));
+  it('given the backend fails for one row, shows the error in that row only', async () => {
+    await render({ modules: throwError(() => new HttpErrorResponse({ status: 0 })) });
 
-    expect(text('app-error-message')).toContain('Cannot reach the server.');
+    expect(clean(row('modules').querySelector('app-error-message'))).toContain(
+      'Cannot reach the server.',
+    );
+    expect(row('courses').querySelector('app-error-message .alert')).toBeNull();
   });
 });

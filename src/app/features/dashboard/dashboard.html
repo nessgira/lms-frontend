@@ -1,31 +1,47 @@
 <section class="dashboard">
-  <header class="dashboard__header">
-    <h1>Dashboard</h1>
-    <a class="btn btn-primary" routerLink="/courses/new">
-      <i class="bi bi-plus-lg" aria-hidden="true"></i> Create course
-    </a>
-  </header>
+  <h1>Dashboard</h1>
 
-  <h2 class="dashboard__title font-monospace">// courses</h2>
-
-  @if (loading()) {
-    <p class="dashboard__status" role="status">Loading courses…</p>
-  } @else if (error(); as error) {
-    <app-error-message [httpError]="error" />
-  } @else {
-    @if (courses().length) {
-      <ul class="course-list">
-        @for (course of courses(); track course.id) {
-          <li>
-            <a class="course-list__item card-lms" [routerLink]="['/courses', course.id]">
-              <i class="bi bi-journal-code" aria-hidden="true"></i>
-              <span>{{ course.name }}</span>
-            </a>
-          </li>
-        }
-      </ul>
-    } @else {
-      <p class="dashboard__status">There are no courses yet. Create the first one.</p>
+  <nav class="dashboard__actions" aria-label="Create">
+    @for (action of createActions; track action.label) {
+      @if (action.link) {
+        <a class="btn btn-primary" [routerLink]="action.link">
+          <i class="bi {{ action.icon }}" aria-hidden="true"></i> {{ action.label }}
+        </a>
+      } @else {
+        <button type="button" class="btn btn-outline-secondary" disabled title="Not available yet">
+          <i class="bi {{ action.icon }}" aria-hidden="true"></i> {{ action.label }}
+        </button>
+      }
     }
-  }
+  </nav>
+
+  <app-overview-row
+    title="classes"
+    icon="bi-people"
+    unavailableText="Classes are not available yet. Here you will see the classes you coach."
+  />
+  <app-overview-row
+    title="courses"
+    icon="bi-journal-code"
+    [state]="courses()"
+    seeAllLink="/courses"
+    emptyText="There are no courses yet. Create the first one."
+  />
+  <app-overview-row
+    title="modules"
+    icon="bi-collection"
+    [state]="modules()"
+    seeAllLink="/modules"
+    emptyText="There are no modules yet. Create the first one."
+  />
+  <app-overview-row
+    title="submodules"
+    icon="bi-folder2-open"
+    unavailableText="Submodules are not available yet."
+  />
+  <app-overview-row
+    title="codelabs"
+    icon="bi-code-square"
+    unavailableText="Codelabs are not available yet."
+  />
 </section>
