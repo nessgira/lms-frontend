@@ -66,7 +66,7 @@ describe('LayoutComponent', () => {
     expect(labels).toEqual(['// learn', '// feedback']);
 
     const links = el.querySelectorAll<HTMLAnchorElement>('.side-link');
-    expect(links.length).toBe(6);
+    expect(links.length).toBe(7);
     expect(links[0].getAttribute('href')).toBe('/dashboard');
     expect(links[0].textContent?.trim()).toBe('Dashboard');
     expect(links[0].querySelector('i')!.classList).toContain('bi-grid-1x2');

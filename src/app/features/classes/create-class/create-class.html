@@ -1,6 +1,7 @@
 <section class="create-class card-lms">
   <h1>Create class</h1>
-  <form [formGroup]="form" (ngSubmit)="submit()">
+
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
     <div class="mb-3">
       <label for="class-name" class="form-label">Class name</label>
       <input
@@ -8,16 +9,23 @@
         type="text"
         class="form-control"
         formControlName="name"
+        placeholder="JAVA_2026_11"
+        aria-describedby="class-name-help"
         [class.is-invalid]="form.controls.name.invalid && form.controls.name.touched"
         autocomplete="off"
       />
+      <div id="class-name-help" class="form-text">
+        Format: TOPIC_YYYY_MM in capitals, for example JAVA_2026_11.
+      </div>
       <app-error-message [control]="form.controls.name" />
     </div>
 
+    <app-error-message [httpError]="error()" />
+
     <div class="create-class__actions">
       <a class="btn btn-outline-secondary" routerLink="/dashboard">Cancel</a>
-      <button type="submit" class="btn btn-primary">
-        <i class="bi bi-plus-lg" aria-hidden="true"></i> Create course
+      <button type="submit" class="btn btn-primary" [disabled]="saving()">
+        <i class="bi bi-plus-lg" aria-hidden="true"></i> Create class
       </button>
     </div>
   </form>
