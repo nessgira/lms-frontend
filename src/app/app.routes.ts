@@ -25,5 +25,13 @@ export const routes: Routes = [
       import('./features/courses/create-course/create-course').then((m) => m.CreateCourse),
     canActivate: [roleGuard('COACH')],
   },
+  {
+    // COU-3: overview of all modules of a course. Keep this after static routes such as
+    // 'courses/new': the router takes the first match, and ':courseId' also matches 'new'.
+    path: 'courses/:courseId',
+    loadComponent: () =>
+      import('./features/modules/course-modules/course-modules').then((m) => m.CourseModules),
+    canActivate: [authGuard],
+  },
   { path: 'forbidden', component: Forbidden },
 ];

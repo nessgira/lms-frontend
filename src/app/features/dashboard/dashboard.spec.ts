@@ -39,6 +39,13 @@ describe('Dashboard', () => {
     expect(courseNames()).toEqual(['Java Fundamentals', 'Angular Basics']);
   });
 
+  it('links every course to its modules', async () => {
+    await render(of([{ id: '1', name: 'Java Fundamentals' }]));
+
+    const link = el.querySelector('.course-list__item') as HTMLAnchorElement;
+    expect(link.getAttribute('href')).toBe('/courses/1');
+  });
+
   it('links the create course button to the create course page', async () => {
     await render(of([]));
 

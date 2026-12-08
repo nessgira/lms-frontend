@@ -5,7 +5,7 @@ import {
   provideBrowserGlobalErrorListeners,
   provideZonelessChangeDetection,
 } from '@angular/core';
-import { provideRouter } from '@angular/router';
+import { provideRouter, withComponentInputBinding } from '@angular/router';
 import {
   provideKeycloak,
   withAutoRefreshToken,
@@ -45,7 +45,7 @@ export const appConfig: ApplicationConfig = {
       useValue: [backendBearerCondition(environment.apiUrl)],
     },
     provideHttpClient(withInterceptors([includeBearerTokenInterceptor])),
-    provideRouter(routes),
+    provideRouter(routes, withComponentInputBinding()), // route params (e.g. :courseId) become component inputs
     // Saves the logged-in user in our database (also right after registering)
     provideAppInitializer(() => {
       inject(CurrentUserService);

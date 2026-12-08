@@ -47,6 +47,15 @@ h1 {
     gap: 0.75rem;
     padding: 1.25rem;
     font-weight: 600;
+    height: 100%;
+    color: var(--lms-text);
+    text-decoration: none;
+    transition: border-color 0.15s;
+
+    &:hover,
+    &:focus-visible {
+      border-color: var(--lms-pink);
+    }
 
     .bi {
       color: var(--lms-pink);

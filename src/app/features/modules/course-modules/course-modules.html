@@ -1,0 +1,23 @@
+<section class="course-modules">
+  <h1>{{ course()?.name ?? 'Course' }}</h1>
+  <h2 class="course-modules__title font-monospace">// modules</h2>
+
+  @if (loading()) {
+    <p class="course-modules__status" role="status">Loading modules…</p>
+  } @else if (error(); as error) {
+    <app-error-message [httpError]="error" />
+  } @else {
+    @if (modules().length) {
+      <ul class="module-list">
+        @for (module of modules(); track module.id) {
+          <li class="module-list__item card-lms">
+            <i class="bi bi-collection" aria-hidden="true"></i>
+            <span>{{ module.name }}</span>
+          </li>
+        }
+      </ul>
+    } @else {
+      <p class="course-modules__status">This course has no modules yet.</p>
+    }
+  }
+</section>

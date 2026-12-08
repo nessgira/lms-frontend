@@ -30,6 +30,17 @@ describe('CourseService', () => {
     expect(result).toEqual(courses);
   });
 
+  it('gets one course with GET /api/courses/{id}', () => {
+    let result: Course | undefined;
+
+    service.getCourse('1').subscribe((r) => (result = r));
+    const req = http.expectOne(`${COURSES_URL}/1`);
+    req.flush({ id: '1', name: 'Java Fundamentals' });
+
+    expect(req.request.method).toBe('GET');
+    expect(result).toEqual({ id: '1', name: 'Java Fundamentals' });
+  });
+
   it('creates a course with POST /api/courses', () => {
     let result: Course | undefined;
 
