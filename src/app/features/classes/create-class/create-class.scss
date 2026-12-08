@@ -1,0 +1,9 @@
+.create-class {
+  padding: 2rem;
+
+  &__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+  }
+}

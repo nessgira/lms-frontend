@@ -8,6 +8,7 @@ import {
   registerRedirectGuard,
   roleGuard,
 } from './core/auth/auth.guard';
+import {CreateClass} from './features/classes/create-class/create-class';
 
 export const routes: Routes = [
   { path: '', component: Home },
@@ -38,6 +39,11 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./features/modules/course-modules/course-modules').then((m) => m.CourseModules),
     canActivate: [authGuard],
+  },
+  {
+    path: 'classes/new',
+    component: CreateClass,
+    canActivate : [roleGuard('COACH')]
   },
   { path: 'forbidden', component: Forbidden },
 ];
