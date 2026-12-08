@@ -3,7 +3,7 @@ import {HttpClient} from '@angular/common/http';
 import {ClassGroup, CreateClassRequest} from './classes.model';
 import {Observable} from 'rxjs';
 
-export const CLASSES_URL = '/api/class-group'
+export const CLASSES_URL = '/api/class-groups'
 
 @Injectable({ providedIn: 'root'})
 export class ClassesService {
