@@ -1,6 +1,6 @@
 import { effect, inject, Injectable, signal, untracked } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
-import { Subscription } from 'rxjs';
+import { Observable, Subscription, tap } from 'rxjs';
 import { AuthService } from '../auth/auth.service';
 
 /** Our own user record, as returned by the backend (`UserDto`). */
@@ -9,6 +9,12 @@ export interface CurrentUser {
   displayName: string;
   email: string;
   role: 'STUDENT' | 'COACH' | 'ADMIN';
+}
+
+/** Body of `PUT /api/users/me` (`UpdateUserRequest` in the backend). */
+export interface UpdateProfileRequest {
+  displayName: string;
+  email: string;
 }
 
 export const CURRENT_USER_URL = '/api/users/me';
@@ -41,6 +47,13 @@ export class CurrentUserService {
       const userId = this.auth.userId();
       untracked(() => (userId ? this.provision() : this.clear()));
     });
+  }
+
+  /** Saves the changed profile (ACC-4) and keeps the backend's answer as the current user. */
+  updateProfile(request: UpdateProfileRequest): Observable<CurrentUser> {
+    return this.http
+      .put<CurrentUser>(CURRENT_USER_URL, request)
+      .pipe(tap((user) => this._user.set(user)));
   }
 
   private provision(): void {
