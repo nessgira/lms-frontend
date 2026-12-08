@@ -123,4 +123,18 @@ describe('CurrentUserService', () => {
 
     expect(service.error()).toBeNull();
   });
+
+  it('saves a changed profile and keeps the answer as the current user', () => {
+    login();
+    http.expectOne(CURRENT_USER_URL).flush(jane);
+    const request = { displayName: 'Jane D.', email: 'jane@example.com' };
+
+    service.updateProfile(request).subscribe();
+
+    const req = http.expectOne(CURRENT_USER_URL);
+    expect(req.request.method).toBe('PUT');
+    expect(req.request.body).toEqual(request);
+    req.flush({ ...jane, displayName: 'Jane D.' });
+    expect(service.user()?.displayName).toBe('Jane D.');
+  });
 });
