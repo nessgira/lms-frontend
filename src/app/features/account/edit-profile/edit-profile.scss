@@ -1,0 +1,38 @@
+:host {
+  display: block;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+.edit-profile {
+  padding: 2rem;
+
+  &__password {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 1.5rem;
+    font-weight: 500;
+    color: var(--lms-text);
+  }
+
+  &__hint {
+    margin: 0.5rem 0 1.5rem;
+    color: var(--lms-text-muted);
+    font-size: 0.9rem;
+  }
+
+  &__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+  }
+}
+
+h1 {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--lms-text);
+  margin-bottom: 1.5rem;
+}

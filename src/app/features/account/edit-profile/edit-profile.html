@@ -1,1 +1,50 @@
-<p>edit-profile works!</p>
+<section class="edit-profile card-lms">
+  <h1>Edit profile</h1>
+
+  <form [formRoot]="form">
+    <div class="mb-3">
+      <label for="display-name" class="form-label">Display name</label>
+      <input
+        id="display-name"
+        type="text"
+        class="form-control"
+        [formField]="form.displayName"
+        [class.is-invalid]="form.displayName().invalid() && form.displayName().touched()"
+        autocomplete="nickname"
+      />
+      <app-error-message [field]="form.displayName" />
+    </div>
+
+    <div class="mb-3">
+      <label for="email" class="form-label">Email</label>
+      <input
+        id="email"
+        type="email"
+        class="form-control"
+        [formField]="form.email"
+        [class.is-invalid]="form.email().invalid() && form.email().touched()"
+        autocomplete="email"
+      />
+      <app-error-message [field]="form.email" />
+    </div>
+
+    <div class="edit-profile__password">
+      <span>Password</span>
+      <button type="button" class="btn btn-outline-secondary" (click)="auth.changePassword()">
+        <i class="bi bi-key" aria-hidden="true"></i> Change password
+      </button>
+    </div>
+    <p class="edit-profile__hint">
+      Opens the login page to set a new password. Save your other changes first.
+    </p>
+
+    <app-error-message [httpError]="error()" />
+
+    <div class="edit-profile__actions">
+      <a class="btn btn-outline-secondary" routerLink="/profile">Cancel</a>
+      <button type="submit" class="btn btn-primary" [disabled]="form().submitting()">
+        <i class="bi bi-check-lg" aria-hidden="true"></i> Save
+      </button>
+    </div>
+  </form>
+</section>
