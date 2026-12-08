@@ -1,5 +1,12 @@
 <section class="course-modules">
-  <h1>{{ course()?.name ?? 'Course' }}</h1>
+  <header class="course-modules__header">
+    <h1>{{ course()?.name ?? 'Course' }}</h1>
+    @if (auth.isCoach() && course()) {
+      <a class="btn btn-outline-secondary" [routerLink]="['/courses', courseId(), 'edit']">
+        <i class="bi bi-pencil" aria-hidden="true"></i> Edit name
+      </a>
+    }
+  </header>
   <h2 class="course-modules__title font-monospace">// modules</h2>
 
   @if (loading()) {
