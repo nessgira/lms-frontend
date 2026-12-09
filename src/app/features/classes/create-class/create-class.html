@@ -3,19 +3,16 @@
 
   <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
     <div class="mb-3">
-      <label for="class-name" class="form-label">Class name</label>
-      <input
-        id="class-name"
-        type="text"
-        class="form-control"
+      <label for="class-name" id="class-name-label" class="form-label">Class name</label>
+      <app-class-name-input
         formControlName="name"
-        placeholder="JAVA_2026_11"
-        aria-describedby="class-name-help"
-        [class.is-invalid]="form.controls.name.invalid && form.controls.name.touched"
-        autocomplete="off"
+        inputId="class-name"
+        labelledBy="class-name-label"
+        describedBy="class-name-help"
+        [invalid]="form.controls.name.invalid && form.controls.name.touched"
       />
       <div id="class-name-help" class="form-text">
-        Format: TOPIC_YYYY_MM in capitals, for example JAVA_2026_11.
+        Topic in letters, year in 4 digits and month in 2 digits, for example JAVA_2026_11.
       </div>
       <app-error-message [control]="form.controls.name" />
     </div>

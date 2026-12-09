@@ -1,0 +1,55 @@
+<div
+  class="class-name-input"
+  role="group"
+  [attr.aria-labelledby]="labelledBy()"
+  [attr.aria-describedby]="describedBy()"
+  (focusout)="onFocusOut($event)"
+>
+  <input
+    #topic
+    [id]="inputId()"
+    type="text"
+    class="form-control class-name-input__topic"
+    placeholder="TOPIC"
+    aria-label="Topic, letters only"
+    autocomplete="off"
+    autocapitalize="characters"
+    spellcheck="false"
+    [value]="parts.topic()"
+    [disabled]="disabled()"
+    [class.is-invalid]="invalid()"
+    (input)="onInput('topic')"
+  />
+  <span class="class-name-input__separator" aria-hidden="true">_</span>
+  <input
+    #year
+    type="text"
+    inputmode="numeric"
+    maxlength="4"
+    class="form-control class-name-input__year"
+    placeholder="YYYY"
+    aria-label="Year, 4 digits"
+    autocomplete="off"
+    [value]="parts.year()"
+    [disabled]="disabled()"
+    [class.is-invalid]="invalid()"
+    (input)="onInput('year')"
+    (keydown)="onKeydown('year', $event)"
+  />
+  <span class="class-name-input__separator" aria-hidden="true">_</span>
+  <input
+    #month
+    type="text"
+    inputmode="numeric"
+    maxlength="2"
+    class="form-control class-name-input__month"
+    placeholder="MM"
+    aria-label="Month, 2 digits"
+    autocomplete="off"
+    [value]="parts.month()"
+    [disabled]="disabled()"
+    [class.is-invalid]="invalid()"
+    (input)="onInput('month')"
+    (keydown)="onKeydown('month', $event)"
+  />
+</div>

@@ -1,0 +1,33 @@
+.class-name-input {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  // Each box is as wide as what it holds: a topic of any length, 4 digits, 2 digits.
+  &__topic {
+    flex: 1 1 auto;
+    min-width: 6rem;
+  }
+
+  &__year {
+    flex: 0 0 5.5rem;
+    text-align: center;
+  }
+
+  &__month {
+    flex: 0 0 4rem;
+    text-align: center;
+  }
+
+  // Bootstrap puts an icon in a red box, which would hide the digits of the small boxes:
+  // the error message under the field already has one.
+  .form-control.is-invalid {
+    background-image: none;
+    padding-right: 0.75rem;
+  }
+
+  &__separator {
+    font-weight: 600;
+    color: var(--bs-secondary-color);
+  }
+}
