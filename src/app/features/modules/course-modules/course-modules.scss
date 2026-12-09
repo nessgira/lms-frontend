@@ -53,4 +53,13 @@ h1 {
       font-size: 1.25rem;
     }
   }
+
+  // MOD-2: pushes the coach's edit button to the right of the module name.
+  &__edit {
+    margin-left: auto;
+
+    .bi {
+      font-size: 1rem;
+    }
+  }
 }

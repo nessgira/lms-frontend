@@ -15,3 +15,8 @@ export interface CreateModuleRequest {
   /** Optional: the course to link the new module to right away. */
   courseId?: string | null;
 }
+
+/** Body of `PUT /api/modules/{id}` (`UpdateModuleRequest`). */
+export interface UpdateModuleRequest {
+  name: string;
+}

@@ -20,6 +20,16 @@
           <li class="module-list__item card-lms">
             <i class="bi bi-collection" aria-hidden="true"></i>
             <span>{{ module.name }}</span>
+            @if (auth.isCoach()) {
+              <a
+                class="module-list__edit btn btn-sm btn-outline-secondary"
+                [routerLink]="['/courses', courseId(), 'modules', module.id, 'edit']"
+                [attr.aria-label]="'Edit name of ' + module.name"
+                [title]="'Edit name of ' + module.name"
+              >
+                <i class="bi bi-pencil" aria-hidden="true"></i>
+              </a>
+            }
           </li>
         }
       </ul>

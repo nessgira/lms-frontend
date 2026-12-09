@@ -1,8 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
-import { courseModuleUrl, ModuleService, MODULES_URL, modulesUrl } from './module.service';
-import { Module } from './module.model';
+import {
+  courseModuleUrl,
+  ModuleService,
+  MODULES_URL,
+  moduleUrl,
+  modulesUrl,
+} from './module.service';import { Module } from './module.model';
 
 describe('ModuleService', () => {
   let service: ModuleService;
@@ -65,5 +70,26 @@ describe('ModuleService', () => {
     const req = http.expectOne('/api/courses/c1/modules/m1');
     expect(req.request.method).toBe('DELETE');
     req.flush(null, { status: 204, statusText: 'No Content' });
+  });
+
+  it('gets one module with GET /api/modules/{id}', () => {
+    let result: Module | undefined;
+    service.getModule('m1').subscribe((r) => (result = r));
+
+    const req = http.expectOne(moduleUrl('m1'));
+    expect(req.request.method).toBe('GET');
+    req.flush(module);
+    expect(result).toEqual(module);
+  });
+
+  it('renames a module with PUT /api/modules/{id}', () => {
+    let result: Module | undefined;
+    service.updateModule('m1', { name: 'Java Advanced' }).subscribe((r) => (result = r));
+
+    const req = http.expectOne('/api/modules/m1');
+    expect(req.request.method).toBe('PUT');
+    expect(req.request.body).toEqual({ name: 'Java Advanced' });
+    req.flush({ id: 'm1', name: 'Java Advanced' });
+    expect(result).toEqual({ id: 'm1', name: 'Java Advanced' });
   });
 });
