@@ -1,0 +1,60 @@
+<section class="overview-page">
+  <header class="overview-page__header">
+    <h1>Modules</h1>
+    <a class="btn btn-primary" routerLink="/modules/new">
+      <i class="bi bi-plus-lg" aria-hidden="true"></i> Create module
+    </a>
+  </header>
+
+  <div class="overview-page__filters">
+    <input
+      type="search"
+      class="form-control"
+      placeholder="Filter by name…"
+      aria-label="Filter modules by name"
+      [value]="search()"
+      (input)="search.set($any($event.target).value)"
+    />
+    <select
+      class="form-select"
+      aria-label="Filter modules by course"
+      [value]="courseId()"
+      (change)="courseId.set($any($event.target).value)"
+    >
+      <option value="">All courses</option>
+      @for (course of courses().data ?? []; track course.id) {
+        <option [value]="course.id">{{ course.name }}</option>
+      }
+    </select>
+  </div>
+  <app-error-message [httpError]="courses().error" />
+
+  @if (state().loading) {
+    <p class="overview-page__status" role="status">Loading modules…</p>
+  } @else if (state().error; as error) {
+    <app-error-message [httpError]="error" />
+  } @else {
+    <ul class="overview-page__list">
+      @for (module of modules(); track module.id) {
+        <li>
+          <div class="overview-page__item card-lms">
+            <i class="bi bi-collection" aria-hidden="true"></i>
+            <span>{{ module.name }}</span>
+            <a
+              class="btn btn-sm btn-outline-secondary ms-auto"
+              [routerLink]="['/modules', module.id, 'edit']"
+              [attr.aria-label]="'Edit name of ' + module.name"
+              [title]="'Edit name of ' + module.name"
+            >
+              <i class="bi bi-pencil" aria-hidden="true"></i>
+            </a>
+          </div>
+        </li>
+      } @empty {
+        <li class="overview-page__status">
+          {{ filtered() ? 'No modules match this filter.' : 'There are no modules yet.' }}
+        </li>
+      }
+    </ul>
+  }
+</section>

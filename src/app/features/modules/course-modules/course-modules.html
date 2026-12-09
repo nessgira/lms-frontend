@@ -1,5 +1,12 @@
 <section class="course-modules">
-  <h1>{{ course()?.name ?? 'Course' }}</h1>
+  <header class="course-modules__header">
+    <h1>{{ course()?.name ?? 'Course' }}</h1>
+    @if (auth.isCoach() && course()) {
+      <a class="btn btn-outline-secondary" [routerLink]="['/courses', courseId(), 'edit']">
+        <i class="bi bi-pencil" aria-hidden="true"></i> Edit name
+      </a>
+    }
+  </header>
   <h2 class="course-modules__title font-monospace">// modules</h2>
 
   @if (loading()) {
@@ -13,6 +20,16 @@
           <li class="module-list__item card-lms">
             <i class="bi bi-collection" aria-hidden="true"></i>
             <span>{{ module.name }}</span>
+            @if (auth.isCoach()) {
+              <a
+                class="module-list__edit btn btn-sm btn-outline-secondary"
+                [routerLink]="['/courses', courseId(), 'modules', module.id, 'edit']"
+                [attr.aria-label]="'Edit name of ' + module.name"
+                [title]="'Edit name of ' + module.name"
+              >
+                <i class="bi bi-pencil" aria-hidden="true"></i>
+              </a>
+            }
           </li>
         }
       </ul>

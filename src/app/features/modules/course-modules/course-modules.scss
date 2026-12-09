@@ -9,10 +9,19 @@ h1 {
   font-size: 1.75rem;
   font-weight: 800;
   color: var(--lms-text);
-  margin-bottom: 2rem;
+  margin: 0;
 }
 
 .course-modules {
+  &__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
   &__title {
     font-size: 0.9rem;
     color: var(--lms-text-muted);
@@ -42,6 +51,15 @@ h1 {
     .bi {
       color: var(--lms-pink);
       font-size: 1.25rem;
+    }
+  }
+
+  // MOD-2: pushes the coach's edit button to the right of the module name.
+  &__edit {
+    margin-left: auto;
+
+    .bi {
+      font-size: 1rem;
     }
   }
 }

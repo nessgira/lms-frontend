@@ -1,34 +1,46 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
-import { HttpErrorResponse } from '@angular/common/http';
+import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { map } from 'rxjs';
 import { CourseService } from '../courses/course.service';
-import { Course } from '../courses/course.model';
-import { ErrorMessage } from '../../shared/components/error-message/error-message';
+import { ModuleService } from '../modules/module.service';
+import { loadSignal } from '../../shared/data/load-state';
+import { OverviewRow } from '../../shared/components/overview-row/overview-row';
 
-/** Main dashboard of a coach: the list of courses, and the way to create a new one. */
+/** A "Create ..." button at the top of the dashboard. Without `link` it is not available yet. */
+interface CreateAction {
+  label: string;
+  icon: string;
+  link: string | null;
+}
+
+/**
+ * Main page of a coach (coaches only): buttons to create content, and a row per kind of item
+ * (classes, courses, modules, submodules, codelabs) that opens the page with all of them.
+ */
 @Component({
   selector: 'app-dashboard',
-  imports: [RouterLink, ErrorMessage],
+  imports: [RouterLink, OverviewRow],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.scss',
 })
-export class Dashboard implements OnInit {
-  private readonly courseService = inject(CourseService);
+export class Dashboard {
+  // Submodules and codelabs do not exist in the backend yet: their buttons are disabled.
+  protected readonly createActions: CreateAction[] = [
+    { label: 'Create class', icon: 'bi-people', link: '/classes/new' },
+    { label: 'Create course', icon: 'bi-journal-code', link: '/courses/new' },
+    { label: 'Create module', icon: 'bi-collection', link: '/modules/new' },
+    { label: 'Create submodule', icon: 'bi-folder2-open', link: null },
+    { label: 'Create codelab', icon: 'bi-code-square', link: null },
+  ];
 
-  protected readonly courses = signal<Course[]>([]);
-  protected readonly loading = signal(true);
-  protected readonly error = signal<HttpErrorResponse | null>(null);
+  // TODO: show the most recent courses once the backend returns a creation date;
+  // for now the backend sorts them by name.
+  protected readonly courses = loadSignal(
+    inject(CourseService)
+      .getCourses()
+      .pipe(map((courses) => courses.map((c) => ({ ...c, link: ['/courses', c.id] })))),
+  );
 
-  ngOnInit(): void {
-    this.courseService.getCourses().subscribe({
-      next: (courses) => {
-        this.courses.set(courses);
-        this.loading.set(false);
-      },
-      error: (error: HttpErrorResponse) => {
-        this.error.set(error);
-        this.loading.set(false);
-      },
-    });
-  }
+  // Modules have no page of their own yet, so their cards are not clickable.
+  protected readonly modules = loadSignal(inject(ModuleService).getModules());
 }

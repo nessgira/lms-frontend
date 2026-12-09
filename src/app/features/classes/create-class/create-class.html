@@ -1,23 +1,25 @@
 <section class="create-class card-lms">
   <h1>Create class</h1>
+  <p class="create-class__lead">A class groups the students who follow the same track.</p>
 
   <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
-    <div class="mb-3">
+    <div class="mb-4">
       <label for="class-name" class="form-label">Class name</label>
       <input
         id="class-name"
         type="text"
-        class="form-control"
+        class="form-control create-class__name"
         formControlName="name"
         placeholder="JAVA_2026_11"
         aria-describedby="class-name-help"
         [class.is-invalid]="form.controls.name.invalid && form.controls.name.touched"
         autocomplete="off"
+        spellcheck="false"
       />
-      <div id="class-name-help" class="form-text">
-        Format: TOPIC_YYYY_MM in capitals, for example JAVA_2026_11.
-      </div>
       <app-error-message [control]="form.controls.name" />
+      <div id="class-name-help" class="form-text create-class__help">
+        Format <code>TOPIC_YYYY_MM</code> in capitals, for example <code>JAVA_2026_11</code>.
+      </div>
     </div>
 
     <app-error-message [httpError]="error()" />

@@ -1,28 +1,13 @@
 import { Component, inject, signal } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
-import {
-  AbstractControl,
-  NonNullableFormBuilder,
-  ReactiveFormsModule,
-  ValidationErrors,
-  Validators,
-} from '@angular/forms';
+import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { CourseService } from '../course.service';
 import { ErrorMessage } from '../../../shared/components/error-message/error-message';
+import { notBlank, showFieldErrors } from '../../../shared/forms/form-errors';
 
 /** Same limit as the `courses.name` column in the database. */
 export const COURSE_NAME_MAX_LENGTH = 255;
-
-/** Field error as returned by the backend on a 400: `[{ "field": "name", "message": "..." }]`. */
-interface FieldError {
-  field: string;
-  message: string;
-}
-
-/** Like `Validators.required`, but a name of only spaces is empty too (the backend uses `@NotBlank`). */
-const notBlank = (control: AbstractControl<string>): ValidationErrors | null =>
-  control.value?.trim() ? null : { required: true };
 
 /** Page where a coach creates a new course; afterwards the coach goes back to the dashboard. */
 @Component({
@@ -53,23 +38,10 @@ export class CreateCourse {
       next: () => this.router.navigateByUrl('/dashboard'),
       error: (error: HttpErrorResponse) => {
         this.saving.set(false);
-        if (!this.showFieldErrors(error)) {
+        if (!showFieldErrors(error, this.form.controls)) {
           this.error.set(error);
         }
       },
     });
-  }
-
-  /** Puts the backend's validation messages under the matching field; false if there are none. */
-  private showFieldErrors(error: HttpErrorResponse): boolean {
-    if (error.status !== 400 || !Array.isArray(error.error)) {
-      return false;
-    }
-    const nameError = (error.error as FieldError[]).find((e) => e.field === 'name');
-    if (!nameError) {
-      return false;
-    }
-    this.form.controls.name.setErrors({ server: nameError.message });
-    return true;
   }
 }

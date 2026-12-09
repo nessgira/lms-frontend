@@ -8,7 +8,6 @@ import {
   registerRedirectGuard,
   roleGuard,
 } from './core/auth/auth.guard';
-import {CreateClass} from './features/classes/create-class/create-class';
 
 export const routes: Routes = [
   { path: '', component: Home },
@@ -27,9 +26,22 @@ export const routes: Routes = [
     canActivate: [roleGuard('COACH')],
   },
   {
+    path: 'courses',
+    loadComponent: () =>
+      import('./features/courses/course-list/course-list').then((m) => m.CourseList),
+    canActivate: [authGuard],
+  },
+  {
     path: 'courses/new',
     loadComponent: () =>
       import('./features/courses/create-course/create-course').then((m) => m.CreateCourse),
+    canActivate: [roleGuard('COACH')],
+  },
+  {
+    // COU-2: rename a course (coaches only).
+    path: 'courses/:courseId/edit',
+    loadComponent: () =>
+      import('./features/courses/edit-course/edit-course').then((m) => m.EditCourse),
     canActivate: [roleGuard('COACH')],
   },
   {
@@ -41,9 +53,36 @@ export const routes: Routes = [
     canActivate: [authGuard],
   },
   {
+    path: 'modules',
+    loadComponent: () =>
+      import('./features/modules/module-list/module-list').then((m) => m.ModuleList),
+    canActivate: [roleGuard('COACH')],
+  },
+  {
+    path: 'modules/new',
+    loadComponent: () =>
+      import('./features/modules/create-module/create-module').then((m) => m.CreateModule),
+    canActivate: [roleGuard('COACH')],
+  },
+  {
+    // MOD-2: rename a module from the module library (coaches only).
+    path: 'modules/:moduleId/edit',
+    loadComponent: () =>
+      import('./features/modules/edit-module/edit-module').then((m) => m.EditModule),
+    canActivate: [roleGuard('COACH')],
+  },
+  {
+    // MOD-2: rename a module, opened from the course overview (coaches only).
+    path: 'courses/:courseId/modules/:moduleId/edit',
+    loadComponent: () =>
+      import('./features/modules/edit-module/edit-module').then((m) => m.EditModule),
+    canActivate: [roleGuard('COACH')],
+  },
+  {
     path: 'classes/new',
-    component: CreateClass,
-    canActivate : [roleGuard('COACH')]
+    loadComponent: () =>
+      import('./features/classes/create-class/create-class').then((m) => m.CreateClass),
+    canActivate: [roleGuard('COACH')],
   },
   { path: 'forbidden', component: Forbidden },
 ];

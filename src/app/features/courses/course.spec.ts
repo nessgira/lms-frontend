@@ -52,4 +52,16 @@ describe('CourseService', () => {
     expect(req.request.body).toEqual({ name: 'Java Fundamentals' });
     expect(result).toEqual({ id: '1', name: 'Java Fundamentals' });
   });
+
+  it('renames a course with PUT /api/courses/{id}', () => {
+    let result: Course | undefined;
+
+    service.updateCourse('1', { name: 'Java Advanced' }).subscribe((r) => (result = r));
+    const req = http.expectOne(`${COURSES_URL}/1`);
+    req.flush({ id: '1', name: 'Java Advanced' });
+
+    expect(req.request.method).toBe('PUT');
+    expect(req.request.body).toEqual({ name: 'Java Advanced' });
+    expect(result).toEqual({ id: '1', name: 'Java Advanced' });
+  });
 });

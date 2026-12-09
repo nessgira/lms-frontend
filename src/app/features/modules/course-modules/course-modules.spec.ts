@@ -5,6 +5,8 @@ import { CourseModules } from './course-modules';
 import { modulesUrl } from '../module.service';
 import { Module } from '../module.model';
 import { COURSES_URL } from '../../courses/course.service';
+import { KeycloakTestController } from '../../../../testing/keycloak-mock';
+import { provideRouter } from '@angular/router';
 
 describe('CourseModules', () => {
   const courseId = 'course-1';
@@ -16,17 +18,21 @@ describe('CourseModules', () => {
   const items = () =>
     Array.from(el.querySelectorAll('.module-list__item')).map((e) => e.textContent?.trim());
 
-  beforeEach(async () => {
+  const render = async (roles: string[]) => {
+    const kc = new KeycloakTestController();
+    kc.loginAs({ roles });
     await TestBed.configureTestingModule({
       imports: [CourseModules],
-      providers: [provideHttpClient(), provideHttpClientTesting()],
+      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([]), kc.providers],
     }).compileComponents();
     http = TestBed.inject(HttpTestingController);
     fixture = TestBed.createComponent(CourseModules);
     fixture.componentRef.setInput('courseId', courseId);
     el = fixture.nativeElement;
     fixture.detectChanges();
-  });
+  };
+
+  beforeEach(() => render(['COACH']));
 
   afterEach(() => http.verify());
 
@@ -34,8 +40,8 @@ describe('CourseModules', () => {
     expect(el.textContent).toContain('Loading modules…');
 
     const modules: Module[] = [
-      { id: 'm1', name: 'Java Fundamentals', courseId },
-      { id: 'm2', name: 'Spring Boot', courseId },
+      { id: 'm1', name: 'Java Fundamentals' },
+      { id: 'm2', name: 'Spring Boot' },
     ];
     http.expectOne(courseUrl).flush({ id: courseId, name: 'Java Backend' });
     const req = http.expectOne(modulesUrl(courseId));
@@ -63,5 +69,43 @@ describe('CourseModules', () => {
     await fixture.whenStable();
 
     expect(el.querySelector('.error-backend')?.textContent).toContain('Course not found');
+  });
+
+  it('shows coaches a link to edit the name of the course', async () => {
+    http.expectOne(courseUrl).flush({ id: courseId, name: 'Java Backend' });
+    http.expectOne(modulesUrl(courseId)).flush([]);
+    await fixture.whenStable();
+
+    const link = el.querySelector('a[href="/courses/course-1/edit"]');
+    expect(link?.textContent?.trim()).toBe('Edit name');
+  });
+
+  it('does not show students the edit link', async () => {
+    TestBed.resetTestingModule();
+    await render(['STUDENT']);
+    http.expectOne(courseUrl).flush({ id: courseId, name: 'Java Backend' });
+    http.expectOne(modulesUrl(courseId)).flush([]);
+    await fixture.whenStable();
+
+    expect(el.querySelector('a[href="/courses/course-1/edit"]')).toBeNull();
+  });
+
+  it('shows coaches a link to edit the name of each module', async () => {
+    http.expectOne(courseUrl).flush({ id: courseId, name: 'Java Backend' });
+    http.expectOne(modulesUrl(courseId)).flush([{ id: 'm1', name: 'Java Fundamentals' }]);
+    await fixture.whenStable();
+
+    const link = el.querySelector('a[href="/courses/course-1/modules/m1/edit"]');
+    expect(link?.getAttribute('aria-label')).toBe('Edit name of Java Fundamentals');
+  });
+
+  it('does not show students the module edit links', async () => {
+    TestBed.resetTestingModule();
+    await render(['STUDENT']);
+    http.expectOne(courseUrl).flush({ id: courseId, name: 'Java Backend' });
+    http.expectOne(modulesUrl(courseId)).flush([{ id: 'm1', name: 'Java Fundamentals' }]);
+    await fixture.whenStable();
+
+    expect(el.querySelector('.module-list__edit')).toBeNull();
   });
 });
