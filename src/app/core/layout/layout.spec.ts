@@ -66,7 +66,7 @@ describe('LayoutComponent', () => {
     expect(labels).toEqual(['// learn', '// feedback']);
 
     const links = el.querySelectorAll<HTMLAnchorElement>('.side-link');
-    expect(links.length).toBe(5);
+    expect(links.length).toBe(6);
     expect(links[0].getAttribute('href')).toBe('/courses');
     expect(links[0].textContent?.trim()).toBe('Courses');
     expect(links[0].querySelector('i')!.classList).toContain('bi-journal-code');
@@ -201,7 +201,7 @@ describe('LayoutComponent � nav items per role', () => {
   it('shows the dashboard to coaches', async () => {
     const labels = await navLabels(['COACH']);
     expect(labels[0]).toBe('Dashboard');
-    expect(labels.length).toBe(6);
+    expect(labels.length).toBe(7);
   });
 
   it('hides the dashboard from students', async () => {

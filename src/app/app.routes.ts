@@ -78,5 +78,11 @@ export const routes: Routes = [
       import('./features/modules/edit-module/edit-module').then((m) => m.EditModule),
     canActivate: [roleGuard('COACH')],
   },
+  {
+    path: 'classes/new',
+    loadComponent: () =>
+      import('./features/classes/create-class/create-class').then((m) => m.CreateClass),
+    canActivate: [roleGuard('COACH')],
+  },
   { path: 'forbidden', component: Forbidden },
 ];

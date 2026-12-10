@@ -37,6 +37,7 @@ export class Layout {
       items: [
         { label: 'Dashboard', path: '/dashboard', icon: 'bi-grid-1x2', role: 'COACH' },
         { label: 'Courses', path: '/courses', icon: 'bi-journal-code' },
+        { label: 'Classes', path: '/classes', icon: 'bi-people' },
         { label: 'My learning', path: '/my-learning', icon: 'bi-mortarboard' },
         { label: 'Progress', path: '/progress', icon: 'bi-graph-up-arrow' },
       ],

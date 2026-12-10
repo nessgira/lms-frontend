@@ -1,0 +1,31 @@
+<section class="create-class card-lms">
+  <h1>Create class</h1>
+  <p class="create-class__lead">A class groups the students who follow the same track.</p>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <div class="mb-4">
+      <label for="class-name" id="class-name-label" class="form-label">Class name</label>
+      <app-class-name-input
+        formControlName="name"
+        inputId="class-name"
+        labelledBy="class-name-label"
+        describedBy="class-name-help"
+        [invalid]="form.controls.name.invalid && form.controls.name.touched"
+      />
+      <app-error-message [control]="form.controls.name" />
+      <div id="class-name-help" class="form-text create-class__help">
+        Topic in letters, year in 4 digits and month in 2 digits, for example
+        <code>JAVA_2026_11</code>.
+      </div>
+    </div>
+
+    <app-error-message [httpError]="error()" />
+
+    <div class="create-class__actions">
+      <a class="btn btn-outline-secondary" routerLink="/dashboard">Cancel</a>
+      <button type="submit" class="btn btn-primary" [disabled]="saving()">
+        <i class="bi bi-plus-lg" aria-hidden="true"></i> Create class
+      </button>
+    </div>
+  </form>
+</section>

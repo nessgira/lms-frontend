@@ -53,11 +53,12 @@ describe('Dashboard', () => {
     ]);
     const links = el.querySelectorAll<HTMLAnchorElement>('.dashboard__actions a');
     expect(Array.from(links).map((a) => a.getAttribute('href'))).toEqual([
+      '/classes/new',
       '/courses/new',
       '/modules/new',
     ]);
     const disabled = el.querySelectorAll<HTMLButtonElement>('.dashboard__actions button:disabled');
-    expect(disabled.length).toBe(3);
+    expect(disabled.length).toBe(2);
   });
 
   it('has a row for classes, courses, modules, submodules and codelabs', async () => {
