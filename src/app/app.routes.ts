@@ -65,6 +65,12 @@ export const routes: Routes = [
     canActivate: [roleGuard('COACH')],
   },
   {
+    path: 'modules/:moduleId',
+    loadComponent: () =>
+      import('./features/modules/module-overview/module-overview').then((m) => m.ModuleOverview),
+    canActivate: [roleGuard('COACH')],
+  },
+  {
     // MOD-2: rename a module from the module library (coaches only).
     path: 'modules/:moduleId/edit',
     loadComponent: () =>

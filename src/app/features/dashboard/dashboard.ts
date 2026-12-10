@@ -42,5 +42,9 @@ export class Dashboard {
   );
 
   // Modules have no page of their own yet, so their cards are not clickable.
-  protected readonly modules = loadSignal(inject(ModuleService).getModules());
+  protected readonly modules = loadSignal(
+    inject(ModuleService)
+      .getModules()
+      .pipe(map((modules) => modules.map((m) => ({ ...m, link: ['/modules', m.id] }))))
+  );
 }
