@@ -4,6 +4,7 @@ import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angula
 import { Router, RouterLink } from '@angular/router';
 import { ClassesService } from '../classes.service';
 import { ErrorMessage } from '../../../shared/components/error-message/error-message';
+import { ClassNameInput } from '../class-name-input/class-name-input';
 
 /**
  * Same rule as the backend (`CreateClassGroupRequest`): <TOPIC>_YYYY_MM,
@@ -19,7 +20,7 @@ interface FieldError {
 
 @Component({
   selector: 'app-create-class',
-  imports: [ReactiveFormsModule, RouterLink, ErrorMessage],
+  imports: [ReactiveFormsModule, RouterLink, ErrorMessage, ClassNameInput],
   templateUrl: './create-class.html',
   styleUrl: './create-class.scss',
 })

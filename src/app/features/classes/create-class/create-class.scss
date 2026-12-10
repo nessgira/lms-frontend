@@ -21,13 +21,6 @@ h1 {
     margin-bottom: 1.5rem;
   }
 
-  // A class name is a short code (JAVA_2026_11): a full-width box would look empty
-  &__name {
-    max-width: 16rem;
-    font-family: var(--lms-font-mono);
-    letter-spacing: 0.03em;
-  }
-
   &__help code {
     padding: 0.1rem 0.35rem;
     border-radius: 0.3rem;

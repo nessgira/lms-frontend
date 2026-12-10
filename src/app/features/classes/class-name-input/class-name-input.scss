@@ -1,0 +1,40 @@
+.class-name-input {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  // A name is a short code (JAVA_2026_11): monospace, like the code it is.
+  .form-control {
+    font-family: var(--lms-font-mono);
+    letter-spacing: 0.03em;
+  }
+
+  // Each box is as wide as what it holds. A topic is a short word (JAVA, PYTHON...):
+  // room for about 10 letters, it shrinks on small screens.
+  &__topic {
+    flex: 0 1 10rem;
+    min-width: 6rem;
+  }
+
+  &__year {
+    flex: 0 0 5.5rem;
+    text-align: center;
+  }
+
+  &__month {
+    flex: 0 0 4rem;
+    text-align: center;
+  }
+
+  // Bootstrap puts an icon in a red box, which would hide the digits of the small boxes:
+  // the error message under the field already has one.
+  .form-control.is-invalid {
+    background-image: none;
+    padding-right: 0.75rem;
+  }
+
+  &__separator {
+    font-weight: 600;
+    color: var(--bs-secondary-color);
+  }
+}

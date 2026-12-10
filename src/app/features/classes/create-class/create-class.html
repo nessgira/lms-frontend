@@ -4,21 +4,18 @@
 
   <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
     <div class="mb-4">
-      <label for="class-name" class="form-label">Class name</label>
-      <input
-        id="class-name"
-        type="text"
-        class="form-control create-class__name"
+      <label for="class-name" id="class-name-label" class="form-label">Class name</label>
+      <app-class-name-input
         formControlName="name"
-        placeholder="JAVA_2026_11"
-        aria-describedby="class-name-help"
-        [class.is-invalid]="form.controls.name.invalid && form.controls.name.touched"
-        autocomplete="off"
-        spellcheck="false"
+        inputId="class-name"
+        labelledBy="class-name-label"
+        describedBy="class-name-help"
+        [invalid]="form.controls.name.invalid && form.controls.name.touched"
       />
       <app-error-message [control]="form.controls.name" />
       <div id="class-name-help" class="form-text create-class__help">
-        Format <code>TOPIC_YYYY_MM</code> in capitals, for example <code>JAVA_2026_11</code>.
+        Topic in letters, year in 4 digits and month in 2 digits, for example
+        <code>JAVA_2026_11</code>.
       </div>
     </div>
 
