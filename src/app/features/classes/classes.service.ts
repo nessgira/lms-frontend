@@ -4,7 +4,7 @@ import { Observable } from 'rxjs';
 import { ClassGroup, CreateClassRequest, Enrollment } from './classes.model';
 
 export const CLASSES_URL = '/api/class-groups';
-export const MY_CLASSES_URL = '/api/users/me/class-groups';
+export const MY_CLASSES_URL = '/api/class-groups/mine';
 
 @Injectable({ providedIn: 'root' })
 export class ClassesService {

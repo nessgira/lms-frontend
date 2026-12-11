@@ -21,7 +21,7 @@ describe('ClassesService', () => {
   it('calls the same URL as the backend controller', () => {
     // Literal on purpose: if someone changes CLASSES_URL by mistake, this test fails.
     expect(CLASSES_URL).toBe('/api/class-groups');
-    expect(MY_CLASSES_URL).toBe('/api/users/me/class-groups');
+    expect(MY_CLASSES_URL).toBe('/api/class-groups/mine');
   });
 
   it('creates a class with POST /api/class-groups', () => {
@@ -49,12 +49,12 @@ describe('ClassesService', () => {
     expect(result).toEqual(classes);
   });
 
-  it('gets my classes with GET /api/users/me/class-groups', () => {
+  it('gets my classes with GET /api/class-groups/mine', () => {
     const classes: ClassGroup[] = [{ id: '1', name: 'JAVA_2026_11' }];
     let result: ClassGroup[] | undefined;
 
     service.getMyClasses().subscribe((r) => (result = r));
-    const req = http.expectOne('/api/users/me/class-groups');
+    const req = http.expectOne('/api/class-groups/mine');
     req.flush(classes);
 
     expect(req.request.method).toBe('GET');
