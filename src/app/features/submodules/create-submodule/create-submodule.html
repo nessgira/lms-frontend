@@ -17,14 +17,16 @@
     </div>
 
     <div class="mb-3">
-      <label for="module-course" class="form-label"
-      >Course <span class="text-muted">(optional)</span></label
+      <label for="submodule-module" class="form-label"
+      >Module <span class="text-muted">(optional)</span></label
       >
-      <div class="form-text">
-        A module can be used in several courses; you can always link it later.
-      </div>
-<!--      <app-error-message [control]="form.controls.courseId" />-->
-<!--      <app-error-message [httpError]="courses().error" />-->
+      <select id="submodule-module" class="form-select" formControlName="moduleId">
+        <option value="">No module yet – link it later</option>
+        @for (module of modules().data ?? []; track module.id) {
+          <option [value]="module.id">{{ module.name }}</option>
+        }
+      </select>
+      <app-error-message [httpError]="modules().error" />
     </div>
 
     <app-error-message [httpError]="error()" />

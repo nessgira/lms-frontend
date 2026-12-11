@@ -65,6 +65,13 @@ export const routes: Routes = [
     canActivate: [roleGuard('COACH')],
   },
   {
+    // SUB-1: create a sub-module from the dashboard; the coach picks its module (optional).
+    path: 'sub-modules/new',
+    loadComponent: () =>
+      import('./features/submodules/create-submodule/create-submodule').then((m) => m.CreateSubmodule),
+    canActivate: [roleGuard('COACH')],
+  },
+  {
     path: 'modules/:moduleId',
     loadComponent: () =>
       import('./features/modules/module-overview/module-overview').then((m) => m.ModuleOverview),

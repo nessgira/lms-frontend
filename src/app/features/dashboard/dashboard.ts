@@ -24,12 +24,12 @@ interface CreateAction {
   styleUrl: './dashboard.scss',
 })
 export class Dashboard {
-  // Submodules and codelabs do not exist in the backend yet: their buttons are disabled.
+  // Codelabs do not exist in the frontend yet: their buttons are disabled.
   protected readonly createActions: CreateAction[] = [
     { label: 'Create class', icon: 'bi-people', link: '/classes/new' },
     { label: 'Create course', icon: 'bi-journal-code', link: '/courses/new' },
     { label: 'Create module', icon: 'bi-collection', link: '/modules/new' },
-    { label: 'Create submodule', icon: 'bi-folder2-open', link: null },
+    { label: 'Create submodule', icon: 'bi-folder2-open', link: '/sub-modules/new' },
     { label: 'Create codelab', icon: 'bi-code-square', link: null },
   ];
 
