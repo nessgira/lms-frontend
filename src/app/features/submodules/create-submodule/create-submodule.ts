@@ -25,7 +25,7 @@ export class CreateSubmodule implements OnInit {
   private readonly submoduleService = inject(SubmoduleService);
   private readonly router = inject(Router);
 
-  readonly moduleId = input.required<string>();
+  readonly moduleId = input<string>();
 
   protected readonly modules = loadSignal(inject(ModuleService).getModules());
   protected readonly maxLength = SUBMODULE_NAME_MAX_LENGTH;
