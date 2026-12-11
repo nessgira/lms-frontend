@@ -19,7 +19,7 @@ describe('MyClasses', () => {
   const joinButton = () => el.querySelector('button[type="submit"]') as HTMLButtonElement;
 
   async function render(mine: ClassGroup[], all: ClassGroup[]) {
-    http.expectOne('/api/users/me/class-groups').flush(mine);
+    http.expectOne('/api/class-groups/mine').flush(mine);
     http.expectOne('/api/class-groups').flush(all);
     await fixture.whenStable();
   }
@@ -65,7 +65,7 @@ describe('MyClasses', () => {
     const join = http.expectOne('/api/class-groups/1/enrollments');
     expect(join.request.method).toBe('POST');
     join.flush({ id: 'e1', classGroup: java });
-    http.expectOne('/api/users/me/class-groups').flush([java]);
+    http.expectOne('/api/class-groups/mine').flush([java]);
     await fixture.whenStable();
 
     expect(myClasses()).toEqual(['JAVA_2026_09']);
