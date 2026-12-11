@@ -56,9 +56,10 @@ describe('Dashboard', () => {
       '/classes/new',
       '/courses/new',
       '/modules/new',
+      '/sub-modules/new'
     ]);
     const disabled = el.querySelectorAll<HTMLButtonElement>('.dashboard__actions button:disabled');
-    expect(disabled.length).toBe(2);
+    expect(disabled.length).toBe(1);
   });
 
   it('has a row for classes, courses, modules, submodules and codelabs', async () => {

@@ -19,7 +19,11 @@
         @for (module of modules(); track module.id) {
           <li class="module-list__item card-lms">
             <i class="bi bi-collection" aria-hidden="true"></i>
-            <span>{{ module.name }}</span>
+            @if (auth.isCoach()) {
+              <a class="module-list__link" [routerLink]="['/modules', module.id]">{{ module.name }}</a>
+            } @else {
+              <span>{{ module.name }}</span>
+            }
             @if (auth.isCoach()) {
               <a
                 class="module-list__edit btn btn-sm btn-outline-secondary"

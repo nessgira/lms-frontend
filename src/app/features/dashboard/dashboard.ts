@@ -24,12 +24,12 @@ interface CreateAction {
   styleUrl: './dashboard.scss',
 })
 export class Dashboard {
-  // Submodules and codelabs do not exist in the backend yet: their buttons are disabled.
+  // Codelabs do not exist in the frontend yet: their buttons are disabled.
   protected readonly createActions: CreateAction[] = [
     { label: 'Create class', icon: 'bi-people', link: '/classes/new' },
     { label: 'Create course', icon: 'bi-journal-code', link: '/courses/new' },
     { label: 'Create module', icon: 'bi-collection', link: '/modules/new' },
-    { label: 'Create submodule', icon: 'bi-folder2-open', link: null },
+    { label: 'Create submodule', icon: 'bi-folder2-open', link: '/sub-modules/new' },
     { label: 'Create codelab', icon: 'bi-code-square', link: null },
   ];
 
@@ -41,6 +41,9 @@ export class Dashboard {
       .pipe(map((courses) => courses.map((c) => ({ ...c, link: ['/courses', c.id] })))),
   );
 
-  // Modules have no page of their own yet, so their cards are not clickable.
-  protected readonly modules = loadSignal(inject(ModuleService).getModules());
+  protected readonly modules = loadSignal(
+    inject(ModuleService)
+      .getModules()
+      .pipe(map((modules) => modules.map((m) => ({ ...m, link: ['/modules', m.id] }))))
+  );
 }
