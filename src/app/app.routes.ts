@@ -78,6 +78,12 @@ export const routes: Routes = [
     canActivate: [roleGuard('COACH')],
   },
   {
+    path: 'modules/:moduleId/sub-modules/new',
+    loadComponent: () =>
+      import('./features/submodules/create-submodule/create-submodule').then((m) => m.CreateSubmodule),
+    canActivate: [roleGuard('COACH')],
+  },
+  {
     // MOD-2: rename a module, opened from the course overview (coaches only).
     path: 'courses/:courseId/modules/:moduleId/edit',
     loadComponent: () =>

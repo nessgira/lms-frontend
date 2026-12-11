@@ -41,7 +41,6 @@ export class Dashboard {
       .pipe(map((courses) => courses.map((c) => ({ ...c, link: ['/courses', c.id] })))),
   );
 
-  // Modules have no page of their own yet, so their cards are not clickable.
   protected readonly modules = loadSignal(
     inject(ModuleService)
       .getModules()

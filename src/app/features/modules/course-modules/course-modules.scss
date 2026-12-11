@@ -62,4 +62,10 @@ h1 {
       font-size: 1rem;
     }
   }
+
+  &__link {
+    color: inherit;          // même couleur que le texte de la carte
+    text-decoration: none;
+    &:hover, &:focus-visible { color: var(--lms-pink); }
+  }
 }

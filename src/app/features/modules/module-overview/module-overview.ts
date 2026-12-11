@@ -14,7 +14,7 @@ import {RouterLink} from '@angular/router';
     RouterLink
   ],
   selector: 'app-module-overview',
-  styleUrl: './module-overview.scss',
+  styleUrl: '../course-modules/course-modules.scss',
   templateUrl: './module-overview.html',
 })
 export class ModuleOverview implements OnInit {

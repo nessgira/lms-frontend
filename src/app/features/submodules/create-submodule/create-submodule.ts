@@ -16,7 +16,7 @@ export const SUBMODULE_NAME_MAX_LENGTH = 255;
     RouterLink
   ],
   selector: 'app-create-submodule',
-  styleUrl: './create-submodule.scss',
+  styleUrl: '../../courses/create-course/create-course.scss',
   templateUrl: './create-submodule.html',
 })
 export class CreateSubmodule {
