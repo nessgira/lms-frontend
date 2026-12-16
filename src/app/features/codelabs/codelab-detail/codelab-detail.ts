@@ -19,7 +19,7 @@ interface BackLink {
 /**
  * CDD-1: the detail of one codelab. Reached in three ways:
  *  - coach, from the dashboard / codelab list:   /codelabs/:codelabId
- *  - coach, from a sub-module page:              /sub-modules/:submoduleId/codelabs/:codelabId
+ *  - coach, from a submodule page:              /sub-modules/:submoduleId/codelabs/:codelabId
  *      -> GET /api/codelabs/{id}                            (CodelabController, coaches only)
  *  - student (or coach), through a course:
  *      /courses/:courseId/modules/:moduleId/sub-modules/:submoduleId/codelabs/:codelabId
@@ -48,7 +48,7 @@ export class CodelabDetail implements OnInit {
   readonly codelabId = input.required<string>();
   /** Filled from `:moduleId` on the course route; only used to go back. */
   readonly moduleId = input<string>();
-  /** Filled from `:submoduleId` when the page was opened from a sub-module; only used to go back. */
+  /** Filled from `:submoduleId` when the page was opened from a submodule; only used to go back. */
   readonly submoduleId = input<string>();
   /** Filled from `:courseId` on the course route; the backend then checks the codelab is part of it. */
   readonly courseId = input<string>();
@@ -62,9 +62,9 @@ export class CodelabDetail implements OnInit {
     const moduleId = this.moduleId();
     const submoduleId = this.submoduleId();
     if (submoduleId) {
-      // Through a course the sub-module page sits under its course and module.
+      // Through a course the submodule page sits under its course and module.
       const prefix = courseId && moduleId ? ['/courses', courseId, 'modules', moduleId] : ['/'];
-      return { link: [...prefix, 'sub-modules', submoduleId], label: 'Back to sub-module' };
+      return { link: [...prefix, 'sub-modules', submoduleId], label: 'Back to submodule' };
     }
     if (courseId) {
       // Opened from the codelab overview of the course (/courses/:courseId/codelabs/:codelabId).

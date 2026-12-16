@@ -14,17 +14,17 @@ import { ProgressService } from '../../progress/progress.service';
 import { CourseProgress, submoduleProgressOf } from '../../progress/progress.model';
 
 /**
- * One module with its sub-modules. Reached in two ways:
+ * One module with its submodules. Reached in two ways:
  *  - coach, from the module library / dashboard:   /modules/:moduleId
  *      -> GET /api/modules/{id}                           (ModuleController, coaches only)
  *      -> GET /api/modules/{id}/submodules                (ModuleSubmoduleController, coaches only)
  *  - student (or coach), from a course page:       /courses/:courseId/modules/:moduleId
  *      -> GET /api/courses/{courseId}/modules/{id}               (CourseModuleController)
  *      -> GET /api/courses/{courseId}/submodules?moduleId={id}   (CourseSubmoduleController)
- *    From there the sub-modules and codelabs open within the course too, so the discussion of a
+ *    From there the submodules and codelabs open within the course too, so the discussion of a
  *    codelab knows the course and with it the class(es) of the user (CDD-2).
  *
- * PRO-2: on the course route a student sees under every sub-module how much of it they have done.
+ * PRO-2: on the course route a student sees under every submodule how much of it they have done.
  */
 @Component({
   selector: 'app-module-overview',
@@ -52,14 +52,14 @@ export class ModuleOverview implements OnInit {
   protected readonly progress = signal<CourseProgress | null>(null);
   protected readonly progressError = signal<HttpErrorResponse | null>(null);
 
-  /** How much of a sub-module of this module the student has done. */
+  /** How much of a submodule of this module the student has done. */
   protected readonly progressOf = computed(() => {
     const progress = this.progress();
     return (submoduleId: string) =>
       progress ? submoduleProgressOf(progress, this.moduleId(), submoduleId) : null;
   });
 
-  /** A sub-module opens under the same route: within the course, or in the coach's library. */
+  /** A submodule opens under the same route: within the course, or in the coach's library. */
   protected readonly submoduleLink = computed(() => {
     const courseId = this.courseId();
     const prefix = courseId ? ['/courses', courseId, 'modules', this.moduleId()] : ['/'];
@@ -72,7 +72,7 @@ export class ModuleOverview implements OnInit {
     this.submoduleService.linkToModule(this.moduleId(), submoduleId);
   protected readonly submoduleIds = computed(() => this.submodules().map((s) => s.id));
 
-  /** Loads the sub-modules again after one was added. */
+  /** Loads the submodules again after one was added. */
   protected reloadSubmodules(): void {
     this.loadSubmodules().subscribe({
       next: (submodules) => this.submodules.set(submodules),

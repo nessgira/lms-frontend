@@ -141,10 +141,10 @@ describe('CodelabDetail', () => {
     });
   });
 
-  describe('coach route from a sub-module (/sub-modules/:submoduleId/codelabs/:codelabId)', () => {
+  describe('coach route from a submodule (/sub-modules/:submoduleId/codelabs/:codelabId)', () => {
     beforeEach(() => render({ codelabId: 'cl1', submoduleId: 's1' }));
 
-    it('loads the codelab from the library and links back to the sub-module', async () => {
+    it('loads the codelab from the library and links back to the submodule', async () => {
       http.expectOne(codelabUrl('cl1')).flush(arrays);
       await fixture.whenStable();
 
@@ -170,7 +170,7 @@ describe('CodelabDetail', () => {
       flushProgress();
     });
 
-    it('links back to the sub-module within the module of the course', async () => {
+    it('links back to the submodule within the module of the course', async () => {
       http.expectOne(courseCodelabUrl('c1', 'cl1')).flush(arrays);
       await fixture.whenStable();
 

@@ -1,8 +1,8 @@
 <section class="overview-page">
   <header class="overview-page__header">
-    <h1>Sub-modules</h1>
+    <h1>Submodules</h1>
     <a class="btn btn-primary" routerLink="/sub-modules/new">
-      <i class="bi bi-plus-lg" aria-hidden="true"></i> Create sub-module
+      <i class="bi bi-plus-lg" aria-hidden="true"></i> Create submodule
     </a>
   </header>
 
@@ -11,13 +11,13 @@
       type="search"
       class="form-control"
       placeholder="Filter by name…"
-      aria-label="Filter sub-modules by name"
+      aria-label="Filter submodules by name"
       [value]="search()"
       (input)="search.set($any($event.target).value)"
     />
     <select
       class="form-select"
-      aria-label="Filter sub-modules by module"
+      aria-label="Filter submodules by module"
       [value]="moduleId()"
       (change)="moduleId.set($any($event.target).value)"
     >
@@ -30,7 +30,7 @@
   <app-error-message [httpError]="modules().error" />
 
   @if (state().loading) {
-    <p class="overview-page__status" role="status">Loading sub-modules…</p>
+    <p class="overview-page__status" role="status">Loading submodules…</p>
   } @else if (state().error; as error) {
     <app-error-message [httpError]="error" />
   } @else {
@@ -46,7 +46,7 @@
         </li>
       } @empty {
         <li class="overview-page__status">
-          {{ filtered() ? 'No sub-modules match this filter.' : 'There are no sub-modules yet.' }}
+          {{ filtered() ? 'No submodules match this filter.' : 'There are no submodules yet.' }}
         </li>
       }
     </ul>

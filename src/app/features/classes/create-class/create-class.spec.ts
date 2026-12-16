@@ -55,7 +55,9 @@ describe('CreateClass', () => {
     await submitName('JAVA', '2026', '11');
 
     expect(createClass).toHaveBeenCalledWith({ name: 'JAVA_2026_11', courseId: null });
-    expect(router.navigateByUrl).toHaveBeenCalledWith('/dashboard');
+    expect(router.navigateByUrl).toHaveBeenCalledWith('/dashboard', {
+      state: { success: expect.stringMatching(/^Class ".*" created\.$/) },
+    });
   });
 
   it('given a topic typed in lowercase, when submitted, then saves it in capitals', async () => {

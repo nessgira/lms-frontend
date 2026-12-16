@@ -19,7 +19,10 @@ describe('apiBaseUrlInterceptor', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      providers: [provideHttpClient(withInterceptors([apiBaseUrlInterceptor])), provideHttpClientTesting()],
+      providers: [
+        provideHttpClient(withInterceptors([apiBaseUrlInterceptor])),
+        provideHttpClientTesting(),
+      ],
     });
     http = TestBed.inject(HttpClient);
     backend = TestBed.inject(HttpTestingController);
@@ -39,8 +42,11 @@ describe('apiBaseUrlInterceptor', () => {
     req.flush({});
   });
 
-  it.each(['https://example.com/api/x', '/assets/logo.svg', '/apix'])('leaves %s unchanged', (url) => {
-    http.get(url).subscribe();
-    backend.expectOne(url).flush({});
-  });
+  it.each(['https://example.com/api/x', '/assets/logo.svg', '/apix'])(
+    'leaves %s unchanged',
+    (url) => {
+      http.get(url).subscribe();
+      backend.expectOne(url).flush({});
+    },
+  );
 });

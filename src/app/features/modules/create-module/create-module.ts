@@ -43,7 +43,10 @@ export class CreateModule {
     this.saving.set(true);
     this.error.set(null);
     this.moduleService.createModule({ name: name.trim(), courseId: courseId || null }).subscribe({
-      next: () => this.router.navigateByUrl('/dashboard'),
+      next: (module) =>
+        this.router.navigateByUrl('/dashboard', {
+          state: { success: `Module "${module.name}" created.` },
+        }),
       error: (error: HttpErrorResponse) => {
         this.saving.set(false);
         if (!showFieldErrors(error, this.form.controls)) {

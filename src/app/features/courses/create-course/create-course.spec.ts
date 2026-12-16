@@ -39,7 +39,9 @@ describe('CreateCourse', () => {
     await submitName('  Java Fundamentals ');
 
     expect(createCourse).toHaveBeenCalledWith({ name: 'Java Fundamentals' });
-    expect(router.navigateByUrl).toHaveBeenCalledWith('/dashboard');
+    expect(router.navigateByUrl).toHaveBeenCalledWith('/dashboard', {
+      state: { success: expect.stringMatching(/^Course ".*" created\.$/) },
+    });
   });
 
   it('given a blank name, when submitted, then shows an error and saves nothing', async () => {

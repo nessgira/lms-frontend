@@ -2,7 +2,8 @@ import { HttpInterceptorFn } from '@angular/common/http';
 import { environment } from '../../../environments/environment';
 
 /** Origin of the backend: `apiUrl` without its trailing `/api`, e.g. `http://localhost:8080` or `https://fo-….on.aws`. */
-export const backendOrigin = (apiUrl: string): string => apiUrl.replace(/\/+$/, '').replace(/\/api$/, '');
+export const backendOrigin = (apiUrl: string): string =>
+  apiUrl.replace(/\/+$/, '').replace(/\/api$/, '');
 
 /**
  * Sends relative `/api/...` calls to the backend. Locally the dev-server proxy could do this,

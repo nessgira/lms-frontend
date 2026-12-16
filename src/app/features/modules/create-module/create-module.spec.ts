@@ -59,7 +59,9 @@ describe('CreateModule', () => {
     await submit();
 
     expect(createModule).toHaveBeenCalledWith({ name: 'Java Fundamentals', courseId: null });
-    expect(router.navigateByUrl).toHaveBeenCalledWith('/dashboard');
+    expect(router.navigateByUrl).toHaveBeenCalledWith('/dashboard', {
+      state: { success: expect.stringMatching(/^Module ".*" created\.$/) },
+    });
   });
 
   it('given a course, creates the module linked to that course', async () => {

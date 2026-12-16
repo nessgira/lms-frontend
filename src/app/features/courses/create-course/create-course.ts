@@ -35,7 +35,10 @@ export class CreateCourse {
     this.saving.set(true);
     this.error.set(null);
     this.courseService.createCourse({ name: this.form.controls.name.value.trim() }).subscribe({
-      next: () => this.router.navigateByUrl('/dashboard'),
+      next: (course) =>
+        this.router.navigateByUrl('/dashboard', {
+          state: { success: `Course "${course.name}" created.` },
+        }),
       error: (error: HttpErrorResponse) => {
         this.saving.set(false);
         if (!showFieldErrors(error, this.form.controls)) {

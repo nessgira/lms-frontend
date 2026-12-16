@@ -123,7 +123,7 @@ describe('Dashboard', () => {
     );
   });
 
-  it('shows the sub-modules, each linked to its page, and a link to all sub-modules', async () => {
+  it('shows the submodules, each linked to its page, and a link to all submodules', async () => {
     await render({ submodules: of([{ id: 's1', name: 'Collections' }]) });
 
     expect(cards('submodules')).toEqual(['Collections', 'See all (1)']);

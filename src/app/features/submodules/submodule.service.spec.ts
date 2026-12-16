@@ -27,17 +27,17 @@ describe('SubmoduleService', () => {
   // Fails the test if a request was sent that no test expected.
   afterEach(() => http.verify());
 
-  it('builds the URL of the sub-modules of a module', () => {
+  it('builds the URL of the submodules of a module', () => {
     expect(submodulesUrl('m1')).toBe('/api/modules/m1/submodules');
   });
 
-  it('builds the URL of one sub-module and of the sub-modules of a course', () => {
+  it('builds the URL of one submodule and of the submodules of a course', () => {
     expect(submoduleUrl('s1')).toBe('/api/submodules/s1');
     expect(courseSubmodulesUrl('c1')).toBe('/api/courses/c1/submodules');
     expect(courseSubmoduleUrl('c1', 's1')).toBe('/api/courses/c1/submodules/s1');
   });
 
-  it('gets one sub-module with GET /api/submodules/{id}', () => {
+  it('gets one submodule with GET /api/submodules/{id}', () => {
     let result: Submodule | undefined;
     service.getSubmodule('s1').subscribe((r) => (result = r));
 
@@ -47,7 +47,7 @@ describe('SubmoduleService', () => {
     expect(result).toEqual(submodule);
   });
 
-  it('gets the sub-modules of a course with GET /api/courses/{courseId}/submodules', () => {
+  it('gets the submodules of a course with GET /api/courses/{courseId}/submodules', () => {
     let result: Submodule[] | undefined;
     service.getSubmodulesForCourse('c1').subscribe((r) => (result = r));
 
@@ -57,7 +57,7 @@ describe('SubmoduleService', () => {
     expect(result).toEqual([submodule]);
   });
 
-  it('gets one sub-module of a course with GET /api/courses/{courseId}/submodules/{id}', () => {
+  it('gets one submodule of a course with GET /api/courses/{courseId}/submodules/{id}', () => {
     let result: Submodule | undefined;
     service.getSubmoduleForCourse('c1', 's1').subscribe((r) => (result = r));
 
@@ -67,7 +67,7 @@ describe('SubmoduleService', () => {
     expect(result).toEqual(submodule);
   });
 
-  it('gets all sub-modules with GET /api/submodules', () => {
+  it('gets all submodules with GET /api/submodules', () => {
     let result: Submodule[] | undefined;
     service.getSubmodules().subscribe((r) => (result = r));
 
@@ -77,7 +77,7 @@ describe('SubmoduleService', () => {
     expect(result).toEqual([submodule]);
   });
 
-  it('gets the sub-modules of a module with GET /api/modules/{moduleId}/submodules', () => {
+  it('gets the submodules of a module with GET /api/modules/{moduleId}/submodules', () => {
     let result: Submodule[] | undefined;
     service.getSubmodulesForModule('m1').subscribe((r) => (result = r));
 
@@ -87,7 +87,7 @@ describe('SubmoduleService', () => {
     expect(result).toEqual([submodule]);
   });
 
-  it('creates a sub-module with POST /api/submodules', () => {
+  it('creates a submodule with POST /api/submodules', () => {
     let result: Submodule | undefined;
     service
       .createSubmodule({ name: 'Object-Oriented Programming', moduleId: 'm1' })

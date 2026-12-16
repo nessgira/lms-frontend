@@ -5,10 +5,10 @@
     <app-codelab-fields [group]="form.controls.details" />
 
     <fieldset class="mb-3">
-      <legend class="form-label fs-6">Sub-module <span class="text-muted">(optional)</span></legend>
+      <legend class="form-label fs-6">Submodule <span class="text-muted">(optional)</span></legend>
       <div class="form-text mb-2">
-        Pick a course and a module to find the sub-module. The codelab is only linked when you pick
-        a sub-module; you can also link it later.
+        Pick a course and a module to find the submodule. The codelab is only linked when you pick a
+        submodule; you can also link it later.
       </div>
 
       <label for="codelab-course" class="form-label">Course</label>
@@ -38,14 +38,14 @@
       }
 
       @if (form.controls.moduleId.value) {
-        <label for="codelab-submodule" class="form-label">Sub-module</label>
+        <label for="codelab-submodule" class="form-label">Submodule</label>
         @if (submodules().loading) {
-          <div class="form-text">Loading sub-modules…</div>
+          <div class="form-text">Loading submodules…</div>
         } @else if (submodules().data?.length === 0) {
-          <div class="form-text">This module has no sub-modules yet.</div>
+          <div class="form-text">This module has no submodules yet.</div>
         } @else {
           <select id="codelab-submodule" class="form-select" formControlName="submoduleId">
-            <option value="">No sub-module – link it later</option>
+            <option value="">No submodule – link it later</option>
             @for (submodule of submodules().data ?? []; track submodule.id) {
               <option [value]="submodule.id">{{ submodule.name }}</option>
             }

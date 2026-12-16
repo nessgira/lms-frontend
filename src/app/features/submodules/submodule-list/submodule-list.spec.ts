@@ -35,11 +35,11 @@ describe('SubmoduleList', () => {
 
   afterEach(() => http.verify());
 
-  it('lists all sub-modules', () => {
+  it('lists all submodules', () => {
     expect(names()).toEqual(['Collections', 'Object-Oriented Programming']);
   });
 
-  it('links each sub-module to its own page', () => {
+  it('links each submodule to its own page', () => {
     const links = Array.from(el.querySelectorAll('.overview-page__item a'));
     expect(links.map((a) => a.getAttribute('href'))).toEqual([
       '/sub-modules/s1',
@@ -56,7 +56,7 @@ describe('SubmoduleList', () => {
     expect(names()).toEqual(['Object-Oriented Programming']);
   });
 
-  it('filters on a module by asking the backend for the sub-modules of that module', async () => {
+  it('filters on a module by asking the backend for the submodules of that module', async () => {
     expect(Array.from(select().options).map((o) => o.text)).toEqual([
       'All modules',
       'Java Fundamentals',
@@ -71,14 +71,14 @@ describe('SubmoduleList', () => {
     expect(names()).toEqual(['Object-Oriented Programming']);
   });
 
-  it('says so when no sub-module matches the filter', async () => {
+  it('says so when no submodule matches the filter', async () => {
     select().value = 'm1';
     select().dispatchEvent(new Event('change'));
     await fixture.whenStable();
     http.expectOne(submodulesUrl('m1')).flush([]);
     await fixture.whenStable();
 
-    expect(el.textContent).toContain('No sub-modules match this filter.');
+    expect(el.textContent).toContain('No submodules match this filter.');
   });
 });
 
@@ -100,14 +100,14 @@ describe('SubmoduleList without data', () => {
 
   afterEach(() => http.verify());
 
-  it('says so when there are no sub-modules at all', async () => {
-    expect(el.textContent).toContain('Loading sub-modules…');
+  it('says so when there are no submodules at all', async () => {
+    expect(el.textContent).toContain('Loading submodules…');
 
     http.expectOne(MODULES_URL).flush([]);
     http.expectOne(SUBMODULES_URL).flush([]);
     await fixture.whenStable();
 
-    expect(el.textContent).toContain('There are no sub-modules yet.');
+    expect(el.textContent).toContain('There are no submodules yet.');
   });
 
   it('shows the backend error', async () => {

@@ -50,7 +50,19 @@ export class Layout {
       });
     }
     items.push({ label: 'Courses', path: '/courses', icon: 'bi-journal-code' });
-    return [{ label: 'learn', items }];
+    const groups: NavGroup[] = [{ label: 'learn', items }];
+    if (this.auth.isCoach()) {
+      // The content library, one click away instead of through the dashboard's "see all".
+      groups.push({
+        label: 'library',
+        items: [
+          { label: 'Modules', path: '/modules', icon: 'bi-collection' },
+          { label: 'Submodules', path: '/sub-modules', icon: 'bi-folder2-open' },
+          { label: 'Codelabs', path: '/codelabs', icon: 'bi-code-square' },
+        ],
+      });
+    }
+    return groups;
   });
 
   toggleNav(): void {
