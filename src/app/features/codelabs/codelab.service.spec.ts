@@ -77,7 +77,7 @@ describe('CodelabService', () => {
     expect(result).toEqual(codelab);
   });
 
-  it('gets the codelabs of a sub-module, of a course sub-module and one codelab of a course', () => {
+  it('gets the codelabs of a submodule, of a course submodule and one codelab of a course', () => {
     service.getCodelabsForSubmodule('s1').subscribe();
     service.getCodelabsForCourseSubmodule('c1', 's1').subscribe();
     service.getCodelabForCourse('c1', 'cl1').subscribe();

@@ -41,7 +41,7 @@ export class CreateCodelab {
 
   protected readonly form = this.fb.group({
     details: codelabDetailsForm(this.fb), // name, description, url: shared with the edit page
-    courseId: [''], // '' = nothing picked: these three only help to find the sub-module
+    courseId: [''], // '' = nothing picked: these three only help to find the submodule
     moduleId: [''],
     submoduleId: [''],
   });

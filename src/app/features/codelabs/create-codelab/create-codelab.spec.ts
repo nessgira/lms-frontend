@@ -58,7 +58,7 @@ describe('CreateCodelab', () => {
     await fixture.whenStable();
   });
 
-  it('given a name and a description only, creates a codelab without a sub-module', async () => {
+  it('given a name and a description only, creates a codelab without a submodule', async () => {
     type('#codelab-name', '  Arrays ');
     type('#codelab-description', 'Practice arrays');
     await submit();
@@ -83,7 +83,7 @@ describe('CreateCodelab', () => {
     expect(options('#codelab-module')).toEqual(['Pick a module', 'Java Fundamentals']);
   });
 
-  it('given a picked sub-module, links the codelab to it', async () => {
+  it('given a picked submodule, links the codelab to it', async () => {
     type('#codelab-name', 'Arrays');
     type('#codelab-description', 'Practice arrays');
     await pick('#codelab-course', 'c1');
@@ -94,7 +94,7 @@ describe('CreateCodelab', () => {
     expect(createCodelab).toHaveBeenCalledWith(expect.objectContaining({ submoduleId: 's1' }));
   });
 
-  it('given another course is picked, forgets the module and the sub-module', async () => {
+  it('given another course is picked, forgets the module and the submodule', async () => {
     await pick('#codelab-course', 'c1');
     await pick('#codelab-module', 'm1');
     await pick('#codelab-course', '');

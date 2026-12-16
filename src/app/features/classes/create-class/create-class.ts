@@ -47,7 +47,10 @@ export class CreateClass {
     this.saving.set(true);
     this.error.set(null);
     this.classesService.createClass({ name, courseId: courseId || null }).subscribe({
-      next: () => this.router.navigateByUrl('/dashboard'),
+      next: (classGroup) =>
+        this.router.navigateByUrl('/dashboard', {
+          state: { success: `Class "${classGroup.name}" created.` },
+        }),
       error: (error: HttpErrorResponse) => {
         this.saving.set(false);
         if (!this.showNameError(error)) {

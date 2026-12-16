@@ -8,7 +8,7 @@ import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { switchMap } from 'rxjs';
 
 /**
- * SUB-3: all sub-modules (coaches only), with a filter on the name and on the module
+ * SUB-3: all submodules (coaches only), with a filter on the name and on the module
  * they are linked to. Opened from the "see all" card on the dashboard.
  */
 @Component({

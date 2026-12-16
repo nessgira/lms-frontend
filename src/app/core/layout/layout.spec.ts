@@ -203,8 +203,15 @@ describe('LayoutComponent � nav items per role', () => {
     return Array.from(el.querySelectorAll('.side-link')).map((l) => l.textContent?.trim());
   };
 
-  it('shows coaches the dashboard and the classes they teach, above the courses', async () => {
-    expect(await navLabels(['COACH'])).toEqual(['Dashboard', 'My Classes', 'Courses']);
+  it('shows coaches the dashboard and their classes above the courses, then the library', async () => {
+    expect(await navLabels(['COACH'])).toEqual([
+      'Dashboard',
+      'My Classes',
+      'Courses',
+      'Modules',
+      'Submodules',
+      'Codelabs',
+    ]);
   });
 
   it('shows students their class(es) above the courses, without the dashboard', async () => {

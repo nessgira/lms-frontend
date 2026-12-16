@@ -78,7 +78,7 @@ describe('CreateSubmodule', () => {
       expect(moduleSelect().value).toBe('m1');
     });
 
-    it('given a name, creates the sub-module in this module and goes back to it (SUB-1)', async () => {
+    it('given a name, creates the submodule in this module and goes back to it (SUB-1)', async () => {
       fill('  Object-Oriented Programming ');
       await submit();
 
@@ -107,7 +107,7 @@ describe('CreateSubmodule', () => {
       expect(moduleSelect().value).toBe('');
     });
 
-    it('given only a name, creates a sub-module without a module and goes back to the dashboard', async () => {
+    it('given only a name, creates a submodule without a module and goes back to the dashboard', async () => {
       fill('Object-Oriented Programming');
       await submit();
 
@@ -118,7 +118,7 @@ describe('CreateSubmodule', () => {
       expect(router.navigate).toHaveBeenCalledWith(['/dashboard']);
     });
 
-    it('given a module, creates the sub-module linked to that module', async () => {
+    it('given a module, creates the submodule linked to that module', async () => {
       fill('Object-Oriented Programming', 'm2');
       await submit();
 

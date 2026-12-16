@@ -71,8 +71,8 @@ describe('ModuleOverview', () => {
       expect(el.querySelectorAll('.module-list__link').length).toBe(2);
     });
 
-    it('shows the module name and all its sub-modules', async () => {
-      expect(el.textContent).toContain('Loading sub-modules…');
+    it('shows the module name and all its submodules', async () => {
+      expect(el.textContent).toContain('Loading submodules…');
 
       const submodules: Submodule[] = [
         { id: 's1', name: 'Object-Oriented Programming' },
@@ -88,7 +88,7 @@ describe('ModuleOverview', () => {
       expect(items()).toEqual(['Object-Oriented Programming', 'Collections']);
     });
 
-    it('links each sub-module to its own page', async () => {
+    it('links each submodule to its own page', async () => {
       http.expectOne(moduleUrl(moduleId)).flush({ id: moduleId, name: 'Java Fundamentals' });
       http.expectOne(submodulesUrl(moduleId)).flush([{ id: 's1', name: 'Collections' }]);
       await fixture.whenStable();
@@ -97,22 +97,22 @@ describe('ModuleOverview', () => {
       expect(link?.getAttribute('href')).toBe('/sub-modules/s1');
     });
 
-    it('says so when the module has no sub-modules', async () => {
+    it('says so when the module has no submodules', async () => {
       http.expectOne(moduleUrl(moduleId)).flush({ id: moduleId, name: 'Java Fundamentals' });
       http.expectOne(submodulesUrl(moduleId)).flush([]);
       await fixture.whenStable();
 
       expect(items()).toEqual([]);
-      expect(el.textContent).toContain('This module has no sub-modules yet.');
+      expect(el.textContent).toContain('This module has no submodules yet.');
     });
 
-    it('links the create button to the create sub-module page of this module (SUB-1)', async () => {
+    it('links the create button to the create submodule page of this module (SUB-1)', async () => {
       http.expectOne(moduleUrl(moduleId)).flush({ id: moduleId, name: 'Java Fundamentals' });
       http.expectOne(submodulesUrl(moduleId)).flush([]);
       await fixture.whenStable();
 
       const button = el.querySelector('a.btn-primary') as HTMLAnchorElement;
-      expect(button.textContent).toContain('Create sub-module');
+      expect(button.textContent).toContain('Create submodule');
       expect(button.getAttribute('href')).toBe('/modules/m1/sub-modules/new');
     });
 
@@ -126,7 +126,7 @@ describe('ModuleOverview', () => {
 
       expect(el.querySelector('app-error-message')).not.toBeNull();
       expect(el.querySelector('.module-list')).toBeNull();
-      expect(el.textContent).not.toContain('Loading sub-modules…');
+      expect(el.textContent).not.toContain('Loading submodules…');
     });
     it('links back to the module library', async () => {
       http.expectOne(moduleUrl(moduleId)).flush({ id: moduleId, name: 'Java Fundamentals' });
@@ -140,7 +140,7 @@ describe('ModuleOverview', () => {
   describe('course route (/courses/:courseId/modules/:moduleId)', () => {
     beforeEach(() => render('c1'));
 
-    it('loads the module and its sub-modules within the course', async () => {
+    it('loads the module and its submodules within the course', async () => {
       const moduleReq = http.expectOne(courseModuleUrl('c1', moduleId));
       expect(moduleReq.request.method).toBe('GET');
       moduleReq.flush({ id: moduleId, name: 'Java Fundamentals' });
@@ -153,7 +153,7 @@ describe('ModuleOverview', () => {
       expect(items()).toEqual(['Collections']);
     });
 
-    it('links each sub-module to its page within the course and module', async () => {
+    it('links each submodule to its page within the course and module', async () => {
       http
         .expectOne(courseModuleUrl('c1', moduleId))
         .flush({ id: moduleId, name: 'Java Fundamentals' });
@@ -194,7 +194,7 @@ describe('ModuleOverview', () => {
       ]);
     };
 
-    it('shows a student a progress bar under every sub-module', async () => {
+    it('shows a student a progress bar under every submodule', async () => {
       await render('c1', { student: true });
       flushPage();
       const req = http.expectOne(myCourseProgressUrl('c1'));

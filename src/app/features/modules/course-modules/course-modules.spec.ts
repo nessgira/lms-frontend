@@ -160,7 +160,7 @@ describe('CourseModules', () => {
     expect(moduleLinks()).toEqual([['Java Fundamentals', '/courses/course-1/modules/m1']]);
   });
 
-  it('lets students open the modules too: course -> module -> sub-module -> codelab', async () => {
+  it('lets students open the modules too: course -> module -> submodule -> codelab', async () => {
     TestBed.resetTestingModule();
     await render(['STUDENT']);
     http.expectOne(courseUrl).flush({ id: courseId, name: 'Java Backend' });
@@ -171,12 +171,12 @@ describe('CourseModules', () => {
     expect(moduleLinks()).toEqual([['Java Fundamentals', '/courses/course-1/modules/m1']]);
   });
 
-  it('no longer lists the sub-modules of the course: they open through their module', async () => {
+  it('no longer lists the submodules of the course: they open through their module', async () => {
     http.expectOne(courseUrl).flush({ id: courseId, name: 'Java Backend' });
     http.expectOne(modulesUrl(courseId)).flush([]);
     await fixture.whenStable();
 
-    expect(el.textContent).not.toContain('// sub-modules');
+    expect(el.textContent).not.toContain('// submodules');
   });
 
   describe('progress (PRO-3)', () => {

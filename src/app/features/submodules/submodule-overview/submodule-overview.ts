@@ -14,8 +14,8 @@ import { ProgressService } from '../../progress/progress.service';
 import { CourseProgress, statusLabel, statusOf } from '../../progress/progress.model';
 
 /**
- * One sub-module with its codelabs. Reached in two ways:
- *  - coach, from the dashboard / sub-module list / module page:  /sub-modules/:submoduleId
+ * One submodule with its codelabs. Reached in two ways:
+ *  - coach, from the dashboard / submodule list / module page:  /sub-modules/:submoduleId
  *      -> GET /api/submodules/{id}                 (SubmoduleController, coaches only)
  *      -> GET /api/submodules/{id}/codelabs        (SubmoduleCodelabController, coaches only)
  *  - student (or coach), from a module of a course:
@@ -47,7 +47,7 @@ export class SubmoduleOverview implements OnInit {
   /** Filled from `:moduleId`, only on the course route; used for the links back and to the codelabs. */
   readonly moduleId = input<string>();
 
-  /** On the course route, the page of the module (within the course) this sub-module was opened from. */
+  /** On the course route, the page of the module (within the course) this submodule was opened from. */
   protected readonly courseModuleLink = computed(() => {
     const courseId = this.courseId();
     const moduleId = this.moduleId();
@@ -81,7 +81,7 @@ export class SubmoduleOverview implements OnInit {
     return (codelabId: string) => [...prefix, ...base, codelabId];
   });
 
-  /** For "Add existing codelab": the codelab library, and linking one to this sub-module. */
+  /** For "Add existing codelab": the codelab library, and linking one to this submodule. */
   protected readonly codelabLibrary = () => this.codelabService.getCodelabs();
   protected readonly linkCodelab = (codelabId: string) =>
     this.codelabService.linkToSubmodule(this.submoduleId(), codelabId);
@@ -119,7 +119,7 @@ export class SubmoduleOverview implements OnInit {
     });
   }
 
-  /** On the course route the backend also checks that the sub-module is part of that course. */
+  /** On the course route the backend also checks that the submodule is part of that course. */
   private load(): Observable<Submodule> {
     const courseId = this.courseId();
     return courseId

@@ -11,10 +11,10 @@
 
   <header class="course-modules__header">
     <h1>{{ module()?.name ?? 'Module' }}</h1>
-    <!-- Sub-modules are created in the coach's library, not within a course. -->
+    <!-- Submodules are created in the coach's library, not within a course. -->
     @if (!courseId()) {
       <a class="btn btn-primary" [routerLink]="['/modules', moduleId(), 'sub-modules', 'new']">
-        <i class="bi bi-plus-lg" aria-hidden="true"></i> Create sub-module
+        <i class="bi bi-plus-lg" aria-hidden="true"></i> Create submodule
       </a>
     }
   </header>
@@ -31,7 +31,7 @@
   }
 
   @if (loading()) {
-    <p class="course-modules__status" role="status">Loading sub-modules…</p>
+    <p class="course-modules__status" role="status">Loading submodules…</p>
   } @else if (error(); as error) {
     <app-error-message [httpError]="error" />
   } @else {
@@ -54,7 +54,7 @@
           </div>
         </li>
       } @empty {
-        <li class="course-modules__status">This module has no sub-modules yet.</li>
+        <li class="course-modules__status">This module has no submodules yet.</li>
       }
     </ul>
   }

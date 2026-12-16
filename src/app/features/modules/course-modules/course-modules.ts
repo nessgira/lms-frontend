@@ -15,7 +15,7 @@ import { CourseProgress, moduleProgressOf } from '../../progress/progress.model'
 
 /**
  * COU-3: overview of all modules of one course. Students and coaches open a module within the
- * course from here: course -> module -> sub-module -> codelab.
+ * course from here: course -> module -> submodule -> codelab.
  *
  * PRO-3: a student sees under every module how much of it they have done.
  */

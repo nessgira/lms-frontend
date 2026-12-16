@@ -6,13 +6,13 @@
       </a>
     } @else {
       <a routerLink="/sub-modules">
-        <i class="bi bi-arrow-left" aria-hidden="true"></i> All sub-modules
+        <i class="bi bi-arrow-left" aria-hidden="true"></i> All submodules
       </a>
     }
   </nav>
 
   @if (loading()) {
-    <p class="submodule-overview__status" role="status">Loading sub-module…</p>
+    <p class="submodule-overview__status" role="status">Loading submodule…</p>
   } @else if (error(); as error) {
     <app-error-message [httpError]="error" />
   } @else if (submodule(); as submodule) {
@@ -71,7 +71,7 @@
             </a>
           </li>
         } @empty {
-          <li class="submodule-overview__status">This sub-module has no codelabs yet.</li>
+          <li class="submodule-overview__status">This submodule has no codelabs yet.</li>
         }
       </ol>
     }

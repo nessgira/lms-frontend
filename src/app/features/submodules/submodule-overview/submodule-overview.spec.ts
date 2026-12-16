@@ -85,8 +85,8 @@ describe('SubmoduleOverview', () => {
       expect(codelabLinks().map(([name]) => name)).toEqual(['Classes', 'Interfaces']);
     });
 
-    it('loads the sub-module with GET /api/submodules/{id} and shows its name', async () => {
-      expect(el.textContent).toContain('Loading sub-module…');
+    it('loads the submodule with GET /api/submodules/{id} and shows its name', async () => {
+      expect(el.textContent).toContain('Loading submodule…');
 
       const req = http.expectOne(submoduleUrl('s1'));
       expect(req.request.method).toBe('GET');
@@ -111,15 +111,15 @@ describe('SubmoduleOverview', () => {
       ]);
     });
 
-    it('given a sub-module without codelabs, says so', async () => {
+    it('given a submodule without codelabs, says so', async () => {
       http.expectOne(submoduleUrl('s1')).flush(oop);
       http.expectOne(submoduleCodelabsUrl('s1')).flush([]);
       await fixture.whenStable();
 
-      expect(el.textContent).toContain('This sub-module has no codelabs yet.');
+      expect(el.textContent).toContain('This submodule has no codelabs yet.');
     });
 
-    it('given the codelabs fail to load, shows the error but keeps the sub-module', async () => {
+    it('given the codelabs fail to load, shows the error but keeps the submodule', async () => {
       http.expectOne(submoduleUrl('s1')).flush(oop);
       http
         .expectOne(submoduleCodelabsUrl('s1'))
@@ -131,7 +131,7 @@ describe('SubmoduleOverview', () => {
       expect(el.querySelector('.codelab-list')).toBeNull();
     });
 
-    it('links back to the list of all sub-modules', async () => {
+    it('links back to the list of all submodules', async () => {
       http.expectOne(submoduleUrl('s1')).flush(oop);
       http.expectOne(submoduleCodelabsUrl('s1')).flush([]);
       await fixture.whenStable();
@@ -140,7 +140,7 @@ describe('SubmoduleOverview', () => {
       expect(back?.getAttribute('href')).toBe('/sub-modules');
     });
 
-    it('shows the backend error when the sub-module does not exist', async () => {
+    it('shows the backend error when the submodule does not exist', async () => {
       http
         .expectOne(submoduleUrl('s1'))
         .flush({ detail: 'Submodule not found' }, { status: 404, statusText: 'Not Found' });
@@ -157,7 +157,7 @@ describe('SubmoduleOverview', () => {
   describe('course route (/courses/:courseId/modules/:moduleId/sub-modules/:submoduleId)', () => {
     beforeEach(() => render({ submoduleId: 's1', courseId: 'c1', moduleId: 'm1' }));
 
-    it('loads the sub-module with GET /api/courses/{courseId}/submodules/{id}', async () => {
+    it('loads the submodule with GET /api/courses/{courseId}/submodules/{id}', async () => {
       const req = http.expectOne(courseSubmoduleUrl('c1', 's1'));
       expect(req.request.method).toBe('GET');
       req.flush(oop);
@@ -167,7 +167,7 @@ describe('SubmoduleOverview', () => {
       expect(el.querySelector('h1')?.textContent).toBe('Object-Oriented Programming');
     });
 
-    it('lists the codelabs of the course sub-module, each linked to its detail in the course', async () => {
+    it('lists the codelabs of the course submodule, each linked to its detail in the course', async () => {
       http.expectOne(courseSubmoduleUrl('c1', 's1')).flush(oop);
       const req = http.expectOne(courseSubmoduleCodelabsUrl('c1', 's1'));
       expect(req.request.method).toBe('GET');
