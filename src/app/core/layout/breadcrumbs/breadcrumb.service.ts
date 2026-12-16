@@ -53,6 +53,9 @@ const PAGES: Record<string, string> = {
   new: 'New',
   edit: 'Edit',
   forbidden: 'Forbidden',
+  privacy: 'Privacy',
+  accessibility: 'Accessibility',
+  help: 'Help',
 };
 
 /**

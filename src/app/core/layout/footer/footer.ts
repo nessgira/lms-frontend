@@ -1,10 +1,11 @@
 import { Component, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
+import { RouterLink } from '@angular/router';
 import { HealthService } from '../../services/health.service';
 import { catchError, map, of } from 'rxjs';
 
 @Component({
-  imports: [],
+  imports: [RouterLink],
   selector: 'app-footer',
   styleUrl: './footer.scss',
   templateUrl: './footer.html',

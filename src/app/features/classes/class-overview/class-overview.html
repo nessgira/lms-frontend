@@ -2,7 +2,14 @@
   <a class="class-overview__back" routerLink="/my-classes">
     <i class="bi bi-arrow-left" aria-hidden="true"></i> Back to my classes
   </a>
-  <h1>{{ state().data?.name ?? 'Class' }}</h1>
+  <header class="class-overview__header">
+    <h1>{{ state().data?.name ?? 'Class' }}</h1>
+    @if (courseId(); as courseId) {
+      <a class="btn btn-primary" [routerLink]="['/courses', courseId]">
+        <i class="bi bi-journal-code" aria-hidden="true"></i> Open course
+      </a>
+    }
+  </header>
 
   @if (state().loading) {
     <p class="class-overview__status" role="status">Loading the class…</p>

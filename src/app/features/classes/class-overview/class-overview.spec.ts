@@ -44,7 +44,23 @@ describe('ClassOverview', () => {
 
   beforeEach(() => render(['STUDENT']));
 
-  afterEach(() => http.verify());
+  afterEach(() => {
+    http
+      .match('/api/class-groups/mine')
+      .filter((req) => !req.cancelled)
+      .forEach((req) => req.flush([]));
+    http.verify();
+  });
+
+  it('links to the course of the class', async () => {
+    http.expectOne(url).flush(overview);
+    http.expectOne('/api/class-groups/mine').flush([{ id: classId, name: 'JAVA', courseId: 'c9' }]);
+    await fixture.whenStable();
+
+    const course = el.querySelector('.class-overview__header a.btn');
+    expect(course?.textContent?.trim()).toBe('Open course');
+    expect(course?.getAttribute('href')).toBe('/courses/c9');
+  });
 
   it('shows the class name, its coaches and its students', async () => {
     expect(el.textContent).toContain('Loading the class…');
