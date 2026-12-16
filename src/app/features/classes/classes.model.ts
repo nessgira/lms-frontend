@@ -29,3 +29,11 @@ export interface ClassGroupOverview {
   coaches: ClassMember[];
   students: ClassMember[];
 }
+
+/** GET /api/class-groups/{id}/progress: one student's progress on the course of the class. */
+export interface StudentProgress {
+  studentId: string;
+  displayName: string;
+  done: number;
+  total: number;
+}

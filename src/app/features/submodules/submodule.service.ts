@@ -2,7 +2,7 @@ import { inject, Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { moduleUrl } from '../modules/module.service';
-import { CreateSubmoduleRequest, Submodule } from './submodule.model';
+import { CreateSubmoduleRequest, Submodule, UpdateSubmoduleRequest } from './submodule.model';
 
 /** The sub-module library: all sub-modules, linked to a module or not. */
 export const SUBMODULES_URL = '/api/submodules';
@@ -76,6 +76,11 @@ export class SubmoduleService {
       `${submodulesUrl(moduleId)}/${encodeURIComponent(submoduleId)}`,
       null,
     );
+  }
+
+  /** Renames a sub-module; the new name shows in every module it is linked to. Coaches only. */
+  updateSubmodule(submoduleId: string, request: UpdateSubmoduleRequest): Observable<Submodule> {
+    return this.http.put<Submodule>(submoduleUrl(submoduleId), request);
   }
 
   /** Creates a sub-module; with a `moduleId` it is linked to that module right away. Coaches only. */

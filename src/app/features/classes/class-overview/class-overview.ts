@@ -1,15 +1,16 @@
-import { Component, inject, input, signal } from '@angular/core';
+import { Component, computed, inject, input, signal } from '@angular/core';
 import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
-import { switchMap } from 'rxjs';
+import { EMPTY, switchMap } from 'rxjs';
 import { ClassesService } from '../classes.service';
 import { LOADING, LoadState, toLoadState } from '../../../shared/data/load-state';
-import { ClassGroupOverview } from '../classes.model';
+import { ClassGroupOverview, StudentProgress } from '../classes.model';
 import { ErrorMessage } from '../../../shared/components/error-message/error-message';
 import { AuthService } from '../../../core/auth/auth.service';
+import { ProgressBar } from '../../../shared/components/progress-bar/progress-bar';
 
 @Component({
-  imports: [ErrorMessage, RouterLink],
+  imports: [ErrorMessage, RouterLink, ProgressBar],
   selector: 'app-class-overview',
   styleUrl: './class-overview.scss',
   templateUrl: './class-overview.html',
@@ -24,6 +25,13 @@ export class ClassOverview {
 
   protected readonly state = signal<LoadState<ClassGroupOverview>>(LOADING);
 
+  /** Coaches only: how far every student is in the course of the class. */
+  protected readonly progress = signal<LoadState<StudentProgress[]> | null>(null);
+  protected readonly progressOf = computed(() => {
+    const byStudent = new Map((this.progress()?.data ?? []).map((p) => [p.studentId, p]));
+    return (studentId: string) => byStudent.get(studentId) ?? null;
+  });
+
   constructor() {
     // Reload whenever the route's :classId changes; the component is reused between classes.
     toObservable(this.classId)
@@ -32,5 +40,14 @@ export class ClassOverview {
         takeUntilDestroyed(),
       )
       .subscribe((state) => this.state.set(state));
+
+    toObservable(this.classId)
+      .pipe(
+        switchMap((classId) =>
+          this.isCoach() ? this.classesService.getClassProgress(classId).pipe(toLoadState) : EMPTY,
+        ),
+        takeUntilDestroyed(),
+      )
+      .subscribe((state) => this.progress.set(state));
   }
 }

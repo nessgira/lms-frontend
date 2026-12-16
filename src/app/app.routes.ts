@@ -109,6 +109,13 @@ export const routes: Routes = [
     canActivate: [roleGuard('COACH')],
   },
   {
+    // Rename a sub-module (coaches only); `?back=` is the page to return to.
+    path: 'sub-modules/:submoduleId/edit',
+    loadComponent: () =>
+      import('./features/submodules/edit-submodule/edit-submodule').then((m) => m.EditSubmodule),
+    canActivate: [roleGuard('COACH')],
+  },
+  {
     path: 'modules/:moduleId',
     loadComponent: () =>
       import('./features/modules/module-overview/module-overview').then((m) => m.ModuleOverview),

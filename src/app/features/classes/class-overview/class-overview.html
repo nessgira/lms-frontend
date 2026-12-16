@@ -25,6 +25,7 @@
     <h2 class="class-overview__title font-monospace">
       // students ({{ overview.students.length }})
     </h2>
+    <app-error-message [httpError]="progress()?.error ?? null" />
     <ul class="member-list member-list--students">
       @for (student of overview.students; track student.id) {
         <li class="member-list__item card-lms">
@@ -40,6 +41,14 @@
           }
           <!-- domain-rules §5: students see the names and email addresses of their classmates. -->
           <a class="member-list__email" [href]="'mailto:' + student.email">{{ student.email }}</a>
+          @if (progressOf()(student.id); as count) {
+            <app-progress-bar
+              class="member-list__progress"
+              [done]="count.done"
+              [total]="count.total"
+              [label]="'Progress of ' + student.displayName"
+            />
+          }
         </li>
       } @empty {
         <li class="class-overview__status">No students in this class yet.</li>

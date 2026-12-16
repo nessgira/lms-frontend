@@ -1,6 +1,6 @@
 import { Component, computed, inject, input, OnInit, signal } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { Observable } from 'rxjs';
 import { SubmoduleService } from '../submodule.service';
 import { Submodule } from '../submodule.model';
@@ -37,6 +37,8 @@ export class SubmoduleOverview implements OnInit {
   private readonly codelabService = inject(CodelabService);
   private readonly progressService = inject(ProgressService);
   protected readonly auth = inject(AuthService);
+  /** Where the edit page comes back to after saving. */
+  protected readonly currentUrl = inject(Router).url;
 
   /** Filled from the route parameter `:submoduleId`. */
   readonly submoduleId = input.required<string>();
