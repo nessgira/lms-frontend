@@ -5,6 +5,7 @@ import { provideRouter } from '@angular/router';
 import { ClassOverview } from './class-overview';
 import { ClassGroupOverview } from '../classes.model';
 import { CLASSES_URL } from '../classes.service';
+import {KeycloakTestController} from '../../../../testing/keycloak-mock';
 
 describe('ClassOverview', () => {
   const classId = 'class-1';
@@ -12,6 +13,7 @@ describe('ClassOverview', () => {
   let fixture: ComponentFixture<ClassOverview>;
   let el: HTMLElement;
   let http: HttpTestingController;
+  let kc: KeycloakTestController;
 
   const overview: ClassGroupOverview = {
     id: classId,
@@ -28,9 +30,11 @@ describe('ClassOverview', () => {
     );
 
   beforeEach(async () => {
+    kc = new KeycloakTestController();
+    kc.loginAs({ roles: ['student'] });
     await TestBed.configureTestingModule({
       imports: [ClassOverview],
-      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
+      providers: [kc.providers, provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
     }).compileComponents();
     http = TestBed.inject(HttpTestingController);
     fixture = TestBed.createComponent(ClassOverview);
@@ -81,5 +85,26 @@ describe('ClassOverview', () => {
     await fixture.whenStable();
 
     expect(el.textContent).toContain('You do not have permission to do this.');
+  });
+
+  it('links each student to their profile for a coach', async () => {
+    kc.loginAs({ roles: ['coach'] });
+    http.expectOne(url).flush(overview);
+    await fixture.whenStable();
+
+    const links = el.querySelectorAll<HTMLAnchorElement>('.member-list--students a.member-list__name');
+    expect(Array.from(links).map((a) => a.getAttribute('href'))).toEqual([
+      `/students/s1?fromClass=${classId}`,
+      `/students/s2?fromClass=${classId}`,
+    ]);
+  });
+
+  it('shows student names without links to a student', async () => {
+    // beforeEach already logged in as a student: kc.loginAs({ roles: ['student'] })
+    http.expectOne(url).flush(overview);
+    await fixture.whenStable();
+
+    expect(el.querySelectorAll('.member-list--students a')).toHaveLength(0);
+    expect(names('students')).toEqual(['Bob', 'Chloé']);
   });
 });

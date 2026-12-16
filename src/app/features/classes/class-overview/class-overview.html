@@ -27,7 +27,16 @@
       @for (student of overview.students; track student.id) {
         <li class="member-list__item card-lms">
           <i class="bi bi-person" aria-hidden="true"></i>
-          <span class="member-list__name">{{ student.displayName }}</span>
+          @if (isCoach()) {
+            <a
+              class="member-list__name"
+              [routerLink]="['/students', student.id]"
+              [queryParams]="{ fromClass: overview.id }"
+            >{{ student.displayName }}</a
+            >
+          } @else {
+            <span class="member-list__name">{{ student.displayName }}</span>
+          }
           <a class="member-list__email" [href]="'mailto:' + student.email">{{ student.email }}</a>
         </li>
       } @empty {

@@ -6,6 +6,7 @@ import {ClassesService} from '../classes.service';
 import {LOADING, LoadState, toLoadState} from '../../../shared/data/load-state';
 import {ClassGroupOverview} from '../classes.model';
 import {ErrorMessage} from '../../../shared/components/error-message/error-message';
+import {AuthService} from '../../../core/auth/auth.service';
 
 @Component({
   imports: [
@@ -18,6 +19,8 @@ import {ErrorMessage} from '../../../shared/components/error-message/error-messa
 })
 export class ClassOverview {
   private readonly classesService = inject(ClassesService);
+  private readonly auth = inject(AuthService);
+  protected readonly isCoach = this.auth.isCoach;
 
   readonly classId = input.required<string>();
 

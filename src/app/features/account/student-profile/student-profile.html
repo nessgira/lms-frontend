@@ -1,0 +1,20 @@
+<section class="profile">
+  @if (fromClass(); as classId) {
+    <a class="student-profile__back" [routerLink]="['/classes', classId]">
+      <i class="bi bi-arrow-left" aria-hidden="true"></i> Back to the class
+    </a>
+  }
+  <h1>{{ state().data?.displayName ?? 'Student profile' }}</h1>
+
+  @if (state().loading) {
+    <p class="profile__status" role="status">Loading the profile…</p>
+  } @else if (state().error; as error) {
+    <app-error-message [httpError]="error" />
+  } @else if (state().data; as user) {
+    <app-profile-details
+      [displayName]="user.displayName"
+      [email]="user.email"
+      [role]="user.role | lowercase"
+    />
+  }
+</section>
