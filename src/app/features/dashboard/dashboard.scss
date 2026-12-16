@@ -1,3 +1,5 @@
+@use 'sass:list';
+
 :host {
   display: block;
   max-width: 1100px;
@@ -34,4 +36,12 @@ h1 {
   flex-wrap: wrap;
   gap: 0.75rem;
   // no margin-bottom here anymore: .dashboard__top has it
+}
+
+// Every row gets the colour of one of the Winx fairies
+$fairies: bloom, stella, flora, tecna, aisha;
+@each $fairy in $fairies {
+  app-overview-row:nth-of-type(#{list.index($fairies, $fairy)}) {
+    --row-accent: var(--winx-#{$fairy});
+  }
 }

@@ -8,6 +8,7 @@ import { ModuleService } from '../../../features/modules/module.service';
 import { SubmoduleService } from '../../../features/submodules/submodule.service';
 import { CodelabService } from '../../../features/codelabs/codelab.service';
 import { ClassesService } from '../../../features/classes/classes.service';
+import { UserService } from '../../../features/users/user.service';
 
 /** One step of the breadcrumb. The last one (the current page) has no link. */
 export interface Crumb {
@@ -15,7 +16,7 @@ export interface Crumb {
   link: string | null;
 }
 
-export type EntityKind = 'course' | 'module' | 'submodule' | 'codelab' | 'class';
+export type EntityKind = 'course' | 'module' | 'submodule' | 'codelab' | 'class' | 'user';
 
 /** An item in the url (course, module, ...) whose name has to be loaded. */
 export interface EntityRef {
@@ -41,6 +42,8 @@ const COLLECTIONS: Record<string, { label: string; link: string; kind: EntityKin
   'sub-modules': { label: 'Submodules', link: '/sub-modules', kind: 'submodule' },
   codelabs: { label: 'Codelabs', link: '/codelabs', kind: 'codelab' },
   classes: { label: 'My Classes', link: '/my-classes', kind: 'class' },
+  // A coach opens a student's profile from one of their classes.
+  users: { label: 'My Classes', link: '/my-classes', kind: 'user' },
 };
 
 const PAGES: Record<string, string> = {
@@ -104,6 +107,7 @@ export class BreadcrumbService {
   private readonly submodules = inject(SubmoduleService);
   private readonly codelabs = inject(CodelabService);
   private readonly classes = inject(ClassesService);
+  private readonly users = inject(UserService);
 
   private readonly url = toSignal(
     this.router.events.pipe(
@@ -180,6 +184,8 @@ export class BreadcrumbService {
         ).pipe(name);
       case 'class':
         return this.classes.getClassOverview(id).pipe(name);
+      case 'user':
+        return this.users.getUser(id).pipe(map((user) => user.displayName));
     }
   }
 }

@@ -7,6 +7,8 @@
   &__title {
     font-size: 0.9rem;
     color: var(--lms-text-muted);
+    border-left: 3px solid var(--row-accent, var(--lms-pink));
+    padding-left: 0.6rem;
     margin-bottom: 1rem;
   }
 
@@ -38,7 +40,7 @@
     transition: border-color 0.15s;
 
     .bi {
-      color: var(--lms-pink);
+      color: var(--row-accent, var(--lms-pink));
       font-size: 1.25rem;
       flex-shrink: 0;
     }
@@ -46,7 +48,7 @@
 
   a.overview-row__item:hover,
   a.overview-row__item:focus-visible {
-    border-color: var(--lms-pink);
+    border-color: var(--row-accent, var(--lms-pink));
   }
 
   &__see-all {

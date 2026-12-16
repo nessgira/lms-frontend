@@ -1,0 +1,36 @@
+:host {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+// A four-pointed star that drifts down and fades.
+:host ::ng-deep .sparkle {
+  position: absolute;
+  width: 0.7rem;
+  height: 0.7rem;
+  margin: -0.35rem 0 0 -0.35rem;
+  background: var(--sparkle-color, var(--lms-pink));
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  filter: drop-shadow(0 0 4px var(--sparkle-color, var(--lms-pink)));
+  animation: sparkle-fade 0.7s ease-out forwards;
+
+  @each $fairy in bloom, stella, flora, musa, tecna, aisha {
+    &--#{$fairy} {
+      --sparkle-color: var(--winx-#{$fairy});
+    }
+  }
+}
+
+@keyframes sparkle-fade {
+  from {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(14px) scale(0.2) rotate(90deg);
+  }
+}

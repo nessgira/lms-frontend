@@ -1,6 +1,7 @@
 import { Component, computed, inject, input, output } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ThemeService } from '../../services/theme.service';
+import { SparkleService } from '../../services/sparkle.service';
 import { AuthService } from '../../auth/auth.service';
 import { BreadcrumbService } from '../breadcrumbs/breadcrumb.service';
 
@@ -15,6 +16,7 @@ export class Header {
   readonly menuToggle = output<void>();
 
   protected readonly themeService = inject(ThemeService);
+  protected readonly sparkles = inject(SparkleService);
   protected readonly isDark = computed(() => this.themeService.theme() === 'dark');
 
   protected readonly auth = inject(AuthService);

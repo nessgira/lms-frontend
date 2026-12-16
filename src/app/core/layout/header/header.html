@@ -43,6 +43,22 @@
       ></i>
     </button>
 
+    @if (sparkles.supported) {
+      <button
+        type="button"
+        class="btn-icon btn-sparkles"
+        [class.btn-sparkles--on]="sparkles.enabled()"
+        (click)="sparkles.toggle()"
+        [attr.aria-pressed]="sparkles.enabled()"
+        aria-label="Sparkle trail"
+        [attr.title]="
+          sparkles.enabled() ? 'Turn off the sparkle trail' : 'Turn on the sparkle trail'
+        "
+      >
+        <i class="bi bi-stars" aria-hidden="true"></i>
+      </button>
+    }
+
     @if (auth.isLoggedIn()) {
       <a
         routerLink="/profile"

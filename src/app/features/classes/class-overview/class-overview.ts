@@ -6,6 +6,7 @@ import { ClassesService } from '../classes.service';
 import { LOADING, LoadState, toLoadState } from '../../../shared/data/load-state';
 import { ClassGroupOverview } from '../classes.model';
 import { ErrorMessage } from '../../../shared/components/error-message/error-message';
+import { AuthService } from '../../../core/auth/auth.service';
 
 @Component({
   imports: [ErrorMessage, RouterLink],
@@ -17,6 +18,9 @@ export class ClassOverview {
   private readonly classesService = inject(ClassesService);
 
   readonly classId = input.required<string>();
+
+  /** Coaches can open a student's profile. */
+  protected readonly isCoach = inject(AuthService).isCoach;
 
   protected readonly state = signal<LoadState<ClassGroupOverview>>(LOADING);
 

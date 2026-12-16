@@ -1,0 +1,20 @@
+<section class="user-profile">
+  @if (state().loading) {
+    <p class="user-profile__status" role="status">Loading the profile…</p>
+  } @else if (state().error; as error) {
+    <app-error-message [httpError]="error" />
+  } @else if (state().data; as user) {
+    <header class="user-profile__header">
+      <span class="user-profile__avatar" aria-hidden="true">{{ user.displayName.charAt(0) }}</span>
+      <h1>{{ user.displayName }}</h1>
+    </header>
+    <dl class="user-profile__details">
+      <dt>Email</dt>
+      <dd>
+        <a [href]="'mailto:' + user.email">{{ user.email }}</a>
+      </dd>
+      <dt>Role</dt>
+      <dd class="text-capitalize">{{ roleLabel() }}</dd>
+    </dl>
+  }
+</section>

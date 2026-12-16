@@ -220,5 +220,12 @@ export const routes: Routes = [
       import('./features/classes/class-overview/class-overview').then((m) => m.ClassOverview),
     canActivate: [authGuard],
   },
+  {
+    // A student's profile, opened by a coach from a class (GET /api/users/{id}, coaches only).
+    path: 'users/:userId',
+    loadComponent: () =>
+      import('./features/users/user-profile/user-profile').then((m) => m.UserProfile),
+    canActivate: [roleGuard('COACH')],
+  },
   { path: 'forbidden', component: Forbidden },
 ];

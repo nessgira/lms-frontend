@@ -11,8 +11,13 @@
 
   &__fill {
     height: 100%;
-    background: var(--lms-success);
+    background: linear-gradient(90deg, var(--winx-flora), var(--winx-tecna));
+    border-radius: inherit;
     transition: width 0.3s ease;
+  }
+
+  &--complete &__fill {
+    background: var(--lms-success);
   }
 
   &__text {

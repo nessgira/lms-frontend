@@ -8,6 +8,16 @@
 .hero {
   text-align: center;
   padding: 3rem 1rem;
+  &__badge {
+    display: inline-block;
+    margin-bottom: 1rem;
+    padding: 0.3rem 0.9rem;
+    border: 1px solid var(--lms-border);
+    border-radius: 999px;
+    background: var(--lms-surface);
+    color: var(--lms-text-muted);
+    font-size: 0.8rem;
+  }
   h1 {
     font-size: clamp(2rem, 5vw, 3rem);
     font-weight: 800;
@@ -89,5 +99,19 @@
   }
   li {
     margin-bottom: 0.4rem;
+  }
+}
+
+// Each feature card carries the colour of a fairy along its top edge
+.features .card {
+  border-top: 3px solid var(--card-accent);
+  &:nth-child(1) {
+    --card-accent: var(--winx-bloom);
+  }
+  &:nth-child(2) {
+    --card-accent: var(--winx-flora);
+  }
+  &:nth-child(3) {
+    --card-accent: var(--winx-aisha);
   }
 }

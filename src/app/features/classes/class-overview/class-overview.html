@@ -22,12 +22,23 @@
       }
     </ul>
 
-    <h2 class="class-overview__title font-monospace">// students</h2>
+    <h2 class="class-overview__title font-monospace">
+      // students ({{ overview.students.length }})
+    </h2>
     <ul class="member-list member-list--students">
       @for (student of overview.students; track student.id) {
         <li class="member-list__item card-lms">
           <i class="bi bi-person" aria-hidden="true"></i>
-          <span class="member-list__name">{{ student.displayName }}</span>
+          @if (isCoach()) {
+            <a
+              class="member-list__name member-list__profile"
+              [routerLink]="['/users', student.id]"
+              >{{ student.displayName }}</a
+            >
+          } @else {
+            <span class="member-list__name">{{ student.displayName }}</span>
+          }
+          <!-- domain-rules §5: students see the names and email addresses of their classmates. -->
           <a class="member-list__email" [href]="'mailto:' + student.email">{{ student.email }}</a>
         </li>
       } @empty {
