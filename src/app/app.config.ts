@@ -5,7 +5,15 @@ import {
   provideBrowserGlobalErrorListeners,
   provideZonelessChangeDetection,
 } from '@angular/core';
-import { provideRouter, withComponentInputBinding } from '@angular/router';
+import {
+  NavigationEnd,
+  provideRouter,
+  Router,
+  withComponentInputBinding,
+  withNavigationErrorHandler,
+} from '@angular/router';
+import { filter, first } from 'rxjs';
+import { clearStaleChunkFlag, reloadOnStaleChunk } from './core/routing/stale-chunk';
 import {
   provideKeycloak,
   withAutoRefreshToken,
@@ -53,7 +61,21 @@ export const appConfig: ApplicationConfig = {
     },
     // First make /api/... absolute (no dev-server proxy on GitHub Pages), then add the Bearer token
     provideHttpClient(withInterceptors([apiBaseUrlInterceptor, includeBearerTokenInterceptor])),
-    provideRouter(routes, withComponentInputBinding()), // route params (e.g. :courseId) become component inputs
+    provideRouter(
+      routes,
+      withComponentInputBinding(), // route params (e.g. :courseId) become component inputs
+      // After a new deploy, an open (or cached) old version asks for chunks that are gone: reload once
+      withNavigationErrorHandler(reloadOnStaleChunk()),
+    ),
+    // Once a navigation works, the version is current: a later deploy may reload again
+    provideAppInitializer(() => {
+      inject(Router)
+        .events.pipe(
+          filter((event) => event instanceof NavigationEnd),
+          first(),
+        )
+        .subscribe(() => clearStaleChunkFlag());
+    }),
     // Saves the logged-in user in our database (also right after registering)
     provideAppInitializer(() => {
       inject(CurrentUserService);
