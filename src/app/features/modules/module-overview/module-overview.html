@@ -52,9 +52,38 @@
               />
             }
           </div>
+          @if (auth.isCoach()) {
+            <app-unlink-button
+              [name]="submodule.name"
+              parent="module"
+              [unlink]="unlinkSubmodule(submodule.id)"
+              (removed)="reloadSubmodules()"
+            />
+          }
         </li>
       } @empty {
-        <li class="course-modules__status">This module has no submodules yet.</li>
+        <li class="empty-state card-lms">
+          <i class="bi bi-stars empty-state__icon" aria-hidden="true"></i>
+          @if (auth.isCoach()) {
+            <p class="empty-state__text">
+              This module has no submodules yet. Add an existing submodule above{{
+                courseId() ? '.' : ', or create a new one.'
+              }}
+            </p>
+            @if (!courseId()) {
+              <a
+                class="btn btn-primary"
+                [routerLink]="['/modules', moduleId(), 'sub-modules', 'new']"
+              >
+                <i class="bi bi-plus-lg" aria-hidden="true"></i> Create submodule
+              </a>
+            }
+          } @else {
+            <p class="empty-state__text">
+              Your coach hasn't added submodules to this module yet. Check back soon.
+            </p>
+          }
+        </li>
       }
     </ul>
   }

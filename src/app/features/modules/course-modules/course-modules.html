@@ -55,6 +55,12 @@
               }
             </div>
             @if (auth.isCoach()) {
+              <app-unlink-button
+                [name]="module.name"
+                parent="course"
+                [unlink]="unlinkModule(module.id)"
+                (removed)="reloadModules()"
+              />
               <a
                 class="module-list__edit btn btn-sm btn-outline-secondary"
                 [routerLink]="['/courses', courseId(), 'modules', module.id, 'edit']"
@@ -68,7 +74,25 @@
         }
       </ul>
     } @else {
-      <p class="course-modules__status">This course has no modules yet.</p>
+      <div class="empty-state card-lms">
+        <i class="bi bi-stars empty-state__icon" aria-hidden="true"></i>
+        @if (auth.isCoach()) {
+          <p class="empty-state__text">
+            This course has no modules yet. Add an existing module above, or create a new one.
+          </p>
+          <a
+            class="btn btn-primary"
+            routerLink="/modules/new"
+            [queryParams]="{ courseId: courseId() }"
+          >
+            <i class="bi bi-plus-lg" aria-hidden="true"></i> Create module
+          </a>
+        } @else {
+          <p class="empty-state__text">
+            Your coach hasn't added modules to this course yet. Check back soon.
+          </p>
+        }
+      </div>
     }
   }
 </section>

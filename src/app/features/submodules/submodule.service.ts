@@ -70,6 +70,11 @@ export class SubmoduleService {
     return this.http.get<Submodule>(courseSubmoduleUrl(courseId, submoduleId));
   }
 
+  /** Removes the submodule from the module; the submodule itself is never deleted. Coaches only. */
+  unlinkFromModule(moduleId: string, submoduleId: string): Observable<void> {
+    return this.http.delete<void>(`${submodulesUrl(moduleId)}/${encodeURIComponent(submoduleId)}`);
+  }
+
   /** Links an existing submodule to a module, at the end. Idempotent. Coaches only. */
   linkToModule(moduleId: string, submoduleId: string): Observable<void> {
     return this.http.put<void>(

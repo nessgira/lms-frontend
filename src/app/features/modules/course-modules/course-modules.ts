@@ -1,3 +1,4 @@
+import { UnlinkButton } from '../../../shared/components/unlink-button/unlink-button';
 import { Skeleton } from '../../../shared/components/skeleton/skeleton';
 import { Component, computed, inject, input, OnInit, signal } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
@@ -22,7 +23,7 @@ import { CourseProgress, moduleProgressOf } from '../../progress/progress.model'
  */
 @Component({
   selector: 'app-course-modules',
-  imports: [Skeleton, RouterLink, ErrorMessage, ProgressBar, AddExisting],
+  imports: [Skeleton, UnlinkButton, RouterLink, ErrorMessage, ProgressBar, AddExisting],
   templateUrl: './course-modules.html',
   styleUrl: './course-modules.scss',
 })
@@ -56,7 +57,11 @@ export class CourseModules implements OnInit {
     this.moduleService.linkToCourse(this.courseId(), moduleId);
   protected readonly moduleIds = computed(() => this.modules().map((m) => m.id));
 
-  /** Loads the modules again after one was added. */
+  /** For the remove button of a module: takes it out of this course, the module stays. */
+  protected readonly unlinkModule = (moduleId: string) => () =>
+    this.moduleService.unlinkFromCourse(this.courseId(), moduleId);
+
+  /** Loads the modules again after one was added or removed. */
   protected reloadModules(): void {
     this.moduleService.getModulesForCourse(this.courseId()).subscribe({
       next: (modules) => this.modules.set(modules),

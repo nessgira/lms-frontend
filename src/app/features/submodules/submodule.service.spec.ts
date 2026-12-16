@@ -99,4 +99,12 @@ describe('SubmoduleService', () => {
     req.flush(submodule);
     expect(result).toEqual(submodule);
   });
+
+  it('unlinks a submodule from a module with DELETE /api/modules/{id}/submodules/{submoduleId}', () => {
+    service.unlinkFromModule('m1', 's1').subscribe();
+
+    const req = http.expectOne('/api/modules/m1/submodules/s1');
+    expect(req.request.method).toBe('DELETE');
+    req.flush(null, { status: 204, statusText: 'No Content' });
+  });
 });

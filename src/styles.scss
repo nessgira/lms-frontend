@@ -180,6 +180,29 @@ a.card-lms:focus-visible {
     0 10px 28px rgba(var(--lms-pink-rgb), 0.16);
 }
 
+// An empty list, with the next step to take
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  list-style: none;
+  border-style: dashed;
+
+  &__icon {
+    font-size: 1.75rem;
+    color: var(--winx-stella);
+  }
+
+  &__text {
+    margin: 0;
+    max-width: 32rem;
+    color: var(--lms-text-muted);
+  }
+}
+
 .text-winx {
   background: var(--winx-gradient);
   -webkit-background-clip: text;

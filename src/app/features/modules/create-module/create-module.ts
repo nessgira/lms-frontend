@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, input, OnInit, signal } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
@@ -21,9 +21,12 @@ export const MODULE_NAME_MAX_LENGTH = 255;
   templateUrl: './create-module.html',
   styleUrl: '../../courses/create-course/create-course.scss',
 })
-export class CreateModule {
+export class CreateModule implements OnInit {
   private readonly moduleService = inject(ModuleService);
   private readonly router = inject(Router);
+
+  /** From `?courseId=`: the course to link the new module to, picked already. */
+  readonly courseId = input<string>();
 
   protected readonly maxLength = MODULE_NAME_MAX_LENGTH;
   protected readonly courses = loadSignal(inject(CourseService).getCourses());
@@ -33,6 +36,11 @@ export class CreateModule {
   });
   protected readonly saving = signal(false);
   protected readonly error = signal<HttpErrorResponse | null>(null);
+
+  ngOnInit(): void {
+    // Query inputs are only set after the constructor.
+    this.form.controls.courseId.setValue(this.courseId() ?? '');
+  }
 
   submit(): void {
     if (this.form.invalid) {

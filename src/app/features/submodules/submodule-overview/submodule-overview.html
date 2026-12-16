@@ -50,7 +50,7 @@
       <ol class="codelab-list">
         @for (codelab of codelabs().data; track codelab.id) {
           @let status = statusOfCodelab()(codelab.id);
-          <li>
+          <li class="codelab-list__row">
             <a
               class="codelab-list__item card-lms"
               [class.codelab-list__item--done]="status?.done"
@@ -69,9 +69,32 @@
                 }
               </span>
             </a>
+            @if (auth.isCoach()) {
+              <app-unlink-button
+                [name]="codelab.name"
+                parent="submodule"
+                [unlink]="unlinkCodelab(codelab.id)"
+                (removed)="reloadCodelabs()"
+              />
+            }
           </li>
         } @empty {
-          <li class="submodule-overview__status">This submodule has no codelabs yet.</li>
+          <li class="empty-state card-lms">
+            <i class="bi bi-stars empty-state__icon" aria-hidden="true"></i>
+            @if (auth.isCoach()) {
+              <p class="empty-state__text">
+                This submodule has no codelabs yet. Add an existing codelab above, or create a new
+                one.
+              </p>
+              <a class="btn btn-primary" routerLink="/codelabs/new">
+                <i class="bi bi-plus-lg" aria-hidden="true"></i> Create codelab
+              </a>
+            } @else {
+              <p class="empty-state__text">
+                Your coach hasn't added codelabs to this submodule yet. Check back soon.
+              </p>
+            }
+          </li>
         }
       </ol>
     }
