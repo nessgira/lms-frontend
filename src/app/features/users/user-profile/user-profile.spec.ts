@@ -33,12 +33,10 @@ describe('UserProfile', () => {
 
   it('shows the backend error when the user cannot be read', async () => {
     const { http, fixture, el } = await render();
-    http
-      .expectOne(userUrl('u1'))
-      .flush([{ field: null, message: 'User not found' }], {
-        status: 404,
-        statusText: 'Not Found',
-      });
+    http.expectOne(userUrl('u1')).flush([{ field: null, message: 'User not found' }], {
+      status: 404,
+      statusText: 'Not Found',
+    });
     await fixture.whenStable();
 
     expect(el.querySelector('.error-backend')?.textContent).toContain('User not found');

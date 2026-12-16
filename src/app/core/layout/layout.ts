@@ -2,6 +2,7 @@ import { Component, computed, HostListener, inject, isDevMode, signal } from '@a
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { Header } from './header/header';
 import { Footer } from './footer/footer';
+import { SparkleTrail } from './sparkle-trail/sparkle-trail';
 import { ErrorMessage } from '../../shared/components/error-message/error-message';
 import { CurrentUserService } from '../user/current-user.service';
 import { AuthService } from '../auth/auth.service';
@@ -20,7 +21,7 @@ interface NavGroup {
 @Component({
   selector: 'app-layout',
   standalone: true,
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, Header, Footer, ErrorMessage],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, Header, Footer, ErrorMessage, SparkleTrail],
   templateUrl: './layout.html',
   styleUrl: './layout.scss',
 })

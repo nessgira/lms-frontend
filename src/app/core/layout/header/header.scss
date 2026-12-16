@@ -24,8 +24,8 @@
     right: 0;
     bottom: -1px;
     height: 1px;
-    background: var(--lms-gradient);
-    opacity: 0.55;
+    background: var(--winx-gradient);
+    opacity: 0.7;
   }
 }
 
@@ -124,6 +124,11 @@
     background: var(--lms-surface-2);
     border-color: var(--lms-border);
   }
+}
+
+.btn-sparkles--on {
+  color: var(--winx-stella);
+  background: color-mix(in srgb, var(--winx-stella) 14%, transparent);
 }
 
 .user {

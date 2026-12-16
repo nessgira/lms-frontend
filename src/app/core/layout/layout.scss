@@ -52,6 +52,18 @@
     background: var(--lms-gradient);
     color: #fff;
     font-size: 0.8rem;
+    position: relative;
+
+    // a small Stella-gold star on the logo
+    &::after {
+      content: '✦';
+      position: absolute;
+      top: -0.45rem;
+      right: -0.35rem;
+      color: var(--winx-stella);
+      font-size: 0.85rem;
+      text-shadow: 0 0 6px var(--winx-stella);
+    }
     font-weight: 600;
     box-shadow: 0 6px 18px rgba(var(--lms-pink-rgb), 0.35);
   }
@@ -126,7 +138,7 @@
       bottom: 22%;
       width: 3px;
       border-radius: 0 3px 3px 0;
-      background: var(--lms-gradient);
+      background: linear-gradient(var(--winx-flora), var(--winx-tecna));
     }
   }
 }

@@ -1,10 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { Header } from './header';
 import { ThemeService } from '../../services/theme.service';
+import { SparkleService } from '../../services/sparkle.service';
 import { KeycloakTestController } from '../../../../testing/keycloak-mock';
 
 @Component({ template: '' })
@@ -191,5 +192,42 @@ describe('HeaderComponent', () => {
       expect(loginButton()).toBeTruthy();
       expect(userLink()).toBeNull();
     });
+  });
+});
+
+describe('HeaderComponent – sparkle trail toggle', () => {
+  const render = async (supported: boolean) => {
+    const enabled = signal(false);
+    const toggle = vi.fn(() => enabled.update((on) => !on));
+    TestBed.configureTestingModule({
+      imports: [Header],
+      providers: [
+        provideRouter([]),
+        new KeycloakTestController().providers,
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        { provide: SparkleService, useValue: { supported, enabled, toggle } },
+      ],
+    });
+    const fixture = TestBed.createComponent(Header);
+    await fixture.whenStable();
+    return { fixture, el: fixture.nativeElement as HTMLElement, toggle };
+  };
+
+  it('turns the trail on and off, and shows whether it is on', async () => {
+    const { fixture, el, toggle } = await render(true);
+    const button = () => el.querySelector('.btn-sparkles') as HTMLButtonElement;
+    expect(button().getAttribute('aria-pressed')).toBe('false');
+
+    button().click();
+    await fixture.whenStable();
+    expect(toggle).toHaveBeenCalled();
+    expect(button().getAttribute('aria-pressed')).toBe('true');
+    expect(button().getAttribute('title')).toBe('Turn off the sparkle trail');
+  });
+
+  it('is not offered when the device asks for reduced motion or has no mouse', async () => {
+    const { el } = await render(false);
+    expect(el.querySelector('.btn-sparkles')).toBeNull();
   });
 });
