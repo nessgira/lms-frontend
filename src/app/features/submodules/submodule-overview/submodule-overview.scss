@@ -108,3 +108,12 @@ h1 {
 .submodule-overview__add {
   margin-bottom: 1rem;
 }
+
+.submodule-overview__edit {
+  margin-left: auto;
+
+  .bi {
+    font-size: 0.9rem;
+    color: inherit;
+  }
+}

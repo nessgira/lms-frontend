@@ -19,6 +19,15 @@
     <header class="submodule-overview__header">
       <i class="bi bi-folder2-open" aria-hidden="true"></i>
       <h1>{{ submodule.name }}</h1>
+      @if (auth.isCoach()) {
+        <a
+          class="btn btn-sm btn-outline-secondary submodule-overview__edit"
+          [routerLink]="['/sub-modules', submoduleId(), 'edit']"
+          [queryParams]="{ back: currentUrl }"
+        >
+          <i class="bi bi-pencil" aria-hidden="true"></i> Edit name
+        </a>
+      }
     </header>
 
     <h2 class="submodule-overview__title font-monospace">// codelabs</h2>

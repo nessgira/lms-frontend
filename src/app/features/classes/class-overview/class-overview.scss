@@ -78,3 +78,8 @@ h1 {
     overflow-wrap: anywhere;
   }
 }
+
+// Coaches see under every student how far they are in the course of the class.
+.member-list__progress {
+  flex-basis: 100%;
+}

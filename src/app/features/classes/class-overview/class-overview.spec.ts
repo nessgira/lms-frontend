@@ -66,11 +66,24 @@ describe('ClassOverview', () => {
     expect(el.textContent).toContain('// students (2)');
   });
 
-  it('lets coaches open the profile of a student', async () => {
+  it('lets coaches open the profile of a student and see their progress', async () => {
     TestBed.resetTestingModule();
     await render(['COACH']);
     http.expectOne(url).flush(overview);
+    http.expectOne(`${url}/progress`).flush([
+      { studentId: 's1', displayName: 'Bob', done: 1, total: 4 },
+      { studentId: 's2', displayName: 'Chloé', done: 4, total: 4 },
+    ]);
     await fixture.whenStable();
+
+    const bars = Array.from(el.querySelectorAll('[role="progressbar"]')).map((bar) => [
+      bar.getAttribute('aria-label'),
+      bar.getAttribute('aria-valuetext'),
+    ]);
+    expect(bars).toEqual([
+      ['Progress of Bob', '25% completed'],
+      ['Progress of Chloé', '100% completed'],
+    ]);
 
     const profile = el.querySelector('.member-list__profile');
     expect(profile?.textContent?.trim()).toBe('Bob');

@@ -61,6 +61,15 @@ describe('SubmoduleOverview', () => {
   describe('coach route (/sub-modules/:submoduleId)', () => {
     beforeEach(() => render({ submoduleId: 's1' }));
 
+    it('links a coach to the page to edit the name, coming back here', async () => {
+      http.expectOne(submoduleUrl('s1')).flush(oop);
+      http.expectOne(submoduleCodelabsUrl('s1')).flush([]);
+      await fixture.whenStable();
+
+      const edit = el.querySelector('.submodule-overview__edit');
+      expect(edit?.getAttribute('href')).toBe('/sub-modules/s1/edit?back=%2F');
+    });
+
     it('lets a coach add an existing codelab and shows it', async () => {
       http.expectOne(submoduleUrl('s1')).flush(oop);
       http.expectOne(submoduleCodelabsUrl('s1')).flush([codelabs[0]]);
