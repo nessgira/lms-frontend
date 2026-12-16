@@ -84,3 +84,42 @@ export const submoduleProgressOf = (
   progress.modules
     .find((module) => module.moduleId === moduleId)
     ?.submodules.find((submodule) => submodule.submoduleId === submoduleId) ?? NO_PROGRESS;
+
+/** Where a codelab sits in a course: enough to build its link. */
+export interface CodelabPath {
+  moduleId: string;
+  submoduleId: string;
+  codelabId: string;
+}
+
+/**
+ * The first codelab of the course, in course order, that is not done yet: where the student
+ * continues. Null when every codelab is done or the course has none.
+ */
+export const nextCodelabOf = (progress: CourseProgress): CodelabPath | null => {
+  for (const module of progress.modules) {
+    for (const submodule of module.submodules) {
+      const next = submodule.codelabs.find((codelab) => codelab.status !== 'DONE');
+      if (next) {
+        return {
+          moduleId: module.moduleId,
+          submoduleId: submodule.submoduleId,
+          codelabId: next.codelabId,
+        };
+      }
+    }
+  }
+  return null;
+};
+
+/** The route of a codelab inside a course. */
+export const codelabRoute = (courseId: string, path: CodelabPath): string[] => [
+  '/courses',
+  courseId,
+  'modules',
+  path.moduleId,
+  'sub-modules',
+  path.submoduleId,
+  'codelabs',
+  path.codelabId,
+];

@@ -113,6 +113,38 @@ describe('MyClasses', () => {
   });
 
   describe('progress (PRO-4)', () => {
+    it('shows the transformation and links to the next codelab that is not done', async () => {
+      await render([{ id: '1', name: 'JAVA', courseId: 'c1' }], []);
+      http.expectOne(myCourseProgressUrl('c1')).flush({
+        done: 1,
+        total: 2,
+        modules: [
+          {
+            moduleId: 'm1',
+            done: 1,
+            total: 2,
+            submodules: [
+              {
+                submoduleId: 's1',
+                done: 1,
+                total: 2,
+                codelabs: [
+                  { codelabId: 'cl1', status: 'DONE' },
+                  { codelabId: 'cl2', status: 'BUSY' },
+                ],
+              },
+            ],
+          },
+        ],
+      });
+      await fixture.whenStable();
+
+      expect(el.querySelector('.transformation-badge')?.textContent).toContain('Enchantix');
+      expect(el.querySelector('.my-classes__continue')?.getAttribute('href')).toBe(
+        '/courses/c1/modules/m1/sub-modules/s1/codelabs/cl2',
+      );
+    });
+
     const javaMorning: ClassGroup = { id: '1', name: 'JAVA_2026_09_AM', courseId: 'c1' };
     const javaEvening: ClassGroup = { id: '2', name: 'JAVA_2026_09_PM', courseId: 'c1' };
     const spring: ClassGroup = { id: '3', name: 'SPRING_2026_10', courseId: 'c2' };

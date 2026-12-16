@@ -10,12 +10,13 @@ import { ErrorMessage } from '../../../shared/components/error-message/error-mes
 import { AuthService } from '../../../core/auth/auth.service';
 import { ProgressBar } from '../../../shared/components/progress-bar/progress-bar';
 import { CourseService } from '../../courses/course.service';
+import { TransformationBadge } from '../../../shared/components/transformation-badge/transformation-badge';
 
 /** How a coach orders the students: by name, or by progress with the furthest student first. */
 export type RosterSort = 'name' | 'progress';
 
 @Component({
-  imports: [ErrorMessage, RouterLink, ProgressBar],
+  imports: [ErrorMessage, RouterLink, ProgressBar, TransformationBadge],
   selector: 'app-class-overview',
   styleUrl: './class-overview.scss',
   templateUrl: './class-overview.html',

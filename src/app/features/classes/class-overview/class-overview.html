@@ -115,6 +115,7 @@
           <!-- domain-rules §5: students see the names and email addresses of their classmates. -->
           <a class="member-list__email" [href]="'mailto:' + student.email">{{ student.email }}</a>
           @if (progressOf()(student.id); as count) {
+            <app-transformation-badge [done]="count.done" [total]="count.total" />
             <app-progress-bar
               class="member-list__progress"
               [done]="count.done"

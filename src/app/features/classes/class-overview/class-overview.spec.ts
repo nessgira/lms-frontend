@@ -101,6 +101,11 @@ describe('ClassOverview', () => {
       ['Progress of Bob', '25% completed'],
       ['Progress of Chloé', '100% completed'],
     ]);
+    expect(
+      Array.from(el.querySelectorAll('.transformation-badge')).map((b) =>
+        b.textContent?.replace('Transformation:', '').trim(),
+      ),
+    ).toEqual(['Charmix', 'Believix']);
 
     const profile = el.querySelector('.member-list__profile');
     expect(profile?.textContent?.trim()).toBe('Bob');
