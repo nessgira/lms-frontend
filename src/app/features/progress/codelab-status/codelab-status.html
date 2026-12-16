@@ -5,21 +5,32 @@
 } @else if (status() === null) {
   <p class="codelab-status__message" role="status">Loading your progress…</p>
 } @else {
-  <select
-    id="codelab-status"
-    class="form-select codelab-status__select"
-    [disabled]="saving()"
-    (change)="change($any($event.target).value)"
-  >
-    @for (option of statuses; track option.value) {
-      <option [value]="option.value" [selected]="option.value === status()">
-        {{ option.label }}
-      </option>
+  <div class="codelab-status__field">
+    <select
+      id="codelab-status"
+      class="form-select codelab-status__select"
+      [disabled]="saving()"
+      (change)="change($any($event.target).value)"
+    >
+      @for (option of statuses; track option.value) {
+        <option [value]="option.value" [selected]="option.value === status()">
+          {{ option.label }}
+        </option>
+      }
+    </select>
+    @if (celebrating()) {
+      <span class="codelab-burst" aria-hidden="true">
+        @for (angle of sparkles; track angle) {
+          <span class="codelab-burst__spark" [style.--angle]="angle + 'deg'">✦</span>
+        }
+      </span>
     }
-  </select>
+  </div>
   <p class="codelab-status__message" role="status">
     @if (saving()) {
       Saving…
+    } @else if (saved() && status() === 'DONE') {
+      Saved. Well done, fairy!
     } @else if (saved()) {
       Saved
     }

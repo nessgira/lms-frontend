@@ -4,6 +4,9 @@ import { ErrorMessage } from '../../../shared/components/error-message/error-mes
 import { ProgressService } from '../progress.service';
 import { PROGRESS_STATUSES, ProgressStatus, statusOf } from '../progress.model';
 
+/** How long the sparkle burst stays on screen. */
+const BURST_MS = 900;
+
 /**
  * PRO-1: the logged-in student's status on one codelab of a course, as a dropdown.
  * A change is saved right away; when saving fails, the dropdown goes back to the saved status.
@@ -30,6 +33,11 @@ export class CodelabStatus implements OnInit {
   protected readonly saved = signal(false);
   protected readonly saveError = signal<HttpErrorResponse | null>(null);
 
+  /** True for a moment after the student marks the codelab Done: shows a sparkle burst. */
+  protected readonly celebrating = signal(false);
+  /** One sparkle per angle, in degrees, around the dropdown. */
+  protected readonly sparkles = Array.from({ length: 12 }, (_, i) => i * 30);
+
   ngOnInit(): void {
     // Route inputs are only set after the constructor, so the call is started here.
     this.progressService.getMyCourseProgress(this.courseId()).subscribe({
@@ -50,6 +58,7 @@ export class CodelabStatus implements OnInit {
         this.status.set(progress.status);
         this.saving.set(false);
         this.saved.set(true);
+        if (progress.status === 'DONE' && previous !== 'DONE') this.celebrate();
       },
       error: (error: HttpErrorResponse) => {
         this.status.set(previous);
@@ -57,5 +66,10 @@ export class CodelabStatus implements OnInit {
         this.saveError.set(error);
       },
     });
+  }
+
+  private celebrate(): void {
+    this.celebrating.set(true);
+    setTimeout(() => this.celebrating.set(false), BURST_MS);
   }
 }
