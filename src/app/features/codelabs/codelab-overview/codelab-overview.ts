@@ -1,3 +1,4 @@
+import { Skeleton } from '../../../shared/components/skeleton/skeleton';
 import { Component, inject, input, signal } from '@angular/core';
 import { CourseService } from '../../courses/course.service';
 import { CodelabService } from '../codelab.service';
@@ -14,7 +15,7 @@ interface CourseCodelabs {
 }
 
 @Component({
-  imports: [RouterLink, ErrorMessage],
+  imports: [Skeleton, RouterLink, ErrorMessage],
   selector: 'app-codelabs-overview',
   styleUrl: './codelab-overview.scss',
   templateUrl: './codelab-overview.html',

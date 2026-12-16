@@ -30,7 +30,7 @@
   <app-error-message [httpError]="modules().error" />
 
   @if (state().loading) {
-    <p class="overview-page__status" role="status">Loading submodules…</p>
+    <app-skeleton class="overview-page__status" label="Loading submodules…" />
   } @else if (state().error; as error) {
     <app-error-message [httpError]="error" />
   } @else {

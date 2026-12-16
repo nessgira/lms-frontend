@@ -6,7 +6,7 @@
   </nav>
 
   @if (state().loading) {
-    <p class="codelab-detail__status" role="status">Loading codelab…</p>
+    <app-skeleton class="codelab-detail__status" label="Loading codelab…" shape="text" />
   } @else if (state().error; as error) {
     <app-error-message [httpError]="error" />
   } @else if (state().data; as codelab) {

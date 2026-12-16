@@ -30,7 +30,7 @@
   }
 
   @if (loading()) {
-    <p class="course-modules__status" role="status">Loading modules…</p>
+    <app-skeleton class="course-modules__status" label="Loading modules…" />
   } @else if (error(); as error) {
     <app-error-message [httpError]="error" />
   } @else {

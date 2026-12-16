@@ -1,6 +1,6 @@
 <section class="user-profile">
   @if (state().loading) {
-    <p class="user-profile__status" role="status">Loading the profile…</p>
+    <app-skeleton class="user-profile__status" label="Loading the profile…" shape="text" />
   } @else if (state().error; as error) {
     <app-error-message [httpError]="error" />
   } @else if (state().data; as user) {

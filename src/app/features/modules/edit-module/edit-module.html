@@ -2,7 +2,7 @@
   <h1>Edit module</h1>
 
   @if (loading()) {
-    <p role="status">Loading module…</p>
+    <app-skeleton label="Loading module…" shape="text" />
   } @else if (loadError(); as loadError) {
     <app-error-message [httpError]="loadError" />
   } @else {

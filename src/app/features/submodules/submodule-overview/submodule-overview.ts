@@ -1,3 +1,4 @@
+import { Skeleton } from '../../../shared/components/skeleton/skeleton';
 import { Component, computed, inject, input, OnInit, signal } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Router, RouterLink } from '@angular/router';
@@ -28,7 +29,7 @@ import { CourseProgress, statusLabel, statusOf } from '../../progress/progress.m
  */
 @Component({
   selector: 'app-submodule-overview',
-  imports: [RouterLink, ErrorMessage, AddExisting],
+  imports: [Skeleton, RouterLink, ErrorMessage, AddExisting],
   templateUrl: './submodule-overview.html',
   styleUrl: './submodule-overview.scss',
 })

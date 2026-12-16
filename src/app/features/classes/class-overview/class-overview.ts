@@ -1,3 +1,4 @@
+import { Skeleton } from '../../../shared/components/skeleton/skeleton';
 import { Component, computed, inject, input, signal } from '@angular/core';
 import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
 import { HttpErrorResponse } from '@angular/common/http';
@@ -16,7 +17,7 @@ import { TransformationBadge } from '../../../shared/components/transformation-b
 export type RosterSort = 'name' | 'progress';
 
 @Component({
-  imports: [ErrorMessage, RouterLink, ProgressBar, TransformationBadge],
+  imports: [Skeleton, ErrorMessage, RouterLink, ProgressBar, TransformationBadge],
   selector: 'app-class-overview',
   styleUrl: './class-overview.scss',
   templateUrl: './class-overview.html',

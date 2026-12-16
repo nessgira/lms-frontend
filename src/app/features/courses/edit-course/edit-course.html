@@ -2,7 +2,7 @@
   <h1>Edit course</h1>
 
   @if (loading()) {
-    <p role="status">Loading course…</p>
+    <app-skeleton label="Loading course…" shape="text" />
   } @else if (loadError(); as loadError) {
     <app-error-message [httpError]="loadError" />
   } @else {

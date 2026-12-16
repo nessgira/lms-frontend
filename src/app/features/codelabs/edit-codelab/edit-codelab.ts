@@ -1,3 +1,4 @@
+import { Skeleton } from '../../../shared/components/skeleton/skeleton';
 import { Component, inject, input, OnInit, signal } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { NonNullableFormBuilder, ReactiveFormsModule } from '@angular/forms';
@@ -14,7 +15,7 @@ import {
 /** COD-2: a coach changes the name, description and url of a codelab, then goes back to it. */
 @Component({
   selector: 'app-edit-codelab',
-  imports: [ReactiveFormsModule, RouterLink, ErrorMessage, CodelabFields],
+  imports: [Skeleton, ReactiveFormsModule, RouterLink, ErrorMessage, CodelabFields],
   templateUrl: './edit-codelab.html',
   styleUrl: '../../courses/create-course/create-course.scss',
 })

@@ -1,3 +1,4 @@
+import { Skeleton } from '../../../shared/components/skeleton/skeleton';
 import { Component, computed, inject, signal } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
@@ -13,7 +14,7 @@ import { ErrorMessage } from '../../../shared/components/error-message/error-mes
  */
 @Component({
   selector: 'app-module-list',
-  imports: [RouterLink, ErrorMessage],
+  imports: [Skeleton, RouterLink, ErrorMessage],
   templateUrl: './module-list.html',
   styleUrl: '../../../shared/styles/overview-page.scss',
 })

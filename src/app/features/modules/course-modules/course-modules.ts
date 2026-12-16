@@ -1,3 +1,4 @@
+import { Skeleton } from '../../../shared/components/skeleton/skeleton';
 import { Component, computed, inject, input, OnInit, signal } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { RouterLink } from '@angular/router';
@@ -21,7 +22,7 @@ import { CourseProgress, moduleProgressOf } from '../../progress/progress.model'
  */
 @Component({
   selector: 'app-course-modules',
-  imports: [RouterLink, ErrorMessage, ProgressBar, AddExisting],
+  imports: [Skeleton, RouterLink, ErrorMessage, ProgressBar, AddExisting],
   templateUrl: './course-modules.html',
   styleUrl: './course-modules.scss',
 })

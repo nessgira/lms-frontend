@@ -5,7 +5,11 @@
 
   @if (state(); as state) {
     @if (state.loading) {
-      <p class="overview-row__status" role="status">Loading {{ title() }}…</p>
+      <app-skeleton
+        class="overview-row__status"
+        [label]="'Loading ' + title() + '…'"
+        shape="cards"
+      />
     } @else if (state.error; as error) {
       <app-error-message [httpError]="error" />
     } @else {

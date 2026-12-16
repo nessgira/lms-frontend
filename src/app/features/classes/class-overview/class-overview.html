@@ -12,7 +12,7 @@
   </header>
 
   @if (state().loading) {
-    <p class="class-overview__status" role="status">Loading the class…</p>
+    <app-skeleton class="class-overview__status" label="Loading the class…" />
   } @else if (state().error; as error) {
     <app-error-message [httpError]="error" />
   } @else if (state().data; as overview) {

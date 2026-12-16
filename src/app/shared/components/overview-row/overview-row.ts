@@ -1,3 +1,4 @@
+import { Skeleton } from '../skeleton/skeleton';
 import { Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ErrorMessage } from '../error-message/error-message';
@@ -18,7 +19,7 @@ export interface OverviewItem {
  */
 @Component({
   selector: 'app-overview-row',
-  imports: [RouterLink, ErrorMessage],
+  imports: [Skeleton, RouterLink, ErrorMessage],
   templateUrl: './overview-row.html',
   styleUrl: './overview-row.scss',
 })

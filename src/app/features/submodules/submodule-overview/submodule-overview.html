@@ -12,7 +12,7 @@
   </nav>
 
   @if (loading()) {
-    <p class="submodule-overview__status" role="status">Loading submodule…</p>
+    <app-skeleton class="submodule-overview__status" label="Loading submodule…" shape="text" />
   } @else if (error(); as error) {
     <app-error-message [httpError]="error" />
   } @else if (submodule(); as submodule) {
@@ -42,7 +42,7 @@
       />
     }
     @if (codelabs().loading) {
-      <p class="submodule-overview__status" role="status">Loading codelabs…</p>
+      <app-skeleton class="submodule-overview__status" label="Loading codelabs…" />
     } @else if (codelabs().error; as error) {
       <app-error-message [httpError]="error" />
     } @else {

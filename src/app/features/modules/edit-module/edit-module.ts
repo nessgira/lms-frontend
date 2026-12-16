@@ -1,3 +1,4 @@
+import { Skeleton } from '../../../shared/components/skeleton/skeleton';
 import { Component, inject, input, OnInit, signal, computed } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -14,7 +15,7 @@ import { notBlank, showFieldErrors } from '../../../shared/forms/form-errors';
  */
 @Component({
   selector: 'app-edit-module',
-  imports: [ReactiveFormsModule, RouterLink, ErrorMessage],
+  imports: [Skeleton, ReactiveFormsModule, RouterLink, ErrorMessage],
   templateUrl: './edit-module.html',
   styleUrl: '../../courses/create-course/create-course.scss',
 })

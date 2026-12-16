@@ -1,3 +1,4 @@
+import { Skeleton } from '../../../shared/components/skeleton/skeleton';
 import { Component, computed, inject, signal } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { ClassesService } from '../classes.service';
@@ -24,7 +25,7 @@ import { catchError, forkJoin, map, of } from 'rxjs';
  */
 @Component({
   selector: 'app-my-classes',
-  imports: [ErrorMessage, RouterLink, ProgressBar, TransformationBadge],
+  imports: [Skeleton, ErrorMessage, RouterLink, ProgressBar, TransformationBadge],
   templateUrl: './my-classes.html',
   styleUrl: './my-classes.scss',
 })

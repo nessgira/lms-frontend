@@ -1,3 +1,4 @@
+import { Skeleton } from '../../../shared/components/skeleton/skeleton';
 import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CourseService } from '../course.service';
@@ -8,7 +9,7 @@ import { ErrorMessage } from '../../../shared/components/error-message/error-mes
 /** All courses, with a filter on the name. Opened from the "see all" card on the dashboard. */
 @Component({
   selector: 'app-course-list',
-  imports: [RouterLink, ErrorMessage],
+  imports: [Skeleton, RouterLink, ErrorMessage],
   templateUrl: './course-list.html',
   styleUrl: '../../../shared/styles/overview-page.scss',
 })

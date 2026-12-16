@@ -16,7 +16,7 @@
   </p>
 
   @if (myClasses().loading) {
-    <p class="my-classes__status" role="status">Loading your classes…</p>
+    <app-skeleton class="my-classes__status" label="Loading your classes…" shape="cards" />
   } @else if (myClasses().error; as error) {
     <app-error-message [httpError]="error" />
   } @else {

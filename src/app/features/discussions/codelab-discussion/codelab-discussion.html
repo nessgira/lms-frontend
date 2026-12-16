@@ -2,7 +2,7 @@
   <h2 id="discussion-title" class="discussion__title font-monospace">// discussion</h2>
 
   @if (classes().loading) {
-    <p class="discussion__status" role="status">Loading classes…</p>
+    <app-skeleton class="discussion__status" label="Loading classes…" />
   } @else if (classes().error; as error) {
     <app-error-message [httpError]="error" />
   } @else if (!classes().data?.length) {
@@ -43,7 +43,7 @@
     </div>
 
     @if (posts().loading) {
-      <p class="discussion__status" role="status">Loading posts…</p>
+      <app-skeleton class="discussion__status" label="Loading posts…" />
     } @else if (posts().error; as error) {
       <app-error-message [httpError]="error" />
     } @else {
