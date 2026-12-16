@@ -40,6 +40,11 @@ export class ClassesService {
     return this.http.get<StudentProgress[]>(`${CLASSES_URL}/${classGroupId}/progress`);
   }
 
+  /** Links a course to a class, or swaps its course. Only coaches of the class (403 otherwise). */
+  linkCourse(classGroupId: string, courseId: string): Observable<void> {
+    return this.http.put<void>(`${CLASSES_URL}/${classGroupId}/course`, { courseId });
+  }
+
   /** One class with its coaches and students (CLA-3). Only members of the class may read it (403 otherwise). */
   getClassOverview(classGroupId: string): Observable<ClassGroupOverview> {
     return this.http.get<ClassGroupOverview>(`${CLASSES_URL}/${classGroupId}`);

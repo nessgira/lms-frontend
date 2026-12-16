@@ -43,6 +43,11 @@
               </a>
             } @else {
               <span class="my-classes__no-course">No course linked yet</span>
+              @if (isCoach) {
+                <a class="my-classes__course" [routerLink]="['/classes', classGroup.id]">
+                  <i class="bi bi-link-45deg" aria-hidden="true"></i> Link a course
+                </a>
+              }
             }
           </div>
         </li>

@@ -166,13 +166,21 @@ describe('MyClasses for a coach', () => {
     const el: HTMLElement = fixture.nativeElement;
     fixture.detectChanges();
 
-    http.expectOne('/api/class-groups/mine').flush([{ id: '1', name: 'JAVA', courseId: 'c1' }]);
+    http.expectOne('/api/class-groups/mine').flush([
+      { id: '1', name: 'JAVA', courseId: 'c1' },
+      { id: '2', name: 'PYTHON', courseId: null },
+    ]);
     await fixture.whenStable();
 
     expect(el.querySelector('h1')?.textContent?.trim()).toBe('My Classes');
     expect(el.querySelector('a[href="/classes/new"]')).not.toBeNull();
     expect(el.querySelector('.my-classes__join')).toBeNull();
     expect(el.querySelector('.my-classes__name')?.textContent?.trim()).toBe('JAVA');
+    // A class without a course sends the coach to its page to link one.
+    const linkCourse = Array.from(el.querySelectorAll('.my-classes__course')).find((a) =>
+      a.textContent?.includes('Link a course'),
+    );
+    expect(linkCourse?.getAttribute('href')).toBe('/classes/2');
     http.verify(); // no progress requests for a coach
   });
 });

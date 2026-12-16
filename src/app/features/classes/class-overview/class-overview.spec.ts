@@ -85,6 +85,7 @@ describe('ClassOverview', () => {
   it('lets coaches open the profile of a student and see their progress', async () => {
     TestBed.resetTestingModule();
     await render(['COACH']);
+    http.expectOne('/api/courses').flush([]);
     http.expectOne(url).flush(overview);
     http.expectOne(`${url}/progress`).flush([
       { studentId: 's1', displayName: 'Bob', done: 1, total: 4 },
@@ -104,6 +105,91 @@ describe('ClassOverview', () => {
     const profile = el.querySelector('.member-list__profile');
     expect(profile?.textContent?.trim()).toBe('Bob');
     expect(profile?.getAttribute('href')).toBe('/users/s1');
+  });
+
+  describe('as a coach', () => {
+    const flushCoach = async (courseId: string | null) => {
+      TestBed.resetTestingModule();
+      await render(['COACH']);
+      http.expectOne('/api/courses').flush([
+        { id: 'k1', name: 'Java' },
+        { id: 'k2', name: 'Python' },
+      ]);
+      http.expectOne(url).flush(overview);
+      http.expectOne('/api/class-groups/mine').flush([{ id: classId, name: 'JAVA', courseId }]);
+      http.expectOne(`${url}/progress`).flush([
+        { studentId: 's1', displayName: 'Bob', done: 1, total: 4 },
+        { studentId: 's2', displayName: 'Chloé', done: 4, total: 4 },
+      ]);
+      await fixture.whenStable();
+    };
+    const options = () =>
+      Array.from(el.querySelectorAll<HTMLOptionElement>('#link-course option')).map((o) =>
+        o.textContent?.trim(),
+      );
+
+    it('links a course to a class without one and reloads the progress', async () => {
+      await flushCoach(null);
+      expect(el.querySelector('.course-link__current')?.textContent).toContain(
+        'No course linked yet',
+      );
+      expect(options()).toEqual(['Choose a course…', 'Java', 'Python']);
+
+      const select = el.querySelector<HTMLSelectElement>('#link-course')!;
+      select.value = 'k2';
+      select.dispatchEvent(new Event('change'));
+      fixture.detectChanges();
+      el.querySelector<HTMLFormElement>('.course-link')!.dispatchEvent(new Event('submit'));
+
+      const put = http.expectOne(`${url}/course`);
+      expect(put.request.method).toBe('PUT');
+      expect(put.request.body).toEqual({ courseId: 'k2' });
+      put.flush(null);
+      await fixture.whenStable();
+      http.expectOne(`${url}/progress`).flush([]);
+      await fixture.whenStable();
+
+      expect(el.querySelector('.course-link__current')?.textContent).toContain('Python');
+      expect(el.querySelector('.course-link__success')?.textContent).toContain('Course linked');
+      expect(el.querySelector('.class-overview__header a.btn')?.getAttribute('href')).toBe(
+        '/courses/k2',
+      );
+    });
+
+    it('offers to change the course, without the current one in the list', async () => {
+      await flushCoach('k1');
+      expect(el.querySelector('.course-link__current')?.textContent).toContain('Java');
+      expect(options()).toEqual(['Choose a course…', 'Python']);
+      expect(el.querySelector('.course-link button')?.textContent).toContain('Change course');
+    });
+
+    it('shows an error when linking fails', async () => {
+      await flushCoach(null);
+      const select = el.querySelector<HTMLSelectElement>('#link-course')!;
+      select.value = 'k1';
+      select.dispatchEvent(new Event('change'));
+      fixture.detectChanges();
+      el.querySelector<HTMLFormElement>('.course-link')!.dispatchEvent(new Event('submit'));
+      http.expectOne(`${url}/course`).flush(null, { status: 403, statusText: 'Forbidden' });
+      await fixture.whenStable();
+
+      expect(el.textContent).toContain('You do not have permission to do this.');
+      expect(el.querySelector('.course-link__success')).toBeNull();
+    });
+
+    it('sorts the students by progress, furthest first', async () => {
+      await flushCoach('k1');
+      expect(names('students')).toEqual(['Bob', 'Chloé']);
+
+      const progressButton = Array.from(
+        el.querySelectorAll<HTMLButtonElement>('[aria-label="Sort students"] button'),
+      ).find((b) => b.textContent?.trim() === 'Progress')!;
+      progressButton.click();
+      await fixture.whenStable();
+
+      expect(names('students')).toEqual(['Chloé', 'Bob']);
+      expect(progressButton.getAttribute('aria-pressed')).toBe('true');
+    });
   });
 
   it('says so when the class has no students yet', async () => {
