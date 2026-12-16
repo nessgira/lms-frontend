@@ -93,7 +93,7 @@ describe('HeaderComponent', () => {
   describe('theme toggle', () => {
     it('shows the moon icon and "dark mode" label in light mode', () => {
       expect(themeButton().getAttribute('aria-label')).toBe('Switch to dark mode');
-      expect(themeButton().getAttribute('title')).toBe('Dark mode');
+      expect(themeButton().getAttribute('title')).toBe('Dark mode (Trix)');
       expect(themeButton().querySelector('i')!.classList).toContain('bi-moon-stars');
     });
 
@@ -104,7 +104,7 @@ describe('HeaderComponent', () => {
       expect(document.documentElement.getAttribute('data-bs-theme')).toBe('dark');
       expect(localStorage.getItem('lms-theme')).toBe('dark');
       expect(themeButton().getAttribute('aria-label')).toBe('Switch to light mode');
-      expect(themeButton().getAttribute('title')).toBe('Light mode');
+      expect(themeButton().getAttribute('title')).toBe('Light mode (Winx)');
       expect(themeButton().querySelector('i')!.classList).toContain('bi-sun');
     });
 

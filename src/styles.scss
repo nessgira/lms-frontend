@@ -1,7 +1,7 @@
 @use 'styles/theme';
 
-/* Fonts: Inter for UI text, JetBrains Mono for the "code" details */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+/* Fonts: Outfit for headings, Inter for UI text, JetBrains Mono for the "code" details */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 html {
   color-scheme: light;
@@ -44,18 +44,95 @@ kbd {
   letter-spacing: -0.01em;
 }
 
-// Bootstrap buttons compile their colours in Sass, so re-point them here
+// Headings: a soft geometric sans, the same size on every page
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.h1,
+.h2,
+.h3,
+.h4,
+.h5,
+.h6 {
+  font-family: var(--lms-font-display);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--lms-text);
+}
+
+h1,
+.h1 {
+  font-size: 1.85rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+// Buttons: glossy pills that glow, a nod to Y2K without the chrome overload.
+// Bootstrap compiles its button colours in Sass, so re-point them here.
+.btn {
+  --bs-btn-border-radius: 999px;
+  --bs-btn-padding-x: 1.1rem;
+  --bs-btn-font-weight: 600;
+  --bs-btn-border-radius-sm: 999px;
+  --bs-btn-padding-x-sm: 0.8rem;
+  transition:
+    color 0.25s ease-in-out,
+    background-color 0.25s ease-in-out,
+    border-color 0.25s ease-in-out,
+    box-shadow 0.3s ease-in-out,
+    transform 0.3s ease-in-out;
+}
+
 .btn-primary {
   --bs-btn-color: var(--lms-on-accent);
   --bs-btn-bg: var(--lms-pink);
-  --bs-btn-border-color: var(--lms-pink);
-  --bs-btn-hover-color: #fff;
+  --bs-btn-border-color: transparent;
+  --bs-btn-hover-color: var(--lms-on-accent);
   --bs-btn-hover-bg: var(--lms-purple);
-  --bs-btn-hover-border-color: var(--lms-purple);
-  --bs-btn-active-color: #fff;
+  --bs-btn-hover-border-color: transparent;
+  --bs-btn-active-color: var(--lms-on-accent);
   --bs-btn-active-bg: var(--lms-purple);
-  --bs-btn-active-border-color: var(--lms-purple);
+  --bs-btn-active-border-color: transparent;
+  --bs-btn-disabled-color: var(--lms-on-accent);
+  --bs-btn-disabled-bg: var(--lms-pink);
+  --bs-btn-disabled-border-color: transparent;
   --bs-btn-focus-shadow-rgb: var(--lms-pink-rgb);
+  background-image: var(--lms-btn-gradient);
+  box-shadow: var(--lms-btn-gloss), var(--lms-btn-glow);
+
+  &:hover,
+  &:focus-visible {
+    box-shadow: var(--lms-btn-gloss), var(--lms-btn-glow-strong);
+    transform: translateY(-1px);
+  }
+
+  &:disabled,
+  &.disabled {
+    box-shadow: none;
+  }
+}
+
+.btn-outline-secondary {
+  --bs-btn-color: var(--lms-text);
+  --bs-btn-bg: var(--lms-surface);
+  --bs-btn-border-color: var(--lms-border);
+  --bs-btn-hover-color: var(--lms-pink);
+  --bs-btn-hover-bg: var(--lms-surface);
+  --bs-btn-hover-border-color: rgba(var(--lms-pink-rgb), 0.55);
+  --bs-btn-active-color: var(--lms-pink);
+  --bs-btn-active-bg: var(--lms-accent-soft);
+  --bs-btn-active-border-color: var(--lms-pink);
+  box-shadow: var(--lms-gloss);
+
+  &:hover,
+  &:focus-visible {
+    box-shadow:
+      var(--lms-gloss),
+      0 0 14px rgba(var(--lms-pink-rgb), 0.22);
+  }
 }
 
 .form-control:focus {
@@ -84,7 +161,7 @@ kbd {
   background: var(--lms-surface);
   border: 1px solid var(--lms-border);
   border-radius: var(--lms-radius);
-  box-shadow: var(--lms-shadow);
+  box-shadow: var(--lms-gloss), var(--lms-shadow);
   // A slow ease-in-out, so cards float up instead of snapping
   transition:
     transform 0.35s cubic-bezier(0.45, 0, 0.55, 1),
@@ -96,7 +173,9 @@ kbd {
 a.card-lms:hover,
 a.card-lms:focus-visible {
   transform: translateY(-2px);
+  border-color: rgba(var(--lms-pink-rgb), 0.35);
   box-shadow:
+    var(--lms-gloss),
     var(--lms-shadow),
     0 10px 28px rgba(var(--lms-pink-rgb), 0.16);
 }
