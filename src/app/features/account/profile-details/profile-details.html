@@ -1,0 +1,10 @@
+<dl class="profile__details">
+  <dt>Name</dt>
+  <dd>{{ displayName() }}</dd>
+  @if (email()) {
+    <dt>Email</dt>
+    <dd>{{ email() }}</dd>
+  }
+  <dt>Role</dt>
+  <dd class="text-capitalize">{{ role() }}</dd>
+</dl>
