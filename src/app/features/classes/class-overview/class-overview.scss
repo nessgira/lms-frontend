@@ -62,6 +62,16 @@ h1 {
     color: var(--lms-text);
   }
 
+  &__profile {
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--lms-pink);
+      text-decoration: underline;
+    }
+  }
+
   &__email {
     margin-left: auto; // pushes the email to the right of the card
     color: var(--lms-text-muted);

@@ -5,6 +5,7 @@ import { provideRouter } from '@angular/router';
 import { ClassOverview } from './class-overview';
 import { ClassGroupOverview } from '../classes.model';
 import { CLASSES_URL } from '../classes.service';
+import { KeycloakTestController } from '../../../../testing/keycloak-mock';
 
 describe('ClassOverview', () => {
   const classId = 'class-1';
@@ -27,17 +28,21 @@ describe('ClassOverview', () => {
       e.textContent?.trim(),
     );
 
-  beforeEach(async () => {
+  const render = async (roles: string[]) => {
+    const kc = new KeycloakTestController();
+    kc.loginAs({ roles });
     await TestBed.configureTestingModule({
       imports: [ClassOverview],
-      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
+      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([]), kc.providers],
     }).compileComponents();
     http = TestBed.inject(HttpTestingController);
     fixture = TestBed.createComponent(ClassOverview);
     fixture.componentRef.setInput('classId', classId);
     el = fixture.nativeElement;
     fixture.detectChanges();
-  });
+  };
+
+  beforeEach(() => render(['STUDENT']));
 
   afterEach(() => http.verify());
 
@@ -50,6 +55,27 @@ describe('ClassOverview', () => {
     expect(el.querySelector('h1')?.textContent).toBe('JAVA_2026_09');
     expect(names('coaches')).toEqual(['Ada']);
     expect(names('students')).toEqual(['Bob', 'Chloé']);
+  });
+
+  it('shows students the names of their classmates, without email addresses or profile links', async () => {
+    http.expectOne(url).flush(overview);
+    await fixture.whenStable();
+
+    expect(el.querySelector('.member-list--students .member-list__email')).toBeNull();
+    expect(el.querySelector('.member-list__profile')).toBeNull();
+    expect(el.textContent).toContain('// students (2)');
+  });
+
+  it('lets coaches open the profile of a student', async () => {
+    TestBed.resetTestingModule();
+    await render(['COACH']);
+    http.expectOne(url).flush(overview);
+    await fixture.whenStable();
+
+    const profile = el.querySelector('.member-list__profile');
+    expect(profile?.textContent?.trim()).toBe('Bob');
+    expect(profile?.getAttribute('href')).toBe('/users/s1');
+    expect(el.querySelectorAll('.member-list--students .member-list__email').length).toBe(2);
   });
 
   it('says so when the class has no students yet', async () => {

@@ -22,13 +22,24 @@
       }
     </ul>
 
-    <h2 class="class-overview__title font-monospace">// students</h2>
+    <h2 class="class-overview__title font-monospace">
+      // students ({{ overview.students.length }})
+    </h2>
     <ul class="member-list member-list--students">
       @for (student of overview.students; track student.id) {
         <li class="member-list__item card-lms">
           <i class="bi bi-person" aria-hidden="true"></i>
-          <span class="member-list__name">{{ student.displayName }}</span>
-          <a class="member-list__email" [href]="'mailto:' + student.email">{{ student.email }}</a>
+          @if (isCoach()) {
+            <a
+              class="member-list__name member-list__profile"
+              [routerLink]="['/users', student.id]"
+              >{{ student.displayName }}</a
+            >
+            <a class="member-list__email" [href]="'mailto:' + student.email">{{ student.email }}</a>
+          } @else {
+            <!-- Students see their classmates' names, not their email addresses. -->
+            <span class="member-list__name">{{ student.displayName }}</span>
+          }
         </li>
       } @empty {
         <li class="class-overview__status">No students in this class yet.</li>

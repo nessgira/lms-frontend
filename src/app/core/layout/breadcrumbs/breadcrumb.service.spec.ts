@@ -117,6 +117,11 @@ describe('BreadcrumbService', () => {
     await go('/courses/c1/modules/m1/sub-modules/s1');
     http.expectOne('/api/courses/c1/modules/m1').flush({ id: 'm1', name: 'Basics' });
     http.expectOne('/api/courses/c1/submodules/s1').flush({ id: 's1', name: 'Collections' });
+    await go('/users/u1');
+    http
+      .expectOne('/api/users/u1')
+      .flush({ id: 'u1', displayName: 'Jane', email: 'j@x.test', role: 'STUDENT' });
+    expect(service.crumbs().at(-1)).toEqual({ label: 'Jane', link: null });
     await go('/classes/k1');
     http
       .expectOne('/api/class-groups/k1')
