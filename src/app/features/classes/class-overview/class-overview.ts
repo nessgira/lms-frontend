@@ -1,7 +1,7 @@
 import { Component, computed, inject, input, signal } from '@angular/core';
 import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
-import { EMPTY, switchMap } from 'rxjs';
+import { EMPTY, map, switchMap } from 'rxjs';
 import { ClassesService } from '../classes.service';
 import { LOADING, LoadState, toLoadState } from '../../../shared/data/load-state';
 import { ClassGroupOverview, StudentProgress } from '../classes.model';
@@ -25,6 +25,9 @@ export class ClassOverview {
 
   protected readonly state = signal<LoadState<ClassGroupOverview>>(LOADING);
 
+  /** The course of this class, if any: the class overview has no course, the user's classes do. */
+  protected readonly courseId = signal<string | null>(null);
+
   /** Coaches only: how far every student is in the course of the class. */
   protected readonly progress = signal<LoadState<StudentProgress[]> | null>(null);
   protected readonly progressOf = computed(() => {
@@ -40,6 +43,17 @@ export class ClassOverview {
         takeUntilDestroyed(),
       )
       .subscribe((state) => this.state.set(state));
+
+    toObservable(this.classId)
+      .pipe(
+        switchMap((classId) =>
+          this.classesService
+            .getMyClasses()
+            .pipe(map((classes) => classes.find((c) => c.id === classId)?.courseId ?? null)),
+        ),
+        takeUntilDestroyed(),
+      )
+      .subscribe({ next: (courseId) => this.courseId.set(courseId), error: () => undefined });
 
     toObservable(this.classId)
       .pipe(

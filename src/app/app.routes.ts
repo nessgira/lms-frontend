@@ -235,4 +235,16 @@ export const routes: Routes = [
     canActivate: [roleGuard('COACH')],
   },
   { path: 'forbidden', component: Forbidden },
+  {
+    path: 'privacy',
+    loadComponent: () => import('./features/info/privacy').then((m) => m.Privacy),
+  },
+  {
+    path: 'accessibility',
+    loadComponent: () => import('./features/info/accessibility').then((m) => m.Accessibility),
+  },
+  {
+    path: 'help',
+    loadComponent: () => import('./features/info/help').then((m) => m.Help),
+  },
 ];

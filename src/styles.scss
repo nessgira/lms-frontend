@@ -85,10 +85,11 @@ kbd {
   border: 1px solid var(--lms-border);
   border-radius: var(--lms-radius);
   box-shadow: var(--lms-shadow);
+  // A slow ease-in-out, so cards float up instead of snapping
   transition:
-    transform 0.15s ease,
-    box-shadow 0.15s ease,
-    border-color 0.15s ease;
+    transform 0.35s cubic-bezier(0.45, 0, 0.55, 1),
+    box-shadow 0.35s cubic-bezier(0.45, 0, 0.55, 1),
+    border-color 0.35s cubic-bezier(0.45, 0, 0.55, 1);
 }
 
 // Clickable cards lift a little and glow, like a spell being cast

@@ -22,21 +22,29 @@
   } @else {
     <ul class="my-classes__list">
       @for (classGroup of myClasses().data; track classGroup.id) {
-        <li class="my-classes__item">
-          <a class="my-classes__link my-classes__name" [routerLink]="['/classes', classGroup.id]">{{
-            classGroup.name
-          }}</a>
-          @if (classGroup.courseId; as courseId) {
-            @if (!isCoach && progressByCourse().get(courseId); as count) {
-              <app-progress-bar
-                [done]="count.done"
-                [total]="count.total"
-                [label]="'Progress of ' + classGroup.name"
-              />
+        <li class="my-classes__item card-lms">
+          <i class="bi bi-people" aria-hidden="true"></i>
+          <div class="my-classes__body">
+            <a
+              class="my-classes__link my-classes__name"
+              [routerLink]="['/classes', classGroup.id]"
+              >{{ classGroup.name }}</a
+            >
+            @if (classGroup.courseId; as courseId) {
+              @if (!isCoach && progressByCourse().get(courseId); as count) {
+                <app-progress-bar
+                  [done]="count.done"
+                  [total]="count.total"
+                  [label]="'Progress of ' + classGroup.name"
+                />
+              }
+              <a class="my-classes__course" [routerLink]="['/courses', courseId]">
+                <i class="bi bi-journal-code" aria-hidden="true"></i> Open course
+              </a>
+            } @else {
+              <span class="my-classes__no-course">No course linked yet</span>
             }
-          } @else {
-            <span class="my-classes__no-course">No course linked yet</span>
-          }
+          </div>
         </li>
       } @empty {
         <li class="my-classes__empty">
