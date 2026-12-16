@@ -33,10 +33,16 @@ export const appConfig: ApplicationConfig = {
         checkLoginIframe: false,
       },
       // Refreshes the access token when it expires, as long as the user was active
-      // in the last 15 minutes; otherwise the user is logged out.
+      // in the last 15 minutes; otherwise the user is logged out and lands on the home page
+      // (without a redirectUri Keycloak would send them back to the protected page they were on,
+      // which starts the login again).
       // The bearer interceptor also refreshes the token (if needed) before each backend call.
       features: [
-        withAutoRefreshToken({ onInactivityTimeout: 'logout', sessionTimeout: 15 * 60 * 1000 }),
+        withAutoRefreshToken({
+          onInactivityTimeout: 'logout',
+          sessionTimeout: 15 * 60 * 1000,
+          logoutOptions: { redirectUri: new URL('./', document.baseURI).href },
+        }),
       ],
       providers: [AutoRefreshTokenService, UserActivityService],
     }),
