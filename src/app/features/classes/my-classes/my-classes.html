@@ -16,7 +16,7 @@
   </p>
 
   @if (myClasses().loading) {
-    <p class="my-classes__status" role="status">Loading your classes…</p>
+    <app-skeleton class="my-classes__status" label="Loading your classes…" shape="cards" />
   } @else if (myClasses().error; as error) {
     <app-error-message [httpError]="error" />
   } @else {
@@ -32,17 +32,31 @@
             >
             @if (classGroup.courseId; as courseId) {
               @if (!isCoach && progressByCourse().get(courseId); as count) {
+                <app-transformation-badge [done]="count.done" [total]="count.total" />
                 <app-progress-bar
                   [done]="count.done"
                   [total]="count.total"
                   [label]="'Progress of ' + classGroup.name"
                 />
+                @if (count.next; as next) {
+                  <a
+                    class="btn btn-primary btn-sm my-classes__continue"
+                    [routerLink]="codelabRoute(courseId, next)"
+                  >
+                    <i class="bi bi-play-fill" aria-hidden="true"></i> Continue where you left off
+                  </a>
+                }
               }
               <a class="my-classes__course" [routerLink]="['/courses', courseId]">
                 <i class="bi bi-journal-code" aria-hidden="true"></i> Open course
               </a>
             } @else {
               <span class="my-classes__no-course">No course linked yet</span>
+              @if (isCoach) {
+                <a class="my-classes__course" [routerLink]="['/classes', classGroup.id]">
+                  <i class="bi bi-link-45deg" aria-hidden="true"></i> Link a course
+                </a>
+              }
             }
           </div>
         </li>

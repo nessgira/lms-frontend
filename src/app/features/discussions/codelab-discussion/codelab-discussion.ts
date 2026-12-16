@@ -1,3 +1,4 @@
+import { Skeleton } from '../../../shared/components/skeleton/skeleton';
 import { Component, computed, DestroyRef, inject, input, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Observable, Subscription } from 'rxjs';
@@ -25,7 +26,7 @@ import { LOADING, LoadState, toLoadState } from '../../../shared/data/load-state
  */
 @Component({
   selector: 'app-codelab-discussion',
-  imports: [ErrorMessage, PostEntry, PostForm],
+  imports: [Skeleton, ErrorMessage, PostEntry, PostForm],
   templateUrl: './codelab-discussion.html',
   styleUrl: './codelab-discussion.scss',
 })

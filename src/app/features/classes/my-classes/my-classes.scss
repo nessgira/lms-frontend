@@ -70,6 +70,10 @@
     }
   }
 
+  &__continue {
+    align-self: flex-start;
+  }
+
   &__no-course {
     font-size: 0.85rem;
     color: var(--lms-text-muted);

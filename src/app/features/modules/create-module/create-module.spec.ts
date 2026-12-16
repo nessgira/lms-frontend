@@ -54,6 +54,15 @@ describe('CreateModule', () => {
     expect(options).toEqual(['No course yet – link it later', 'Java Backend']);
   });
 
+  it('picks the course from the link it was opened with', async () => {
+    fixture = TestBed.createComponent(CreateModule);
+    fixture.componentRef.setInput('courseId', 'c1');
+    el = fixture.nativeElement;
+    await fixture.whenStable();
+
+    expect((el.querySelector('#module-course') as HTMLSelectElement).value).toBe('c1');
+  });
+
   it('given only a name, creates a module without a course', async () => {
     fill('  Java Fundamentals ');
     await submit();

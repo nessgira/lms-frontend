@@ -1,3 +1,5 @@
+import { UnlinkButton } from '../../../shared/components/unlink-button/unlink-button';
+import { Skeleton } from '../../../shared/components/skeleton/skeleton';
 import { Component, computed, inject, input, OnInit, signal } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { RouterLink } from '@angular/router';
@@ -28,7 +30,7 @@ import { CourseProgress, submoduleProgressOf } from '../../progress/progress.mod
  */
 @Component({
   selector: 'app-module-overview',
-  imports: [ErrorMessage, RouterLink, ProgressBar, AddExisting],
+  imports: [Skeleton, UnlinkButton, ErrorMessage, RouterLink, ProgressBar, AddExisting],
   templateUrl: './module-overview.html',
   styleUrl: '../course-modules/course-modules.scss',
 })
@@ -73,6 +75,10 @@ export class ModuleOverview implements OnInit {
   protected readonly submoduleIds = computed(() => this.submodules().map((s) => s.id));
 
   /** Loads the submodules again after one was added. */
+  /** For the remove button of a submodule: takes it out of this module, the submodule stays. */
+  protected readonly unlinkSubmodule = (submoduleId: string) => () =>
+    this.submoduleService.unlinkFromModule(this.moduleId(), submoduleId);
+
   protected reloadSubmodules(): void {
     this.loadSubmodules().subscribe({
       next: (submodules) => this.submodules.set(submodules),

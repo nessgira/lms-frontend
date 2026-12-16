@@ -1,3 +1,4 @@
+import { Skeleton } from '../../../shared/components/skeleton/skeleton';
 import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ErrorMessage } from '../../../shared/components/error-message/error-message';
@@ -10,7 +11,7 @@ import { CodelabService } from '../codelab.service';
  */
 @Component({
   selector: 'app-codelab-list',
-  imports: [RouterLink, ErrorMessage],
+  imports: [Skeleton, RouterLink, ErrorMessage],
   templateUrl: './codelab-list.html',
   styleUrl: '../../../shared/styles/overview-page.scss',
 })

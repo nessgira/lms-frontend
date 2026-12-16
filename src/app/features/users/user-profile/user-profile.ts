@@ -1,3 +1,4 @@
+import { Skeleton } from '../../../shared/components/skeleton/skeleton';
 import { Component, computed, inject, input } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { switchMap } from 'rxjs';
@@ -8,7 +9,7 @@ import { ErrorMessage } from '../../../shared/components/error-message/error-mes
 /** A student's profile, opened by a coach from the class overview (/users/:userId). */
 @Component({
   selector: 'app-user-profile',
-  imports: [ErrorMessage],
+  imports: [Skeleton, ErrorMessage],
   templateUrl: './user-profile.html',
   styleUrl: './user-profile.scss',
 })

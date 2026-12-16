@@ -1,0 +1,41 @@
+:host {
+  display: inline-flex;
+}
+
+.transformation-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--badge-color);
+  background: color-mix(in srgb, var(--badge-color) 10%, var(--lms-surface));
+  color: var(--lms-text);
+  font-family: var(--lms-font-display);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  box-shadow: 0 0 10px color-mix(in srgb, var(--badge-color) 25%, transparent);
+
+  .bi {
+    color: var(--badge-color);
+  }
+
+  &--winx {
+    --badge-color: var(--winx-aisha);
+  }
+  &--charmix {
+    --badge-color: var(--winx-bloom);
+  }
+  &--enchantix {
+    --badge-color: var(--winx-tecna);
+  }
+  &--believix {
+    --badge-color: var(--winx-stella);
+    background: linear-gradient(
+      120deg,
+      color-mix(in srgb, var(--winx-stella) 18%, var(--lms-surface)),
+      color-mix(in srgb, var(--winx-flora) 18%, var(--lms-surface))
+    );
+  }
+}

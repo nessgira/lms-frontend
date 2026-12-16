@@ -2,7 +2,7 @@
   <h1>Edit codelab</h1>
 
   @if (loading()) {
-    <p role="status">Loading codelab…</p>
+    <app-skeleton label="Loading codelab…" shape="text" />
   } @else if (loadError(); as loadError) {
     <app-error-message [httpError]="loadError" />
   } @else {

@@ -1,3 +1,5 @@
+import { UnlinkButton } from '../../../shared/components/unlink-button/unlink-button';
+import { Skeleton } from '../../../shared/components/skeleton/skeleton';
 import { Component, computed, inject, input, OnInit, signal } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Router, RouterLink } from '@angular/router';
@@ -28,7 +30,7 @@ import { CourseProgress, statusLabel, statusOf } from '../../progress/progress.m
  */
 @Component({
   selector: 'app-submodule-overview',
-  imports: [RouterLink, ErrorMessage, AddExisting],
+  imports: [Skeleton, UnlinkButton, RouterLink, ErrorMessage, AddExisting],
   templateUrl: './submodule-overview.html',
   styleUrl: './submodule-overview.scss',
 })
@@ -88,6 +90,10 @@ export class SubmoduleOverview implements OnInit {
   protected readonly codelabIds = computed(() => (this.codelabs().data ?? []).map((c) => c.id));
 
   /** Loads the codelabs again after one was added. */
+  /** For the remove button of a codelab: takes it out of this submodule, the codelab stays. */
+  protected readonly unlinkCodelab = (codelabId: string) => () =>
+    this.codelabService.unlinkFromSubmodule(this.submoduleId(), codelabId);
+
   protected reloadCodelabs(): void {
     toLoadState(this.loadCodelabs()).subscribe((state) => this.codelabs.set(state));
   }

@@ -1,3 +1,4 @@
+import { Skeleton } from '../../../shared/components/skeleton/skeleton';
 import { Component, computed, inject, input, OnInit, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Observable } from 'rxjs';
@@ -35,7 +36,7 @@ interface BackLink {
 @Component({
   selector: 'app-codelab-detail',
   // Een component dat je in de HTML gebruikt, moet hier in `imports` staan (zoals een Java import).
-  imports: [RouterLink, ErrorMessage, CodelabDiscussion, CodelabStatus],
+  imports: [Skeleton, RouterLink, ErrorMessage, CodelabDiscussion, CodelabStatus],
   templateUrl: './codelab-detail.html',
   styleUrl: './codelab-detail.scss',
 })

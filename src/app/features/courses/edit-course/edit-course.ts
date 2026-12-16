@@ -1,3 +1,4 @@
+import { Skeleton } from '../../../shared/components/skeleton/skeleton';
 import { Component, inject, input, OnInit, signal } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -10,7 +11,7 @@ import { notBlank, showFieldErrors } from '../../../shared/forms/form-errors';
 /** COU-2: page where a coach changes the name of a course; afterwards the coach goes back to the course. */
 @Component({
   selector: 'app-edit-course',
-  imports: [ReactiveFormsModule, RouterLink, ErrorMessage],
+  imports: [Skeleton, ReactiveFormsModule, RouterLink, ErrorMessage],
   templateUrl: './edit-course.html',
   styleUrl: '../create-course/create-course.scss',
 })

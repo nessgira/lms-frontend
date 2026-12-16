@@ -56,18 +56,39 @@ describe('CodelabStatus', () => {
   });
 
   it('saves a new status right away and shows it is saved', async () => {
-    await choose('DONE');
+    await choose('TESTING');
 
     const req = http.expectOne(codelabProgressUrl('c1', 'cl1'));
     expect(req.request.method).toBe('PUT');
-    expect(req.request.body).toEqual({ status: 'DONE' });
+    expect(req.request.body).toEqual({ status: 'TESTING' });
     expect(message()).toBe('Saving…');
 
-    req.flush({ codelabId: 'cl1', status: 'DONE', updatedAt: '2026-12-15T13:00:00Z' });
+    req.flush({ codelabId: 'cl1', status: 'TESTING', updatedAt: '2026-12-15T13:00:00Z' });
     await fixture.whenStable();
 
     expect(message()).toBe('Saved');
-    expect(fixture.componentInstance.status()).toBe('DONE');
+    expect(fixture.componentInstance.status()).toBe('TESTING');
+    expect(el.querySelector('.codelab-burst')).toBeNull();
+  });
+
+  it('celebrates with a short sparkle burst when the codelab is marked Done', async () => {
+    await choose('DONE');
+    vi.useFakeTimers();
+    try {
+      http
+        .expectOne(codelabProgressUrl('c1', 'cl1'))
+        .flush({ codelabId: 'cl1', status: 'DONE', updatedAt: '2026-12-15T13:00:00Z' });
+      fixture.detectChanges();
+
+      expect(message()).toBe('Saved. Well done, fairy!');
+      expect(el.querySelectorAll('.codelab-burst__spark')).toHaveLength(12);
+
+      vi.advanceTimersByTime(900);
+      fixture.detectChanges();
+      expect(el.querySelector('.codelab-burst')).toBeNull();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('goes back to the saved status and shows the error when saving fails', async () => {

@@ -6,7 +6,7 @@
   <h2 class="codelab-overview__title font-monospace">// codelabs</h2>
 
   @if (state().loading) {
-    <p class="codelab-overview__status" role="status">Loading codelabs…</p>
+    <app-skeleton class="codelab-overview__status" label="Loading codelabs…" />
   } @else if (state().error; as error) {
     <app-error-message [httpError]="error" />
   } @else if (state().data; as data) {

@@ -1,3 +1,4 @@
+import { Skeleton } from '../../../shared/components/skeleton/skeleton';
 import { Component, computed, inject, signal } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { ClassesService } from '../classes.service';
@@ -8,7 +9,13 @@ import { RouterLink } from '@angular/router';
 import { AuthService } from '../../../core/auth/auth.service';
 import { ProgressBar } from '../../../shared/components/progress-bar/progress-bar';
 import { ProgressService } from '../../progress/progress.service';
-import { ProgressCount } from '../../progress/progress.model';
+import {
+  CodelabPath,
+  codelabRoute,
+  nextCodelabOf,
+  ProgressCount,
+} from '../../progress/progress.model';
+import { TransformationBadge } from '../../../shared/components/transformation-badge/transformation-badge';
 import { catchError, forkJoin, map, of } from 'rxjs';
 
 /**
@@ -18,7 +25,7 @@ import { catchError, forkJoin, map, of } from 'rxjs';
  */
 @Component({
   selector: 'app-my-classes',
-  imports: [ErrorMessage, RouterLink, ProgressBar],
+  imports: [Skeleton, ErrorMessage, RouterLink, ProgressBar, TransformationBadge],
   templateUrl: './my-classes.html',
   styleUrl: './my-classes.scss',
 })
@@ -36,8 +43,14 @@ export class MyClasses {
     this.isCoach ? of([]) : this.classesService.getAllClasses(),
   );
 
-  /** The student's progress per course id. A course whose progress failed to load is left out. */
-  protected readonly progressByCourse = signal<ReadonlyMap<string, ProgressCount>>(new Map());
+  /**
+   * The student's progress per course id, with the codelab to continue with (null when all done).
+   * A course whose progress failed to load is left out.
+   */
+  protected readonly progressByCourse = signal<
+    ReadonlyMap<string, ProgressCount & { next: CodelabPath | null }>
+  >(new Map());
+  protected readonly codelabRoute = codelabRoute;
 
   /** Only the classes the student is not in yet can be joined. */
   protected readonly joinableClasses = computed(() => {
@@ -90,7 +103,13 @@ export class MyClasses {
     forkJoin(
       courseIds.map((courseId) =>
         this.progressService.getMyCourseProgress(courseId).pipe(
-          map(({ done, total }) => [courseId, { done, total }] as const),
+          map(
+            (progress) =>
+              [
+                courseId,
+                { done: progress.done, total: progress.total, next: nextCodelabOf(progress) },
+              ] as const,
+          ),
           catchError(() => of(null)),
         ),
       ),

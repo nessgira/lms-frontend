@@ -12,10 +12,52 @@
   </header>
 
   @if (state().loading) {
-    <p class="class-overview__status" role="status">Loading the class…</p>
+    <app-skeleton class="class-overview__status" label="Loading the class…" />
   } @else if (state().error; as error) {
     <app-error-message [httpError]="error" />
   } @else if (state().data; as overview) {
+    @if (isCoach()) {
+      <form class="course-link card-lms" (submit)="$event.preventDefault(); linkCourse()">
+        <p class="course-link__current">
+          <i class="bi bi-journal-code" aria-hidden="true"></i>
+          @if (courseId()) {
+            Course: <strong>{{ courseName() ?? 'Linked course' }}</strong>
+          } @else {
+            No course linked yet. Link one so your students can start.
+          }
+        </p>
+        <label for="link-course" class="visually-hidden">Course for this class</label>
+        <div class="course-link__row">
+          <select
+            id="link-course"
+            class="form-select"
+            [value]="selectedCourseId()"
+            (change)="selectedCourseId.set($any($event.target).value)"
+          >
+            <option value="">Choose a course…</option>
+            @for (course of courses().data; track course.id) {
+              @if (course.id !== courseId()) {
+                <option [value]="course.id">{{ course.name }}</option>
+              }
+            }
+          </select>
+          <button
+            type="submit"
+            class="btn btn-outline-secondary"
+            [disabled]="!selectedCourseId() || linking()"
+          >
+            <i class="bi bi-link-45deg" aria-hidden="true"></i>
+            {{ courseId() ? 'Change course' : 'Link course' }}
+          </button>
+        </div>
+        @if (linked()) {
+          <p class="course-link__success" role="status">Course linked to this class.</p>
+        }
+        <app-error-message [httpError]="linkError()" />
+        <app-error-message [httpError]="courses().error" />
+      </form>
+    }
+
     <h2 class="class-overview__title font-monospace">// coaches</h2>
     <ul class="member-list member-list--coaches">
       @for (coach of overview.coaches; track coach.id) {
@@ -29,12 +71,36 @@
       }
     </ul>
 
-    <h2 class="class-overview__title font-monospace">
-      // students ({{ overview.students.length }})
-    </h2>
+    <div class="class-overview__students-head">
+      <h2 class="class-overview__title font-monospace">
+        // students ({{ overview.students.length }})
+      </h2>
+      @if (isCoach() && overview.students.length > 1) {
+        <div class="btn-group btn-group-sm" role="group" aria-label="Sort students">
+          <button
+            type="button"
+            class="btn btn-outline-secondary"
+            [class.active]="sort() === 'name'"
+            [attr.aria-pressed]="sort() === 'name'"
+            (click)="sort.set('name')"
+          >
+            Name
+          </button>
+          <button
+            type="button"
+            class="btn btn-outline-secondary"
+            [class.active]="sort() === 'progress'"
+            [attr.aria-pressed]="sort() === 'progress'"
+            (click)="sort.set('progress')"
+          >
+            Progress
+          </button>
+        </div>
+      }
+    </div>
     <app-error-message [httpError]="progress()?.error ?? null" />
     <ul class="member-list member-list--students">
-      @for (student of overview.students; track student.id) {
+      @for (student of students(); track student.id) {
         <li class="member-list__item card-lms">
           <i class="bi bi-person" aria-hidden="true"></i>
           @if (isCoach()) {
@@ -49,6 +115,7 @@
           <!-- domain-rules §5: students see the names and email addresses of their classmates. -->
           <a class="member-list__email" [href]="'mailto:' + student.email">{{ student.email }}</a>
           @if (progressOf()(student.id); as count) {
+            <app-transformation-badge [done]="count.done" [total]="count.total" />
             <app-progress-bar
               class="member-list__progress"
               [done]="count.done"

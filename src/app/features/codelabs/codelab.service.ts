@@ -35,6 +35,13 @@ export const codelabClassGroupsUrl = (codelabId: string) => `${codelabUrl(codela
 export class CodelabService {
   private readonly http = inject(HttpClient);
 
+  /** Removes the codelab from the submodule; the codelab itself is never deleted. Coaches only. */
+  unlinkFromSubmodule(submoduleId: string, codelabId: string): Observable<void> {
+    return this.http.delete<void>(
+      `${submoduleCodelabsUrl(submoduleId)}/${encodeURIComponent(codelabId)}`,
+    );
+  }
+
   /** Links an existing codelab to a submodule, at the end. Idempotent. Coaches only. */
   linkToSubmodule(submoduleId: string, codelabId: string): Observable<void> {
     return this.http.put<void>(

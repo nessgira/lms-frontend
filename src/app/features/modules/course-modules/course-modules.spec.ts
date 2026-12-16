@@ -78,6 +78,29 @@ describe('CourseModules', () => {
     await fixture.whenStable();
 
     expect(el.textContent).toContain('This course has no modules yet.');
+    // The next step: create a module, already linked to this course.
+    expect(el.querySelector('.empty-state a.btn')?.getAttribute('href')).toBe(
+      '/modules/new?courseId=course-1',
+    );
+  });
+
+  it('lets coaches remove a module from the course', async () => {
+    http.expectOne(courseUrl).flush({ id: courseId, name: 'Java Backend' });
+    http.expectOne(modulesUrl(courseId)).flush([{ id: 'm1', name: 'Java Fundamentals' }]);
+    await fixture.whenStable();
+
+    el.querySelector<HTMLButtonElement>('.unlink__start')!.click();
+    await fixture.whenStable();
+    el.querySelector<HTMLButtonElement>('.unlink__confirm')!.click();
+
+    const del = http.expectOne(`${modulesUrl(courseId)}/m1`);
+    expect(del.request.method).toBe('DELETE');
+    del.flush(null);
+    http.expectOne(modulesUrl(courseId)).flush([]);
+    await fixture.whenStable();
+
+    expect(items()).toEqual([]);
+    expect(el.textContent).toContain('This course has no modules yet.');
   });
 
   it('shows the backend error when the course does not exist', async () => {
@@ -130,6 +153,8 @@ describe('CourseModules', () => {
 
     expect(el.querySelector('a[href="/courses/course-1/edit"]')).toBeNull();
     expect(el.querySelector('app-add-existing')).toBeNull();
+    expect(el.querySelector('app-unlink-button')).toBeNull();
+    expect(el.textContent).toContain("Your coach hasn't added modules to this course yet.");
   });
 
   it('shows coaches a link to edit the name of each module', async () => {

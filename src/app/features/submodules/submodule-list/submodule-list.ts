@@ -1,3 +1,4 @@
+import { Skeleton } from '../../../shared/components/skeleton/skeleton';
 import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ErrorMessage } from '../../../shared/components/error-message/error-message';
@@ -13,7 +14,7 @@ import { switchMap } from 'rxjs';
  */
 @Component({
   selector: 'app-submodule-list',
-  imports: [RouterLink, ErrorMessage],
+  imports: [Skeleton, RouterLink, ErrorMessage],
   templateUrl: './submodule-list.html',
   styleUrl: '../../../shared/styles/overview-page.scss',
 })

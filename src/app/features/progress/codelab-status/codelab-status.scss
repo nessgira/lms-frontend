@@ -11,6 +11,11 @@
     margin-bottom: 0.5rem;
   }
 
+  &__field {
+    position: relative;
+    max-width: 16rem;
+  }
+
   &__select {
     max-width: 16rem;
   }
@@ -20,5 +25,48 @@
     margin: 0.25rem 0 0;
     font-size: 0.85rem;
     color: var(--lms-text-muted);
+  }
+}
+
+// A short burst of sparkles from the middle of the dropdown when a codelab is marked Done.
+.codelab-burst {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  pointer-events: none;
+
+  &__spark {
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-size: 0.9rem;
+    line-height: 1;
+    color: var(--winx-stella);
+    text-shadow: 0 0 6px currentColor;
+    animation: codelab-burst 0.85s ease-out forwards;
+
+    &:nth-child(3n + 1) {
+      color: var(--winx-flora);
+    }
+    &:nth-child(3n + 2) {
+      color: var(--winx-bloom);
+    }
+  }
+}
+
+@keyframes codelab-burst {
+  from {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(var(--angle)) translateY(0) scale(0.6);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(var(--angle)) translateY(-4.5rem) scale(1.1);
+  }
+}
+
+// Users who asked for less motion see no burst at all.
+@media (prefers-reduced-motion: reduce) {
+  .codelab-burst {
+    display: none;
   }
 }

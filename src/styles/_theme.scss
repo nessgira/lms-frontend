@@ -1,61 +1,74 @@
 // =============================================================
 //  LMS theme tokens: light + dark (Bootstrap 5.3 data-bs-theme)
 //  Load AFTER bootstrap.css so these overrides win.
+//
+//  Light = the Winx: Bloom, Stella, Flora, Musa, Tecna and Aisha.
+//  Dark  = the Trix: Icy (ice blue, silver), Darcy (violet) and
+//          Stormy (storm magenta).
+//  Text colours are checked for WCAG AA (4.5:1) on their surface.
 // =============================================================
 
 :root,
 [data-bs-theme='light'] {
   // Typography
   --lms-font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --lms-font-display: 'Outfit', var(--lms-font-sans);
   --lms-font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  // Brand
+  // Brand: Flora pink leads, Tecna violet follows, Bloom blue closes
   --lms-pink: #c2185b; // 5.9:1 on white
   --lms-pink-rgb: 194, 24, 91;
   --lms-purple: #6d28d9;
   --lms-purple-rgb: 109, 40, 217;
-  --lms-cyan: #0e7490;
+  --lms-cyan: #0369a1;
   --lms-success: #15803d; // 5.0:1 on white: completed progress
   --lms-success-soft: rgba(21, 128, 61, 0.08);
-  --lms-on-accent: #ffffff; // text on pink buttons
-  --lms-gradient: linear-gradient(135deg, #db2777 0%, #9333ea 55%, #0891b2 100%);
+  --lms-on-accent: #ffffff; // text on accent buttons
+  --lms-gradient: linear-gradient(135deg, #db2777 0%, #9333ea 55%, #0284c7 100%);
+  --lms-btn-gradient: linear-gradient(135deg, #c2185b 0%, #8b2fc9 100%);
 
-  // Winx: one accent colour per fairy, for decoration (icons, bars, borders, sparkles)
-  --winx-bloom: #ea580c; // fire
-  --winx-stella: #ca8a04; // sun
+  // Winx: one accent colour per fairy, after their outfits (icons, bars, borders, sparkles)
+  --winx-bloom: #0284c7; // blue outfit, dragon flame
+  --winx-stella: #d97706; // sun and moon
   --winx-flora: #db2777; // nature
-  --winx-musa: #dc2626; // music
+  --winx-musa: #be123c; // music
   --winx-tecna: #7c3aed; // technology
-  --winx-aisha: #0d9488; // waves
+  --winx-aisha: #16a34a; // waves, lime green
   --winx-gradient: linear-gradient(
     90deg,
     var(--winx-bloom),
-    var(--winx-stella),
-    var(--winx-flora),
     var(--winx-tecna),
+    var(--winx-flora),
+    var(--winx-musa),
+    var(--winx-stella),
     var(--winx-aisha)
   );
 
-  // Surfaces & text
-  --lms-bg: #faf7fc;
+  // Surfaces & text: pastel lilac, like fairy dust
+  --lms-bg: #fbf6fd;
   --lms-surface: #ffffff;
-  --lms-surface-2: #f4eef8;
-  --lms-border: #e9e1f0;
+  --lms-surface-2: #f5edfa;
+  --lms-border: #eadcf2;
   --lms-text: #1e1530;
   --lms-text-muted: #645877; // 6.4:1 on white
   --lms-accent-soft: rgba(194, 24, 91, 0.08);
 
   // Decoration
-  --lms-glow-1: rgba(219, 39, 119, 0.1);
-  --lms-glow-2: rgba(8, 145, 178, 0.08);
-  --lms-glow-3: rgba(202, 138, 4, 0.07);
+  --lms-glow-1: rgba(219, 39, 119, 0.11);
+  --lms-glow-2: rgba(2, 132, 199, 0.08);
+  --lms-glow-3: rgba(217, 119, 6, 0.07);
   --lms-grid-dot: rgba(30, 21, 48, 0.07);
   --lms-shadow: 0 1px 2px rgba(30, 21, 48, 0.04), 0 8px 24px rgba(30, 21, 48, 0.06);
+  // Y2K gloss: a thin highlight along the top edge of cards and buttons
+  --lms-gloss: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --lms-btn-gloss: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  --lms-btn-glow: 0 4px 14px rgba(194, 24, 91, 0.28);
+  --lms-btn-glow-strong: 0 6px 22px rgba(139, 47, 201, 0.4);
 
   // Layout
   --lms-sidebar-width: 264px;
   --lms-header-height: 64px;
-  --lms-radius: 0.75rem;
+  --lms-radius: 0.875rem;
 
   // Bridge into Bootstrap's own variables
   --bs-body-font-family: var(--lms-font-sans);
@@ -74,33 +87,43 @@
 }
 
 [data-bs-theme='dark'] {
-  --lms-pink: #f472b6; // 7.9:1 on bg
-  --lms-pink-rgb: 244, 114, 182;
-  --lms-purple: #a78bfa;
-  --lms-purple-rgb: 167, 139, 250;
-  --lms-cyan: #22d3ee;
+  // Brand: Icy's ice blue leads, Darcy's violet follows, Stormy's magenta closes.
+  // The token names stay the same so every component picks up the Trix colours.
+  --lms-pink: #7dd3fc; // Icy, 11:1 on bg
+  --lms-pink-rgb: 125, 211, 252;
+  --lms-purple: #c4b5fd; // Darcy
+  --lms-purple-rgb: 196, 181, 253;
+  --lms-cyan: #e879f9; // Stormy
   --lms-success: #4ade80; // 11:1 on bg: completed progress
   --lms-success-soft: rgba(74, 222, 128, 0.1);
-  --lms-on-accent: #1a0b14; // dark text on light pink
+  --lms-on-accent: #0a0b1e; // dark text on light ice
+  --lms-gradient: linear-gradient(135deg, #7dd3fc 0%, #a78bfa 50%, #e879f9 100%);
+  --lms-btn-gradient: linear-gradient(135deg, #7dd3fc 0%, #c4b5fd 100%);
 
-  --winx-bloom: #fb923c;
-  --winx-stella: #facc15;
-  --winx-flora: #f472b6;
-  --winx-musa: #f87171;
-  --winx-tecna: #a78bfa;
-  --winx-aisha: #2dd4bf;
+  // Trix take the Winx decoration slots, so cards and rows use their palette at night
+  --winx-bloom: #7dd3fc; // Icy
+  --winx-stella: #cbd5e1; // Icy's silver
+  --winx-flora: #e879f9; // Stormy
+  --winx-musa: #f0abfc; // Stormy's lightning
+  --winx-tecna: #a78bfa; // Darcy
+  --winx-aisha: #818cf8; // Darcy's shadow indigo
 
-  --lms-bg: #0e0a18;
-  --lms-surface: #161026;
-  --lms-surface-2: #1f1733;
-  --lms-border: #2b2142;
-  --lms-text: #eee9f7;
-  --lms-text-muted: #a99cc0; // 7.5:1 on bg
-  --lms-accent-soft: rgba(244, 114, 182, 0.12);
+  // Surfaces & text: midnight at the Cloud Tower
+  --lms-bg: #0a0b1e;
+  --lms-surface: #12132b;
+  --lms-surface-2: #1b1c3a;
+  --lms-border: #2a2b52;
+  --lms-text: #ecebfa;
+  --lms-text-muted: #a5a6cf; // 7.9:1 on bg
+  --lms-accent-soft: rgba(125, 211, 252, 0.12);
 
-  --lms-glow-1: rgba(236, 72, 153, 0.16);
-  --lms-glow-2: rgba(34, 211, 238, 0.07);
-  --lms-glow-3: rgba(250, 204, 21, 0.05);
-  --lms-grid-dot: rgba(238, 233, 247, 0.05);
+  --lms-glow-1: rgba(167, 139, 250, 0.16);
+  --lms-glow-2: rgba(125, 211, 252, 0.09);
+  --lms-glow-3: rgba(232, 121, 249, 0.06);
+  --lms-grid-dot: rgba(236, 235, 250, 0.05);
   --lms-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.35);
+  --lms-gloss: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --lms-btn-gloss: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  --lms-btn-glow: 0 0 14px rgba(125, 211, 252, 0.35);
+  --lms-btn-glow-strong: 0 0 24px rgba(196, 181, 253, 0.55);
 }

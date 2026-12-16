@@ -102,4 +102,12 @@ describe('CodelabService', () => {
     expect(req.request.body).toEqual(request);
     req.flush(codelab);
   });
+
+  it('unlinks a codelab from a submodule with DELETE /api/submodules/{id}/codelabs/{codelabId}', () => {
+    service.unlinkFromSubmodule('s1', 'cl1').subscribe();
+
+    const req = http.expectOne('/api/submodules/s1/codelabs/cl1');
+    expect(req.request.method).toBe('DELETE');
+    req.flush(null, { status: 204, statusText: 'No Content' });
+  });
 });

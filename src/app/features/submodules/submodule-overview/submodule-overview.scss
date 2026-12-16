@@ -6,9 +6,6 @@
 }
 
 h1 {
-  font-size: 1.75rem;
-  font-weight: 800;
-  color: var(--lms-text);
   margin: 0;
 }
 
@@ -115,5 +112,17 @@ h1 {
   .bi {
     font-size: 0.9rem;
     color: inherit;
+  }
+}
+
+// A codelab card with, for coaches, the button to remove it from this submodule next to it.
+.codelab-list__row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  > .codelab-list__item {
+    flex: 1;
+    min-width: 0;
   }
 }
