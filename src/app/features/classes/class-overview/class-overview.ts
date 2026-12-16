@@ -19,7 +19,7 @@ export class ClassOverview {
 
   readonly classId = input.required<string>();
 
-  /** Coaches can open a student's profile and see their email; students only see names. */
+  /** Coaches can open a student's profile. */
   protected readonly isCoach = inject(AuthService).isCoach;
 
   protected readonly state = signal<LoadState<ClassGroupOverview>>(LOADING);

@@ -35,11 +35,11 @@
               [routerLink]="['/users', student.id]"
               >{{ student.displayName }}</a
             >
-            <a class="member-list__email" [href]="'mailto:' + student.email">{{ student.email }}</a>
           } @else {
-            <!-- Students see their classmates' names, not their email addresses. -->
             <span class="member-list__name">{{ student.displayName }}</span>
           }
+          <!-- domain-rules §5: students see the names and email addresses of their classmates. -->
+          <a class="member-list__email" [href]="'mailto:' + student.email">{{ student.email }}</a>
         </li>
       } @empty {
         <li class="class-overview__status">No students in this class yet.</li>

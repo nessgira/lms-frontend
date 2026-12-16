@@ -57,11 +57,11 @@ describe('ClassOverview', () => {
     expect(names('students')).toEqual(['Bob', 'Chloé']);
   });
 
-  it('shows students the names of their classmates, without email addresses or profile links', async () => {
+  it('shows students their classmates with their email addresses, without profile links', async () => {
     http.expectOne(url).flush(overview);
     await fixture.whenStable();
 
-    expect(el.querySelector('.member-list--students .member-list__email')).toBeNull();
+    expect(el.querySelectorAll('.member-list--students .member-list__email').length).toBe(2);
     expect(el.querySelector('.member-list__profile')).toBeNull();
     expect(el.textContent).toContain('// students (2)');
   });
@@ -75,7 +75,6 @@ describe('ClassOverview', () => {
     const profile = el.querySelector('.member-list__profile');
     expect(profile?.textContent?.trim()).toBe('Bob');
     expect(profile?.getAttribute('href')).toBe('/users/s1');
-    expect(el.querySelectorAll('.member-list--students .member-list__email').length).toBe(2);
   });
 
   it('says so when the class has no students yet', async () => {
